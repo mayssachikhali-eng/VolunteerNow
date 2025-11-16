@@ -1,0 +1,91 @@
+<main class="main-content">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-left">
+      <div class="org-logo">
+        🌱
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <h1 class="org-name">{{ organisation().nom }}</h1>
+      <p class="org-location">{{ organisation().localisation }}</p>
+      <p class="org-desc">{{ organisation().description }}</p>
+
+      <div class="tags">
+        @for (s of organisation().secteurs; track s) {
+          <span class="tag">{{ s }}</span>
+        }
+      </div>
+
+      <button class="add-event-btn">
+        🗓️ Ajouter événement
+      </button>
+      @if (organisation().verifie) {
+        <div class="verified">✔ Vérifiée</div>
+      }
+    </div>
+      
+  </section>
+
+  <!-- STATS -->
+  <section class="stats">
+    <div class="stat-card">
+      <div class="stat-icon">👥</div>
+      <div class="stat-number">{{ organisation().membres.length }}</div>
+      <div class="stat-label">Membres</div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon">⭐</div>
+      <div class="stat-number">{{ organisation().noteMoyenne }}</div>
+      <div class="stat-label">Note moyenne</div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon">🎯</div>
+      <div class="stat-number">{{ organisation().evenementsOrganises.length }}</div>
+      <div class="stat-label">Événements</div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon">📧</div>
+      <div class="stat-number email">{{ organisation().contactEmail || '—' }}</div>
+      <div class="stat-label">Email</div>
+    </div>
+  </section>
+
+  <!-- À PROPOS -->
+  <section class="section about">
+    <h2 class="section-title">📖 À propos</h2>
+    <p>
+      EcoVolontaires est une association loi 1901 dédiée à la préservation des littoraux méditerranéens. Depuis 2018, nous organisons des nettoyages de plage, des ateliers de sensibilisation et des actions de replantage de posidonie.
+    </p>
+    <p>
+      Notre mission : rassembler citoyens, entreprises et collectivités pour un océan plus propre. Rejoignez nos 1 200+ volontaires actifs !
+    </p>
+  </section>
+
+  <!-- EVENTS -->
+  <section class="section">
+    <h2 class="section-title">📅 Prochains événements</h2>
+
+    <div class="events">
+      @for (e of organisation().evenementsOrganises; track e.id) {
+        <div class="event-card">
+          <div class="event-icon">{{ getIcon(e.categorie) }}</div>
+          <div>
+            <h3 class="event-title">{{ e.titre }}</h3>
+            <p class="event-info">{{ e.date }} • {{ e.lieu }}</p>
+          </div>
+        </div>
+      }
+
+      @if (organisation().evenementsOrganises.length === 0) {
+        <p class="empty">Aucun événement enregistré.</p>
+      }
+    </div>
+  </section>
+
+</main>

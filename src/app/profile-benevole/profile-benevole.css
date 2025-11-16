@@ -1,0 +1,366 @@
+/* ========================================
+   RESET & POLICES
+   ======================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Open+Sans:wght@400;600&display=swap');
+
+:host {
+  display: block;
+  font-family: 'Open Sans', sans-serif;
+  background: #fff;
+  color: #333;
+  padding: 2rem 1rem;
+  min-height: 100vh;
+}
+
+/* ========================================
+   HERO – Profil utilisateur
+   ======================================== */
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  background: #f8f9fa;
+  padding: 2rem;
+  border-radius: 1rem;
+  margin-bottom: 2rem;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+@media (min-width: 768px) {
+  .hero {
+    flex-direction: row;
+    text-align: left;
+  }
+}
+
+.avatar {
+  width: 120px;
+  height: 120px;
+  background: linear-gradient(135deg, #FFA500, #0097A7);
+  color: white;
+  font-size: 3rem;
+  font-weight: bold;
+  font-family: 'Montserrat', sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 5px solid white;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+  flex-shrink: 0;
+}
+
+.hero-info h1 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 2rem;
+  color: #0097A7;
+  margin-bottom: 0.5rem;
+}
+
+.hero-info .join-text {
+  color: #555;
+  margin-bottom: 1rem;
+  font-size: 1rem;
+}
+
+/* ESPACEMENT DES TAGS */
+.hero-info .tags {
+  display: flex;
+  gap: 1rem;                    /* ESPACE ENTRE TAGS */
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-bottom: 1.5rem;         /* ESPACE AVANT LE BOUTON */
+}
+
+@media (min-width: 768px) {
+  .hero-info .tags {
+    justify-content: flex-start;
+  }
+}
+
+.hero-info .tag {
+  padding: 0.35rem 1rem;
+  border-radius: 2rem;
+  font-size: 0.85rem;
+  color: white;
+  font-weight: 600;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.hero-info .tag-ecology { background: #0097A7; }
+.hero-info .tag-solidarity { background: #FFA500; }
+.hero-info .tag-education { background: #777; color: #eee; }
+
+/* BOUTON MODIFIER – ESPACÉ */
+.hero-info .btn-edit {
+  margin-top: 1rem;             /* ESPACE AU-DESSUS */
+  padding: 0.75rem 1.8rem;
+  background: #FFA500;
+  color: white;
+  border: none;
+  border-radius: 2rem;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.hero-info .btn-edit:hover {
+  background: #0097A7;
+  transform: scale(1.05);
+}
+
+/* ========================================
+   STATS – Cartes statistiques
+   ======================================== */
+.stats {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+@media (min-width: 768px) {
+  .stats {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.stat-card {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 1rem;
+  text-align: center;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+  transition: 0.3s;
+}
+
+.stat-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+.stat-card .stat-icon {
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.stat-card .stat-value {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: #0097A7;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.stat-card .stat-label {
+  font-size: 0.9rem;
+  color: #666;
+  margin-top: 0.25rem;
+}
+
+/* ========================================
+   BADGES – Récompenses
+   ======================================== */
+.badges {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 1rem;
+  text-align: center;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+  margin-bottom: 2rem;
+}
+
+.badges h2 {
+  font-family: 'Montserrat', sans-serif;
+  color: #0057A8;
+  font-size: 1.4rem;
+  margin-bottom: 1rem;
+}
+
+.badges-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.2rem;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+@media (min-width: 768px) {
+  .badges-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.badge-item {
+  text-align: center;
+}
+
+.badge-circle {
+  width: 70px;
+  height: 70px;
+  margin: 0 auto 0.5rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+  color: white;
+}
+
+.badge-circle:not(.locked-circle) {
+  background: linear-gradient(135deg, #FFA500, #0097A7);
+}
+
+.badge-circle.locked-circle {
+  background: #eee;
+  color: #999;
+}
+
+.badge-item p {
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.badge-item.locked p {
+  color: #999;
+}
+
+/* ========================================
+   ÉVÉNEMENTS – Historique
+   ======================================== */
+.events {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 1rem;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.events h2 {
+  font-family: 'Montserrat', sans-serif;
+  color: #0057A8;
+  font-size: 1.4rem;
+  margin-bottom: 1rem;
+}
+
+.event-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  background: #f8f9fa;
+  border-radius: 0.75rem;
+  margin-bottom: 1rem;
+  transition: 0.3s;
+}
+
+.event-item.upcoming {
+  background: #fff8e1;
+  border: 1px solid #ffe082;
+}
+
+.event-info {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.event-icon {
+  font-size: 1.6rem;
+}
+
+.event-title {
+  font-weight: 600;
+  color: #0097A7;
+}
+
+.event-meta {
+  font-size: 0.8rem;
+  color: #666;
+}
+
+.event-status {
+  padding: 0.3rem 0.7rem;
+  border-radius: 2rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.status-completed {
+  background: #d4edda;
+  color: #155724;
+}
+
+.status-upcoming {
+  background: #FFA500;
+  color: white;
+}
+
+.btn-full {
+  width: 100%;
+  padding: 0.75rem;
+  background: transparent;
+  border: 1px solid #0097A7;
+  color: #0097A7;
+  border-radius: 0.5rem;
+  font-weight: 600;
+  font-family: 'Montserrat', sans-serif;
+  cursor: pointer;
+  transition: 0.3s;
+  margin-top: 0.5rem;
+}
+
+.btn-full:hover {
+  background: #0057A8;
+  color: white;
+}
+
+/* ========================================
+   CHATBOT – Bouton flottant
+   ======================================== */
+.chatbot-btn {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  width: 55px;
+  height: 55px;
+  background: linear-gradient(135deg, #FFA500, #0097A7);
+  color: white;
+  font-size: 1.4rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+  z-index: 1000;
+  transition: 0.3s;
+}
+
+.chatbot-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+.chatbot-btn .pulse {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: inherit;
+  border-radius: 50%;
+  opacity: 0.6;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); opacity: 0.6; }
+  70%, 100% { transform: scale(1.5); opacity: 0; }
+}
