@@ -22,6 +22,7 @@
   z-index: 1000;
   font-family: 'Open Sans', sans-serif;
   transition: all 0.3s ease;
+  cursor: pointer;
 }
 
 /* Effet au scroll */
@@ -75,7 +76,7 @@
 
 .nav-item {
   position: relative;
-  color: #0057A8;
+  color: #0097A7;
   font-weight: 600;
   font-size: 1rem;
   text-decoration: none;

@@ -1,0 +1,148 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap');
+
+*{
+    font-family: 'Montserrat', sans-serif !important;
+}
+
+.container{
+    margin: 60px auto 60px;
+    padding: 70px;
+    width: 1200px;
+    height: 250px;
+    text-align: center;
+    line-height: 30px;
+    background: linear-gradient(135deg, rgba(255, 166, 0, 0.342), rgba(0, 150, 167, 0.29));
+    border-radius: 30px;
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.18);
+}
+
+.container h1{
+    font-size: 60px;
+    font-weight: bolder;
+    color: #0097A7;
+}
+
+h1 span{
+    color: #FFA500;
+}
+
+h2{
+    font-size: 25px;
+    font-weight: 200;
+    color: #004c55;
+}
+
+.orange{
+    font-weight: 600;
+    color: #FFA500;
+}
+
+.blue{
+    font-weight: 600;
+    color: #0097A7 !important;
+}
+
+.container button{
+    margin-top: 30px;
+    padding: 0px;
+    border: 2px solid #0097A7;
+    border-radius: 100px;
+    background: none;
+    line-height: 70px;
+    height: 70px;
+    width: 300px;
+    font-size: 20px;
+    font-weight: bold;
+    color: #0097A7;
+    cursor: pointer;
+    transition: all 0.3s ease-in-out;
+}
+
+.container button:hover{
+    transform: scale(1.1);
+    background-color: #0097A7;
+    color: white;
+}
+
+.infos{
+    margin: 60px auto 0;
+    width: 1300px;
+    height: 250px;
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 50px;
+}
+
+.description{
+    flex: 1;
+    padding: 30px;
+    border: none;
+    border-radius: 30px;
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.18);
+}
+
+.icon{
+    font-size: 50px;
+    margin-bottom: 10px;
+}
+
+.title{
+    font-size: 30px;
+    font-weight: bold;
+    color: #0097A7;
+}
+
+.infos p{
+    color: #002e33;
+}
+
+.impact{
+    text-align: center;
+    margin-top: 70px;
+}
+
+.impact h1, .equipe h1{
+    font-size: 35px;
+}
+
+.equipe{
+    width: 1300px;
+    text-align: center;
+    margin: 40px auto 5px;
+}
+
+.membersInfos{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    margin-top: 40px;
+}
+
+.inscrire {
+    margin-top: 30px !important;
+    padding: 0px !important;
+    border: none !important;
+    border-radius: 100px !important;
+    background: #FFA500 !important;
+    line-height: 70px !important;
+    height: 70px !important;
+    width: 300px !important;
+    font-size: 20px !important;
+    font-weight: bold !important;
+    color: white !important;
+    cursor: pointer !important;
+    transition: all 0.3s ease-in-out !important;
+}
+
+.inscrire:hover {
+    transform: scale(1.1) !important;
+    background-color: #0097A7 !important;
+    color: white !important;
+}
+
+
+/* 
+div{
+    border: 1px solid black;
+} */

@@ -5,7 +5,7 @@ import { CommonModule } from '@angular/common';
   selector: 'app-header-accueil',
   imports: [CommonModule],
   templateUrl: './header-accueil.html',
-  styleUrl: './header-accueil.css',
+  styleUrls: ['./header-accueil.css'],
 })
 export class HeaderAccueil {
 isMobileMenuOpen = false;
