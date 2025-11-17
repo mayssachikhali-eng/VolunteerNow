@@ -1,14 +1,13 @@
-import { Component,signal } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import{ProfileService}from '../services/profile';
-
+import { ProfileService } from '../services/profile'; 
 
 type EventItem = {
   id: number;
   titre: string;
   date: string;
   lieu: string;
-  categorie: string;
+  // categorie: string; ← SUPPRIMÉ
 };
 
 type Organisation = {
@@ -27,12 +26,12 @@ type Organisation = {
 @Component({
   selector: 'app-profile-organisation',
   imports: [CommonModule],
-  standalone:true,
+  standalone: true,
   templateUrl: './profile-organisation.html',
   styleUrls: ['./profile-organisation.css'],
 })
 export class ProfileOrganisation {
-    organisation = signal<Organisation>({
+  organisation = signal<Organisation>({
     nom: '',
     localisation: '',
     description: '',
@@ -43,23 +42,10 @@ export class ProfileOrganisation {
     evenementsOrganises: []
   });
 
-    
-  // 🔹 Injection du service
   constructor(private profileService: ProfileService) {
-    // On récupère les données depuis le service et on met à jour le signal
     this.organisation.set(this.profileService.getOrganisation());
   }
 
-    getIcon(categorie:string): string {
-      return {
-        'Santé': 'Heart',
-      'Éducation': 'Book',
-      'Écologie': 'Leaf',
-      'Culture': 'Theater',
-      'Social': 'Users'
-    }[categorie] || 'Calendar';
-  
-
-      }
-
+  // FONCTION SUPPRIMÉE : plus d'icônes, plus de categorie
 }
+

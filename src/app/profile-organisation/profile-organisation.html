@@ -26,7 +26,6 @@
         <div class="verified">✔ Vérifiée</div>
       }
     </div>
-      
   </section>
 
   <!-- STATS -->
@@ -74,7 +73,7 @@
     <div class="events">
       @for (e of organisation().evenementsOrganises; track e.id) {
         <div class="event-card">
-          <div class="event-icon">{{ getIcon(e.categorie) }}</div>
+          
           <div>
             <h3 class="event-title">{{ e.titre }}</h3>
             <p class="event-info">{{ e.date }} • {{ e.lieu }}</p>

@@ -1,1 +1,182 @@
-<p>ajout-evenement works!</p>
+<main class="main-container">
+  <div class="card-hover">
+    <!-- Titre -->
+    <div class="text-center mb-10">
+      <h2 class="title-gradient">
+        Plus Créer un événement solidaire
+      </h2>
+      <p class="subtitle">
+        Donnez vie à votre projet en quelques clics. 
+        <span class="text-orange font-semibold">Énergie</span> et 
+        <span class="text-blue font-semibold">confiance</span> au service de l’impact.
+      </p>
+    </div>
+
+    <!-- Formulaire -->
+    <form (ngSubmit)="onSubmit()" #eventForm="ngForm" class="form-grid">
+
+      <!-- Titre -->
+      <div class="group">
+        <label class="label-icon">
+          <span class="icon-orange">✏️</span>
+          <span>Titre de l’événement <span class="text-red-500">*</span></span>
+        </label>
+        <input type="text" [(ngModel)]="form().title" name="title" required
+               placeholder="Ex: Nettoyage de plage solidaire à Marseille"
+               class="input-field">
+      </div>
+
+      <!-- Description -->
+      <div class="group">
+        <label class="label-icon">
+          <span class="icon-orange">📄</span>
+          <span>Description complète <span class="text-red-500">*</span></span>
+        </label>
+        <textarea rows="5" [(ngModel)]="form().description" name="description" required
+                  placeholder="Expliquez les missions, les objectifs, les besoins spécifiques..."
+                  class="input-field resize-none"></textarea>
+      </div>
+
+      <!-- Lieu -->
+      <div class="location-card">
+        <div class="flex items-center space-x-2 mb-4">
+          <span class="icon-orange text-xl">📍</span>
+          <h3 class="text-lg font-semibold text-blue-dark">Lieu de l'événement <span class="text-red-500">*</span></h3>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div>
+            <label class="input-label">Ville</label>
+            <input type="text" [(ngModel)]="form().city" name="city" required
+                   placeholder="Marseille" class="input-sm">
+          </div>
+          <div>
+            <label class="input-label">Code postal</label>
+            <input type="text" [(ngModel)]="form().postalCode" name="postalCode" required pattern="[0-9]{5}"
+                   placeholder="13008" class="input-sm">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mt-4">
+          <div>
+            <label class="input-label">Rue / Adresse</label>
+            <input type="text" [(ngModel)]="form().street" name="street" required
+                   placeholder="Plage du Prado" class="input-sm">
+          </div>
+          <div>
+            <label class="input-label">Pays</label>
+            <select [(ngModel)]="form().country" name="country" required class="input-sm">
+              <option value="">Sélectionnez un pays</option>
+              @for (country of countries(); track country.code) {
+                <option [value]="country.code" [selected]="country.code === 'FR'">
+                  {{ country.flag }} {{ country.name }}
+                </option>
+              }
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Date + Places -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="group">
+          <label class="label-icon">
+            <span class="icon-orange">📅</span>
+            <span>Date & heure <span class="text-red-500">*</span></span>
+          </label>
+          <input type="datetime-local" [(ngModel)]="form().datetime" name="datetime" required
+                 class="input-field">
+        </div>
+        <div class="group">
+          <label class="label-icon">
+            <span class="icon-orange">👥</span>
+            <span>Places disponibles <span class="text-red-500">*</span></span>
+          </label>
+          <input type="number" [(ngModel)]="form().places" name="places" min="1" required
+                 placeholder="20" class="input-field">
+        </div>
+      </div>
+
+      <!-- Catégorie -->
+      <div class="group">
+        <label class="label-icon">
+          <span class="icon-orange">🏷️</span>
+          <span>Catégorie <span class="text-red-500">*</span></span>
+        </label>
+        <select [(ngModel)]="form().category" name="category" required class="input-field">
+          <option value="">Choisissez une catégorie</option>
+          @for (cat of categories(); track cat.value) {
+            <option [value]="cat.value">
+              {{ cat.icon }} {{ cat.label }}
+            </option>
+          }
+        </select>
+      </div>
+
+      <!-- Statut -->
+      <div class="group">
+        <label class="label-icon">
+          <span class="icon-orange">🔛</span>
+          <span>Statut de publication</span>
+        </label>
+        <div class="flex space-x-6">
+          @for (status of ['ouvert', 'ferme', 'termine']; track status) {
+            <label class="flex items-center space-x-2 cursor-pointer">
+              <input type="radio" [(ngModel)]="form().status" name="status" [value]="status" class="text-orange">
+              @switch (status) {
+                @case ('ouvert') { <span class="status-open">🟢 Ouvert</span> }
+                @case ('ferme') { <span class="status-closed">🔴 Fermé</span> }
+                @case ('termine') { <span class="status-done">✅ Terminé</span> }
+              }
+            </label>
+          }
+        </div>
+      </div>
+
+      <!-- Organisation -->
+      <div class="org-card">
+        <div class="flex items-center space-x-3">
+          <div class="org-icon">
+            <span class="text-white">🏠</span>
+          </div>
+          <div>
+            <p class="text-sm font-semibold text-blue-dark">Organisation liée</p>
+            <p class="text-sm text-gray-700">
+              {{ organization().name }} <span class="text-xs text-gray-500">(ID: {{ organization().id }})</span>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="flex flex-col sm:flex-row justify-end gap-4 pt-6">
+        <button type="button" (click)="cancel()" class="btn-cancel">
+          ⬅️ Annuler
+        </button>
+        <button type="submit" [disabled]="!isFormValid()" class="btn-submit" [class.opacity-50]="!isFormValid()">
+          <span>⚡</span>
+          <span>Publier l’événement</span>
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Astuces -->
+  <div class="tips-grid">
+    <div class="tip-card tip-orange">
+      <p class="text-3xl">⚡</p>
+      <p class="font-semibold text-orange">Énergie & Action</p>
+      <p class="text-sm text-gray-600">Publiez en < 2 min</p>
+    </div>
+    <div class="tip-card tip-blue">
+      <p class="text-3xl">🔵</p>
+      <p class="font-semibold text-blue">Fiabilité & Confiance</p>
+      <p class="text-sm text-gray-600">Données sécurisées</p>
+    </div>
+    <div class="tip-card tip-white">
+      <p class="text-3xl">⚪</p>
+      <p class="font-semibold text-gray-800">Clarté & Équilibre</p>
+      <p class="text-sm text-gray-600">Design intuitif</p>
+    </div>
+  </div>
+</main>

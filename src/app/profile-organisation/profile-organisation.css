@@ -1,71 +1,108 @@
-/* PAGE */
-.main-content {
-  max-width: 1200px;
-  margin: auto;
-  padding: 40px 20px;
-  font-family: "Open Sans", sans-serif;
+/* ========================================
+   PROFIL ORGANISATION – CSS PUR SANS TAILWIND
+   ======================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Open+Sans:wght@400;600&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-/* HERO */
+body {
+  font-family: 'Open Sans', sans-serif;
+  background: #f9fafb;
+  color: #1f2937;
+  min-height: 100vh;
+}
+
+/* === MAIN CONTENT === */
+.main-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+/* === HERO === */
 .hero {
   display: flex;
   gap: 40px;
-  background: linear-gradient(135deg, #ffa50020, #0057a820);
+  background: linear-gradient(135deg, rgba(255, 165, 0, 0.13), rgba(0, 87, 168, 0.13));
   padding: 40px;
   border-radius: 20px;
   margin-bottom: 40px;
+  box-shadow: 0 8px 20px rgba(0, 87, 168, 0.1);
+}
+
+@media (max-width: 768px) {
+  .hero {
+    flex-direction: column;
+    text-align: center;
+  }
 }
 
 .org-logo {
   width: 120px;
   height: 120px;
   border-radius: 20px;
-  background: linear-gradient(135deg, #ffa500, #0097A7);
+  background: linear-gradient(135deg, #FFA500, #0057A8);
   display: flex;
   align-items: center;
   justify-content: center;
   color: white;
   font-size: 45px;
+  box-shadow: 0 10px 25px rgba(0, 87, 168, 0.2);
+  border: 5px solid white;
 }
 
 .org-name {
   font-size: 34px;
-  font-weight: bold;
-  color: #0097A7;
+  font-weight: 800;
+  font-family: 'Montserrat', sans-serif;
+  color: #0057A8;
   margin-bottom: 5px;
 }
 
 .org-location {
   color: #666;
+  font-size: 16px;
 }
 
 .org-desc {
   margin: 10px 0;
   color: #444;
+  font-size: 15px;
 }
 
-/* TAGS */
+/* === TAGS === */
 .tags {
   display: flex;
   gap: 10px;
   margin: 15px 0;
   flex-wrap: wrap;
+  justify-content: center;
+}
+
+@media (min-width: 769px) {
+  .tags { justify-content: flex-start; }
 }
 
 .tag {
-  background: #0097A7;
+  background: #0057A8;
   color: white;
   padding: 5px 12px;
   border-radius: 25px;
   font-weight: bold;
   font-size: 13px;
+  font-family: 'Montserrat', sans-serif;
 }
 
-/* BUTTON - Ajouter événement */
+/* === BOUTON AJOUTER ÉVÉNEMENT === */
 .add-event-btn {
   padding: 12px 25px;
   color: white;
-  background: linear-gradient(135deg, #ffa500, #0097A7);
+  background: linear-gradient(135deg, #FFA500, #0057A8);
   border-radius: 30px;
   border: none;
   cursor: pointer;
@@ -76,28 +113,37 @@
   align-items: center;
   gap: 8px;
   transition: transform 0.25s ease;
+}
 
-  &:hover {
-    transform: translateY(-3px);
-  }
+.add-event-btn:hover {
+  transform: translateY(-3px);
 }
 
 .verified {
-  background: #0097A7;
+  background: #0057A8;
   color: white;
   display: inline-block;
   margin-top: 15px;
   padding: 6px 14px;
   border-radius: 20px;
   font-size: 13px;
+  font-family: 'Montserrat', sans-serif;
 }
 
-/* STATS */
+/* === STATS === */
 .stats {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 25px;
   margin-bottom: 40px;
+}
+
+@media (max-width: 900px) {
+  .stats { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 600px) {
+  .stats { grid-template-columns: 1fr; }
 }
 
 .stat-card {
@@ -106,12 +152,12 @@
   border-radius: 20px;
   text-align: center;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  transition: all 0.25s ease;
+}
 
-  &:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.2);
-  }
+.stat-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.2);
 }
 
 .stat-icon {
@@ -122,7 +168,8 @@
 .stat-number {
   font-size: 28px;
   font-weight: bold;
-  color: #0097A7;
+  color: #0057A8;
+  font-family: 'Montserrat', sans-serif;
 }
 
 .stat-number.email {
@@ -132,9 +179,10 @@
 
 .stat-label {
   color: #555;
+  font-size: 14px;
 }
 
-/* SECTION */
+/* === SECTIONS === */
 .section {
   background: white;
   padding: 25px;
@@ -145,30 +193,33 @@
 
 .section-title {
   font-size: 24px;
-  color: #0097A7;
+  color: #0057A8;
   margin-bottom: 20px;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 800;
 }
 
-/* À PROPOS */
+/* === À PROPOS === */
 .about p {
   margin-bottom: 15px;
   line-height: 1.6;
   color: #444;
+  font-size: 15px;
 }
 
-/* EVENTS */
+/* === ÉVÉNEMENTS === */
 .events {
   display: grid;
-  grid-template-columns: repeat(3, 1fr); /* 3 événements par ligne */
+  grid-template-columns: repeat(3, 1fr);
   gap: 25px;
+}
 
-  @media (max-width: 900px) {
-    grid-template-columns: repeat(2, 1fr); /* responsive tablette */
-  }
+@media (max-width: 900px) {
+  .events { grid-template-columns: repeat(2, 1fr); }
+}
 
-  @media (max-width: 600px) {
-    grid-template-columns: 1fr; /* responsive mobile */
-  }
+@media (max-width: 600px) {
+  .events { grid-template-columns: 1fr; }
 }
 
 .event-card {
@@ -177,33 +228,44 @@
   border-radius: 15px;
   display: flex;
   gap: 20px;
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
-
-  &:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 8px 15px rgba(0,0,0,0.2);
-  }
+  transition: all 0.25s ease;
 }
 
+.event-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+}
+
+/* === AUCUNE ICÔNE DANS LES ÉVÉNEMENTS === */
 .event-icon {
-  font-size: 35px;
-  color: #0097A7;
+  display: none !important;
+}
+
+/* === TEXTE ALIGNÉ À GAUCHE === */
+.event-card > div:last-child {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
 .event-title {
   font-weight: bold;
   margin-bottom: 5px;
-  color: #0097A7;
+  color: #0057A8;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 16px;
 }
 
 .event-info {
   color: #777;
+  font-size: 14px;
 }
 
-/* EMPTY */
+/* === EMPTY STATE === */
 .empty {
   font-style: italic;
   color: #888;
+  text-align: center;
+  padding: 20px;
+  font-size: 15px;
 }
-
-
