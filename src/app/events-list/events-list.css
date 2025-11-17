@@ -1,0 +1,57 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Open+Sans:wght@400;500;600&display=swap');
+
+/* ===== HERO SECTION ===== */
+.hero {
+  background: linear-gradient(to right, #FFA500, #0097A7);
+  color: white;
+  text-align: center;
+  padding: 70px 20px;
+}
+
+.hero h1 {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+}
+
+.hero p {
+  font-size: 1.1rem;
+  margin-bottom: 20px;
+}
+
+.search-bar input {
+  width: 60%;
+  max-width: 600px;
+  padding: 10px 15px;
+  border-radius: 25px;
+  border: none;
+  outline: none;
+  font-size: 1rem;
+  text-align: center;
+}
+
+/* ===== LISTE DES ÉVÉNEMENTS ===== */
+.events {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+  padding: 50px;
+  justify-items: center;
+  background: #f9f9f9;
+  min-height: 70vh;
+}
+
+.no-events,
+.loading {
+  grid-column: 1 / -1;
+  text-align: center;
+  font-size: 1.3rem;
+  color: #666;
+  padding: 60px 20px;
+}
+
+.loading {
+  color: #0097A7;
+  font-weight: 600;
+}
