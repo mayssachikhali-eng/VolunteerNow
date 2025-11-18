@@ -1,9 +1,10 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-header-accueil',
-  imports: [CommonModule],
+  imports: [CommonModule, RouterLink],
   templateUrl: './header-accueil.html',
   styleUrls: ['./header-accueil.css'],
 })
@@ -17,4 +18,5 @@ isMobileMenuOpen = false;
   closeMobileMenu() {
     this.isMobileMenuOpen = false;
   }
+  
 }

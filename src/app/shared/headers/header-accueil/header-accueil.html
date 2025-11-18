@@ -8,8 +8,8 @@
 
     <!-- Liens (desktop) -->
     <div class="nav-links" [class.active]="isMobileMenuOpen">
-      <a routerLink="/about" class="nav-item" (click)="closeMobileMenu()">
-         À propos
+      <a routerLink="/a-propos" class="nav-item" (click)="closeMobileMenu()">
+        À propos
       </a>
     </div>
 
@@ -21,10 +21,12 @@
     </button>
   </div>
 
-  <!-- Menu mobile (ouvert) -->
+  <!-- Menu Mobile -->
   <div class="mobile-menu" [class.active]="isMobileMenuOpen">
-    <a routerLink="/about" class="mobile-item" (click)="closeMobileMenu()">
-       À propos
+    <a routerLink="/a-propos" class="mobile-item" (click)="closeMobileMenu()">
+      <span class="nav-icon">🤝</span>
+      À propos
     </a>
   </div>
 </nav>
+

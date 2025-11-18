@@ -1,5 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap');
 
+/*************************** CONTENEUR IMAGE************************/
 .container{
     margin-top: 80px;
     display: grid;
@@ -43,6 +44,7 @@ h1{
     font-weight: 800;
 }
 
+/************************** AUTHENTICATION BOX ************************/
 .Connexion{
     background-color: white;
     border: 1px solid white;
@@ -144,7 +146,9 @@ a:hover{
     background-color: #0097A7;
 }
 
-/* 
+
+
+/***********************************INFOS******************************/
 section{
 
     display: flex;
@@ -159,68 +163,7 @@ section{
 }
 
 
-.box{
-    display: flex;
-    flex-direction: column;
-    align-content: space-around;
-    align-items: center;
-    font-family: 'Montserrat', sans-serif;
-    padding-left: 30px;
-    padding-right: 30px;
-    padding-top: 30px;
-    /* padding: 30px; */
-    /* height: 200px;
-    width: 240px;
-    border: none; 
-    border-radius: 15px;
-    background: linear-gradient(45deg, rgba(255,165,0,0.1), rgba(0,87,168,0.1));
-    box-shadow: 0 8px 20px rgba(0,87,168,0.12);
-    transition: box-shadow 0.3s ease;
-}
-
-.box:hover{
-    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
-}
-
-.icon {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  font-size: 50px;
-  color: white;
-  height: 120px;
-  width: 120px;
-  background: linear-gradient(135deg, #ffa600c3, #0096a7af);
-  border: none;
-  border-radius: 50%;
-  margin: 0 auto;
-}
-
-.box h3{
-    color: #0097A7;
-} */
-
-/* ==== SECTION 4 CADRES – DESIGN IDENTIQUE À L'IMAGE ==== */
-/* section {
-  padding: 4rem 1.5rem;
-  background-color: #FFFFFF;
-} */
-
-section{
-
-    display: flex;
-    flex-direction: row;
-    justify-content: space-around;
-    margin-top: 70px;
-    margin-bottom: 70px;
-    margin-left: 110px;
-    margin-right: 110px;
-    gap: 20px;
-    text-align: center;
-}
-
-
-/* ==== CARTE (box) ==== */
+/* BOX */
 .box {
   background: linear-gradient(135deg, #FFF8F0 0%, #F5F5F5 100%);
   border-radius: 1.5rem;
@@ -248,7 +191,7 @@ section{
     0 15px 35px -5px rgba(0, 0, 0, 0.06);
 }
 
-/* Effet de fond très léger (comme dans l'image) */
+/* Effet de fond*/
 .box::before {
   content: '';
   position: absolute;
@@ -264,7 +207,7 @@ section{
   z-index: 1;
 }
 
-/* ==== ICÔNE RONDE (comme dans l'image) ==== */
+/* ICÔNE */
 .icon {
   width: 5.5rem;
   height: 5.5rem;
@@ -308,7 +251,7 @@ section{
   letter-spacing: -0.5px;
 }
 
-/* ==== TEXTE ==== */
+/* TEXTE */
 .box p {
   font-family: 'Open Sans', sans-serif;
   font-size: 0.875rem;
@@ -318,6 +261,156 @@ section{
   max-width: 260px;
 }
 
-/* div{
-    border: 1px solid black;
-}  */
+/*************************** RESPONSIVE *************************************/
+
+/******** TABLETTE (≤ 1024px) ********/
+@media (max-width: 1024px) {
+  .container {
+    grid-template-columns: 1fr;
+    padding: 60px 40px;
+    gap: 40px;
+    text-align: center;
+    place-items: center;
+  }
+
+  .introduction {
+    width: 90%;
+    padding: 10px;
+  }
+
+  .Connexion {
+    width: 450px;
+    height: auto;
+    padding-bottom: 30px;
+  }
+}
+
+/******** MOBILE LARGE (≤ 768px) ********/
+@media (max-width: 768px) {
+  .container {
+    padding: 40px 20px;
+    margin-top: 50px;
+  }
+
+  .introduction {
+    width: 100%;
+    padding: 0;
+  }
+
+  h1 {
+    font-size: 36px;
+    line-height: 45px;
+  }
+
+  .introduction p {
+    font-size: 16px;
+    line-height: 26px;
+  }
+
+  .Connexion {
+    width: 95%;
+    height: auto;
+    padding-bottom: 30px;
+  }
+
+  .authentification {
+    padding: 20px;
+  }
+
+  .cnxButton {
+    height: 48px;
+    font-size: 16px;
+  }
+}
+
+/******** MOBILE SMALL (≤ 480px) ********/
+@media (max-width: 480px) {
+  .container {
+    padding: 20px 10px;
+    gap: 20px;
+  }
+
+  h1 {
+    font-size: 28px;
+    line-height: 35px;
+  }
+
+  .inputChamp {
+    height: 40px;
+    font-size: 15px;
+  }
+
+  .Connexion {
+    width: 100%;
+    border-radius: 15px;
+  }
+}
+section {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    margin: 70px 110px;
+    gap: 20px;
+}
+
+/******** TABLETTE (≤ 1024px) ********/
+@media (max-width: 1024px) {
+  section {
+    margin: 60px auto;
+    padding: 0 40px;
+    gap: 30px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .box {
+    max-width: 320px;
+  }
+}
+
+/******** MOBILE LARGE (≤ 768px) ********/
+@media (max-width: 768px) {
+  section {
+    margin: 40px auto;
+    padding: 0 20px;
+    flex-direction: column;
+    gap: 25px;
+  }
+
+  .box {
+    max-width: 100%;
+    width: 100%;
+    padding: 1.8rem 1.5rem;
+  }
+
+  .icon {
+    width: 4.2rem;
+    height: 4.2rem;
+    font-size: 1.6rem;
+  }
+
+  .box h3 {
+    font-size: 1.15rem;
+  }
+
+  .box p {
+    font-size: 0.85rem;
+  }
+}
+
+/******** MOBILE SMALL (≤ 480px) ********/
+@media (max-width: 480px) {
+  section {
+    padding: 0 10px;
+  }
+
+  .box {
+    padding: 1.5rem 1.2rem;
+  }
+
+  .icon {
+    width: 3.6rem;
+    height: 3.6rem;
+    font-size: 1.4rem;
+  }
+}

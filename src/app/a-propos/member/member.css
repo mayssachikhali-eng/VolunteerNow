@@ -1,6 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap');
 
-.memberinfos{border-radius: 25px;
+.memberinfos{
+    border-radius: 25px;
     box-shadow: 0 12px 25px rgba(0, 0, 0, 0.18);
     width: 400px;
     height: 360px;
@@ -19,7 +20,7 @@ img{
 
 .name{
     display: flex;
-    justify-content: center;  /* centre horizontalement */
+    justify-content: center; 
     align-items: center;
     margin-top: -8px;
     width: 400px;

@@ -1,48 +1,12 @@
-/* ==========================================================================
-   VOLUNTEERNOW – STYLE GLOBAL PREMIUM
-   Thème : 🟠 Orange (#FFA500) – Énergie & Action
-          🔵 Bleu (#0097A7)   – Fiabilité & Confiance
-          ⚪ Blanc (#FFFFFF)  – Clarté & Équilibre
-   Police : Montserrat (titres) / Open Sans (texte)
-   Auteur : Grok – xAI
-   Date   : 16 novembre 2025, 20:23 CET (Tunisie)
-   ========================================================================== */
 
-/* ==========================================================================
-   1. IMPORTS & RESET
-   ========================================================================== */
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Open+Sans:wght@400;600;700&display=swap');
-
-/* Reset universel – évite les conflits de styles */
-*, *::before, *::after {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-/* Base du body – fond doux + typographie */
-body {
-  font-family: 'Open Sans', sans-serif;
-  background: linear-gradient(to bottom, #f8f9fa, #ffffff);
-  color: #01262b;
-  line-height: 1.6;
-  min-height: 100vh;
-}
-
-/* Titres globaux */
+/************************* Titres globaux ************************/
 h1, h2, h3 {
   font-family: 'Montserrat', sans-serif;
   font-weight: 700;
   margin: 0;
 }
 
-/* ==========================================================================
-   2. COMPOSANT PRINCIPAL : ÉVÉNEMENT (.event)
-   ========================================================================== */
+/* ************************* COMPOSANT ÉVÉNEMENT  **************************/
 .event {
   position: relative;
   display: flex;
@@ -64,13 +28,13 @@ h1, h2, h3 {
   animation: fadeInUp 0.7s ease-out forwards;
 }
 
-/* Hover : effet de soulèvement */
+
 .event:hover {
   transform: translateY(-8px);
   box-shadow: 0 28px 50px rgba(255, 165, 0, 0.25);
 }
 
-/* Titre principal */
+
 .event h1 {
   font-size: 4.2rem;
   font-weight: 800;
@@ -80,7 +44,7 @@ h1, h2, h3 {
   letter-spacing: -0.5px;
 }
 
-/* Métadonnées (date, statut) */
+/************************** SPAN **************************/
 .event .meta {
   display: flex;
   flex-wrap: wrap;
@@ -112,9 +76,7 @@ h1, h2, h3 {
   transform: translateY(-2px);
 }
 
-/* ==========================================================================
-   3. GRILLE D'INFORMATIONS (.infos + .box)
-   ========================================================================== */
+/************************** GRILLE D'INFORMATIONS **************************/
 .infos {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -137,19 +99,19 @@ h1, h2, h3 {
   animation: fadeInUp 0.7s ease-out forwards;
 }
 
-/* Effet hover sur chaque boîte */
+
 .box:hover {
   transform: translateY(-6px);
   box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
 }
 
-/* Icône */
+
 .box .icon {
   font-size: 2.6rem;
   filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
 }
 
-/* Sous-titre */
+
 .box h2 {
   font-size: 0.8rem;
   font-weight: 600;
@@ -159,31 +121,26 @@ h1, h2, h3 {
   color: #0097A7;
 }
 
-/* Contenu */
+
 .box p {
   font-weight: 600;
   font-size: 1.1rem;
   color: #01262b;
 }
 
-/* --- Couleurs par catégorie --- */
+/* Couleurs par catégorie*/
 .lieu     { background: linear-gradient(135deg, #FFF8F1, #FFF3E0); border-color: #FFE0B2; }
-.lieu .icon { color: #FF6B35; }
 
 .categorie { background: linear-gradient(135deg, #E8F8FC, #DBF5FA); border-color: #B6ECF6; }
-.categorie .icon { color: #0097A7; }
 
 .places    { background: linear-gradient(135deg, #F0FFF8, #E6FFF4); border-color: #B5EFD2; }
-.places .icon { color: #22C55E; }
 
 /* Délais d'animation pour effet cascade */
 .box:nth-child(1) { animation-delay: 0.1s; }
 .box:nth-child(2) { animation-delay: 0.2s; }
 .box:nth-child(3) { animation-delay: 0.3s; }
 
-/* ==========================================================================
-   4. SECTION DESCRIPTION
-   ========================================================================== */
+/************************** SECTION DESCRIPTION **************************/
 .Description {
   margin: 80px auto;
   max-width: 1200px;
@@ -201,7 +158,7 @@ h1, h2, h3 {
   padding-left: 60px;
 }
 
-/* Barre décorative orange */
+/* Barre décorative */
 .Description h1::before {
   content: "";
   position: absolute;
@@ -221,9 +178,7 @@ h1, h2, h3 {
   text-align: justify;
 }
 
-/* ==========================================================================
-   5. BOUTON RÉSERVATION (.Reserver + .ReserveBTN + badge)
-   ========================================================================== */
+/* ************************* BOUTON RÉSERVATION **************************/
 .Reserver {
   display: flex;
   flex-direction: column;
@@ -236,10 +191,10 @@ h1, h2, h3 {
   animation: fadeInUp 0.5s ease-out forwards;
 }
 
-/* Bouton principal */
+
 .ReserveBTN {
   padding: 16px 48px;
-  margin-bottom: 20px;
+  margin-bottom: 10px;
   border-radius: 28px;
   font-family: 'Montserrat', sans-serif;
   font-weight: 700;
@@ -260,7 +215,7 @@ h1, h2, h3 {
   text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
 }
 
-/* Effet ripple au hover */
+
 .ReserveBTN::before {
   content: '';
   position: absolute;
@@ -299,7 +254,7 @@ h1, h2, h3 {
   justify-content: center;
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.16);
   backdrop-filter: blur(10px);
-  opacity: 0;
+  opacity: 1;
   transform: scale(0.8) translateY(10px);
   transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
@@ -325,9 +280,9 @@ h1, h2, h3 {
 .status-error    > div { background: linear-gradient(135deg, #EF4444, #DC2626); box-shadow: 0 0 24px rgba(239,68,68,0.55); opacity: 1; transform: scale(1) translateY(0); animation: shake 0.6s ease-in-out, confettiPop 1.4s ease-out forwards; }
 .status-error    > div::before { content: '\f057'; }
 
-/* ==========================================================================
-   6. CARD ORGANISATION
-   ========================================================================== */
+
+
+/************************** INFOS ORGANISATION *************************/
 .Organisation {
   display: flex;
   align-items: center;
@@ -369,7 +324,7 @@ h1, h2, h3 {
 
 .Organisation:hover img { transform: scale(1.08); box-shadow: 0 8px 24px rgba(255, 165, 0, 0.3); }
 
-/* Détails */
+/*DETAILS */
 .Organisation .details {
   flex: 1;
   display: flex;
@@ -428,9 +383,7 @@ h1, h2, h3 {
   box-shadow: 0 10px 24px rgba(0, 151, 167, 0.4);
 }
 
-/* ==========================================================================
-   7. ANIMATIONS
-   ========================================================================== */
+/************************** ANIMATIONS **************************/
 @keyframes fadeInUp {
   from { opacity: 0; transform: translateY(20px); }
   to   { opacity: 1; transform: translateY(0); }
@@ -463,9 +416,7 @@ h1, h2, h3 {
   20%, 40%, 60%, 80% { transform: translateX(5px); }
 }
 
-/* ==========================================================================
-   8. RESPONSIVE DESIGN (Mobile First → Desktop)
-   ========================================================================== */
+/************************** RESPONSIVE DESIGN **************************/
 
 /* Petits écrans (mobile) */
 @media (max-width: 480px) {
@@ -518,7 +469,3 @@ h1, h2, h3 {
     padding-right: 0;
   }
 }
-
-/* ==========================================================================
-   FIN DU STYLE – PRÊT À COPIER-COLLER
-   ========================================================================== */

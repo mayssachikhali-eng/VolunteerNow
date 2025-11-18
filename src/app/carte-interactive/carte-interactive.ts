@@ -14,7 +14,7 @@ export class CarteInteractive implements AfterViewInit {
 
   event = {
     name:"Don du Sang",
-    localisation: "Nabeul"
+    localisation: "tunis"
   };
   
   cityCoords: any = {
@@ -48,8 +48,12 @@ export class CarteInteractive implements AfterViewInit {
     const coords = this.cityCoords[this.event.localisation.toLowerCase()];
 if (coords) {
   const icon = L.divIcon({
-    className:'marekr',
-    html: `<div style="font-size: 30px; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));">📍</div>`,
+    className:'',
+    html:`<div style="font-size: 30px;
+          filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+          animation: bounceIn 1s ease-out forwards;
+          transform-origin: center bottom;
+          display: inline-block;">&#x1F4CD;</div>`,
     iconSize: [40, 40],
     iconAnchor: [20, 40],
     popupAnchor: [0, -40]
