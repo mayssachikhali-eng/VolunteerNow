@@ -1,21 +1,14 @@
 // src/app/app.routes.ts
 import { Routes } from '@angular/router';
-import { ProfileOrganisation } from './profile-organisation/profile-organisation';
-import { ProfileBenevole } from './profile-benevole/profile-benevole';
-import { AjoutEvenement } from './ajout-evenement/ajout-evenement';
+import { Accueil } from './accueil/accueil';
+import { APropos } from './a-propos/a-propos';
+import { CarteInteractive } from './carte-interactive/carte-interactive';
+import { EventDetails } from './event-details/event-details';
 
-// Import de tes composants
-import { EventsList } from './events-list/events-list';
-import { InscriptionBenevoleComponent } from './inscription-benevole/inscription-benevole';
-import { InscriptionOrganisationComponent } from './inscription-organisation/inscription-organisation';
 
 export const routes: Routes = [
-  { path: '', component: EventsList },
-  { path: 'events', component: EventsList },
-  { path: 'volunteer', component: EventsList }, // ← ajout
-  { path: 'benevole', component: InscriptionBenevoleComponent },
-  { path: 'organization', component: EventsList },
-  { path: 'organisation', component: InscriptionOrganisationComponent },
-  { path: '**', redirectTo: '' }
+    {path:'' , component: Accueil, title:'VolunteerNOW'},
+    {path:'a-propos' , component: APropos, title:'A Propos | VolunteerNOW'},
+    {path:'carte-interactive' , component: CarteInteractive, title:'carte-intercative | VolunteerNOW'},
+    {path:'detail-evenement' , component: EventDetails, title:'detail-evenement | VolunteerNOW'}
 ];
-

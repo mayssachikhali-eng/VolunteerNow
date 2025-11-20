@@ -1,5 +1,5 @@
-<nav class="navbar">
-  <div class="navbar-container">
+<nav class="header">
+  <div class="header-container">
     
     <!-- Logo -->
     <div class="navbar-logo">
@@ -7,24 +7,26 @@
     </div>
 
     <!-- Liens (desktop) -->
-    <div class="navbar-links" [class.active]="isMobileMenuOpen">
-      <a routerLink="/about" class="nav-link" (click)="closeMobileMenu()">
-         À propos
+    <div class="nav-links" [class.active]="isMobileMenuOpen">
+      <a routerLink="/a-propos" class="nav-item" (click)="closeMobileMenu()">
+        À propos
       </a>
     </div>
 
     <!-- Hamburger (mobile) -->
     <button class="hamburger" (click)="toggleMobileMenu()" [class.active]="isMobileMenuOpen">
       <span class="bar"></span>
-      <span class="bar"></span>
+      <span class="bar"></span> 
       <span class="bar"></span>
     </button>
   </div>
 
-  <!-- Menu mobile (ouvert) -->
-  <div class="mobile-menu" *ngIf="isMobileMenuOpen">
-    <a routerLink="/about" class="mobile-link" (click)="closeMobileMenu()">
-       À propos
+  <!-- Menu Mobile -->
+  <div class="mobile-menu" [class.active]="isMobileMenuOpen">
+    <a routerLink="/a-propos" class="mobile-item" (click)="closeMobileMenu()">
+      <span class="nav-icon">🤝</span>
+      À propos
     </a>
   </div>
 </nav>
+
