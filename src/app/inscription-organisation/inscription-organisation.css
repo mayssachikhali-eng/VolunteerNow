@@ -3,52 +3,6 @@
    Couleurs codées sans variables
 ================================ */
 
-main {
-  margin: 80px auto 50px;
-}
-
-/* HEADER */
-.header {
-  position: sticky;
-  top: 0;
-  background: #FFFFFF;
-  box-shadow: 0 4px 12px rgba(0,0,0,.1);
-  z-index: 50;
-}
-.header .container {
-  max-width: 1200px;
-  margin: 0 auto;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 1rem 1.5rem;
-}
-
-/* LOGO */
-.logo {
-  display: flex;
-  align-items: center;
-  gap: .75rem;
-  text-decoration: none;
-}
-.logo-circle {
-  width: 40px;
-  height: 40px;
-  background: linear-gradient(135deg, #FFA500, #0097A7);
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: white;
-  font-size: 1.25rem;
-}
-.logo-text {
-  font-family: 'Montserrat', sans-serif;
-  font-weight: 800;
-  font-size: 1.5rem;
-  color: #0097A7;
-}
-
 /* NAVIGATION */
 .nav {
   display: none;
@@ -109,12 +63,23 @@ main {
 /* FORMULAIRE */
 .form {
   background: white;
-  padding: 2rem;
+  padding: 2rem ;
   border-radius: 1.5rem;
   box-shadow: 0 15px 35px rgba(0,0,0,.1);
 }
 @media (min-width: 768px) { 
   .form { padding: 3rem; } 
+}
+
+.section,
+.field,
+.radio-grid,
+.grid,
+.actions,
+.success,
+.error {
+  padding-left: 1rem;
+  padding-right: 1rem;
 }
 
 /* SECTIONS DU FORM */
@@ -333,4 +298,16 @@ main {
   0% { transform: scale(1); opacity: .6; }
   70% { transform: scale(1.4); opacity: 0; }
   100% { transform: scale(1.4); opacity: 0; }
+}
+@media (min-width: 768px) {
+  .section,
+  .field,
+  .radio-grid,
+  .grid,
+  .actions,
+  .success,
+  .error {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
 }
