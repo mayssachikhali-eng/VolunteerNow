@@ -1,0 +1,94 @@
+<!-- HERO PROFIL -->
+<section class="hero">
+  <div class="avatar">A</div>
+  <div class="hero-info">
+    <h1>{{ userName() }}</h1>
+    <p class="join-text">Volontaire engagé depuis {{ joinYear() }}</p>
+
+    <div class="tags">
+      @for (interest of interests(); track interest) {
+        <span class="tag" 
+              [ngClass]="{
+                'tag-ecology': interest === 'Écologie',
+                'tag-solidarity': interest === 'Solidarité',
+                'tag-education': interest === 'Éducation'
+              }">
+          @switch (interest) {
+            @case ('Écologie') { Eco }
+            @case ('Solidarité') { Heart }
+            @case ('Éducation') { School }
+          }
+          {{ interest }}
+        </span>
+      }
+    </div>
+
+    <button class="btn-edit">Modifier le profil</button>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats">
+  <div class="stat-card">
+    <div class="stat-icon">Trophy</div>
+    <div class="stat-value">{{ eventsCount() }}</div>
+    <div class="stat-label">Événements</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon">Star</div>
+    <div class="stat-value">{{ rating() }}</div>
+    <div class="stat-label">Note moyenne</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon">Medal</div>
+    <div class="stat-value">{{ badgesCount() }}</div>
+    <div class="stat-label">Badges gagnés</div>
+  </div>
+</section>
+
+<!-- BADGES -->
+<section class="badges">
+  <h2>Medal Mes Badges</h2>
+  <div class="badges-grid">
+    @for (badge of badges(); track badge.name) {
+      <div class="badge-item" [class.locked]="!badge.unlocked">
+        <div class="badge-circle" [class.locked-circle]="!badge.unlocked">
+          {{ badge.icon }}
+        </div>
+        <p>{{ badge.name }}</p>
+      </div>
+    }
+  </div>
+</section>
+
+<!-- ÉVÉNEMENTS -->
+<section class="events">
+  <h2> Derniers événements</h2>
+  <div class="events-list">
+    @for (event of recentEvents(); track event.title) {
+      <div class="event-item" [class.upcoming]="event.status === 'upcoming'">
+        <div class="event-info">
+          <span class="event-icon">{{ event.icon }}</span>
+          <div>
+            <p class="event-title">{{ event.title }}</p>
+            <p class="event-meta">{{ event.date }} • {{ event.location }}</p>
+          </div>
+        </div>
+        <span class="event-status" 
+              [ngClass]="{
+                'status-completed': event.status === 'completed',
+                'status-upcoming': event.status === 'upcoming'
+              }">
+          {{ event.status === 'completed' ? 'Terminé' : 'À venir' }}
+        </span>
+      </div>
+    }
+  </div>
+  <button class="btn-full">Voir tout l'historique</button>
+</section>
+
+<!-- BOUTON CHATBOT FLOTTANT -->
+<div class="chatbot-btn" (click)="openChatbot()" title="Discuter avec le chatbot">
+  <div class="pulse"></div>
+  <span>Robot</span>
+</div>
