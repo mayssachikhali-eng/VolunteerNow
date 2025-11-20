@@ -1,5 +1,8 @@
 // src/app/app.routes.ts
 import { Routes } from '@angular/router';
+import { ProfileOrganisation } from './profile-organisation/profile-organisation';
+import { ProfileBenevole } from './profile-benevole/profile-benevole';
+import { AjoutEvenement } from './ajout-evenement/ajout-evenement';
 
 // Import de tes composants
 import { EventsList } from './events-list/events-list';

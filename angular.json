@@ -18,7 +18,13 @@
             "assets": [
               {
                 "glob": "**/*",
-                "input": "public"
+                "input": "src/assets/",
+                "output": "/assets/"
+              },
+              {
+                "glob": "**/*",
+                "input": "src/app/assets/",
+                "output": "/assets/"
               }
             ],
             "styles": [
@@ -76,7 +82,13 @@
             "assets": [
               {
                 "glob": "**/*",
-                "input": "public"
+                "input": "src/assets/",
+                "output": "/assets/"
+              },
+              {
+                "glob": "**/*",
+                "input": "src/app/assets/",
+                "output": "/assets/"
               }
             ],
             "styles": [
@@ -86,5 +98,8 @@
         }
       }
     }
+  },
+  "cli": {
+    "analytics": "6188612d-2ccb-4c4e-ba62-d25bdc101b95"
   }
 }

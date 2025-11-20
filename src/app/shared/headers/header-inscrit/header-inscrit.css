@@ -1,0 +1,264 @@
+/* ==== RESET GLOBAL & TYPOGRAPHIE ==== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ==== POLICES (Google Fonts) ==== */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Open+Sans:wght@400;600;700&display=swap');
+
+/* ==== HEADER PRINCIPAL ==== */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 90px;
+  background: #FFFFFF;
+  box-shadow: 0 8px 20px rgba(0, 87, 168, 0.18);
+  z-index: 1000;
+  font-family: 'Open Sans', sans-serif;
+  transition: all 0.3s ease;
+}
+
+/* Effet au scroll */
+.header.scrolled {
+  height: 76px;
+  box-shadow: 0 8px 20px rgba(0, 87, 168, 0.3);
+  backdrop-filter: blur(10px);
+  background: rgba(255, 255, 255, 0.96);
+}
+
+/* ==== CONTENEUR – MÊMES MARGES QUE LE PREMIER NAVBAR (ÉQUILIBRÉ & AÉRÉ) ==== */
+.header-container {
+  max-width: 1400px; /* ← Comme le premier */
+  margin: 0 auto;
+  padding: 0 1.5rem; /* ← Même base que le premier (1.5rem) */
+  height: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: padding 0.3s ease;
+}
+
+.header.scrolled .header-container {
+  padding: 0 1.25rem; /* ← Même logique que le premier : compact au scroll */
+}
+
+/* ==== LOGO ==== */
+.logo {
+  width: 250px;
+  height: 70px;
+  transition: all 0.3s ease;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.05));
+}
+
+.header.scrolled .logo {
+  width: 250px;
+  height: 62px;
+}
+
+.logo:hover {
+  transform: translateY(-1px) scale(1.02);
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.1));
+}
+
+/* ==== LIENS DESKTOP ==== */
+.nav-links {
+  display: none;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.nav-item {
+  position: relative;
+  color: #0057A8;
+  font-weight: 600;
+  font-size: 1rem;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0;
+  transition: color 0.3s ease;
+}
+
+.nav-item::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: #FFA500;
+  transition: width 0.3s ease;
+}
+
+.nav-item:hover {
+  color: #FFA500;
+}
+
+.nav-item:hover::after {
+  width: 100%;
+}
+
+.nav-icon {
+  font-size: 1.2rem;
+  transition: transform 0.3s ease;
+}
+
+.nav-item:hover .nav-icon {
+  transform: scale(1.1);
+}
+
+/* ==== HAMBURGER ==== */
+.hamburger {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 10px;
+  border-radius: 8px;
+  transition: background 0.2s ease;
+  z-index: 1001;
+}
+
+.hamburger:hover {
+  background: rgba(255, 165, 0, 0.08);
+}
+
+.hamburger .bar {
+  width: 28px;
+  height: 3px;
+  background: #0057A8;
+  border-radius: 2px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-origin: center;
+}
+
+.hamburger.active .bar:nth-child(1) {
+  transform: translateY(8px) rotate(45deg);
+  background: #FFA500;
+}
+.hamburger.active .bar:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0);
+}
+.hamburger.active .bar:nth-child(3) {
+  transform: translateY(-8px) rotate(-45deg);
+  background: #FFA500;
+}
+
+/* ==== MENU MOBILE – MÊME ESPACE QUE LE PREMIER ==== */
+.mobile-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: #FFFFFF;
+  border-top: 1px solid #eee;
+  padding: 1.25rem 1.5rem; /* ← Identique au premier navbar */
+  box-shadow: 0 8px 20px rgba(0,87,168,0.3);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px);
+  transition: all 0.3s ease;
+}
+
+.mobile-menu.active {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  display: block !important;
+}
+
+.mobile-item {
+  display: block;
+  padding: 0.875rem 0; /* ← Identique au premier */
+  color: #0057A8;
+  font-weight: 600;
+  font-size: 1.1rem;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  border-bottom: 1px solid #f0f0f0;
+  transition: all 0.3s ease;
+}
+
+.mobile-item:last-child {
+  border-bottom: none;
+}
+
+.mobile-item:hover {
+  color: #FFA500;
+  padding-left: 0.5rem;
+  background: rgba(255, 165, 0, 0.03);
+}
+
+/* ==== RESPONSIVE – MÊMES MARGES QUE LE PREMIER NAVBAR ==== */
+@media (min-width: 768px) {
+  .header-container {
+    padding: 0 2rem; /* ← Identique au premier */
+  }
+
+  .nav-links {
+    display: flex;
+  }
+
+  .hamburger {
+    display: none;
+  }
+
+  .mobile-menu {
+    display: none !important;
+  }
+}
+
+@media (min-width: 1024px) {
+  .header-container {
+    max-width: 1200px;
+    padding: 0 2rem; /* ← Identique au premier */
+  }
+
+  .logo {
+    width: 200px;
+    height: 74px;
+  }
+
+  .header.scrolled .logo {
+    width: 180px;
+    height: 66px;
+  }
+
+  .nav-item {
+    font-size: 1.05rem;
+  }
+}
+
+@media (min-width: 1400px) {
+  .header-container {
+    max-width: 1400px;
+    padding: 0 2.5rem; /* ← Identique au premier (grand écran) */
+  }
+}
+
+/* ==== ACCESSIBILITÉ ==== */
+.nav-item:focus,
+.mobile-item:focus,
+.hamburger:focus {
+  outline: 2px solid #FFA500;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
