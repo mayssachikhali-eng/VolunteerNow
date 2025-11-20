@@ -1,18 +1,11 @@
 
-/************************* Titres globaux ************************/
-h1, h2, h3 {
-  font-family: 'Montserrat', sans-serif;
-  font-weight: 700;
-  margin: 0;
-}
-
 /* ************************* COMPOSANT ÉVÉNEMENT  **************************/
 .event {
   position: relative;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  margin: 50px auto;
+  margin: 150px auto 80px;
   padding: 50px  !important;
   max-width: 1200px;
   height: 420px;
