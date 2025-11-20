@@ -1,0 +1,14 @@
+<div class="card">
+  <img [src]="event.imageUrl || 'assets/default-event.jpg'" alt="{{ event.title }}">
+  <div class="card-body">
+    <h3>{{ event.title }}</h3>
+    <p class="meta">📅 {{ event.date }} • 📍 {{ event.city }}</p>
+    <p class="desc">{{ event.description }}</p>
+
+    <div class="card-actions">
+      <!-- lien Détail (ton ami fera la page) -->
+      <a [routerLink]="['/event', event.id]" class="btn btn-blue">Détail</a>
+      <button class="btn btn-orange">Participer</button>
+    </div>
+  </div>
+</div>
