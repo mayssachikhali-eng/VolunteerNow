@@ -1,3 +1,4 @@
+// src/app/app.routes.ts
 import { Routes } from '@angular/router';
 import { Accueil } from './accueil/accueil';
 import { APropos } from './a-propos/a-propos';

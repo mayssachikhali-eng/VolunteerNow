@@ -1,0 +1,36 @@
+<section class="hero">
+  <h1>{{ title }}</h1>
+  <p *ngIf="title.includes('Tous les événements')">
+    Participez à des actions solidaires et faites la différence dès aujourd’hui.
+  </p>
+  
+  <div class="search-bar">
+    <input 
+      type="text" 
+      placeholder="🔍 Rechercher un événement par nom ou ville..."
+      [(ngModel)]="searchText"
+    >
+  </div>
+</section>
+
+<section class="events">
+  <ng-container *ngIf="!loading; else loadingTpl">
+
+    <!-- Liste des événements filtrés -->
+    <app-event-card 
+      *ngFor="let ev of filteredEvents" 
+      [event]="ev">
+    </app-event-card>
+
+    <!-- Message si aucun événement trouvé -->
+    <div *ngIf="filteredEvents.length === 0" class="no-events">
+      Aucun événement trouvé pour le moment.
+    </div>
+
+  </ng-container>
+
+  <!-- Template de chargement -->
+  <ng-template #loadingTpl>
+    <div class="loading">Chargement des événements…</div>
+  </ng-template>
+</section>
