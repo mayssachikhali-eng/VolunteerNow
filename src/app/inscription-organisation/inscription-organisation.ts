@@ -2,11 +2,15 @@
 import { Component } from '@angular/core';
 import { FormsModule, NgForm } from '@angular/forms';
 import { CommonModule } from '@angular/common';
+import { Footer } from "../shared/footer/footer";
+import { ChatbotButton } from "../chatbot/chatbot-button/chatbot-button";
+import { RouterLink } from "@angular/router";
+import { HeaderInscrit } from "../shared/headers/header-inscrit/header-inscrit";
 
 @Component({
   selector: 'app-inscription-organisation',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, Footer, ChatbotButton, RouterLink, HeaderInscrit],
   templateUrl: './inscription-organisation.html',
   styleUrl: './inscription-organisation.css'
 })

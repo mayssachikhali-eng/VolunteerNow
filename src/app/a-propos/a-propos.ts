@@ -4,6 +4,7 @@ import { ImpactSectionComponent } from "./impact-section-component/impact-sectio
 import { Member } from "./member/member";
 import { Footer } from '../shared/footer/footer';
 import { ChatbotButton } from "../chatbot/chatbot-button/chatbot-button";
+import { RouterLink } from "@angular/router";
 
 export type Teammate = {
   name:string,
@@ -12,7 +13,7 @@ export type Teammate = {
 
 @Component({
   selector: 'app-a-propos',
-  imports: [CommonModule, ImpactSectionComponent, Member, Footer, ChatbotButton],
+  imports: [CommonModule, ImpactSectionComponent, Member, Footer, ChatbotButton, RouterLink],
   templateUrl: './a-propos.html',
   styleUrl: './a-propos.css',
 })

@@ -1,46 +1,45 @@
+<app-header-commun></app-header-commun>
+
 <!-- HERO PROFIL -->
 <section class="hero">
   <div class="avatar">A</div>
   <div class="hero-info">
     <h1>{{ userName() }}</h1>
-    <p class="join-text">Volontaire engagé depuis {{ joinYear() }}</p>
+    <p class="join-text">Quote | Bio</p>
 
     <div class="tags">
       @for (interest of interests(); track interest) {
         <span class="tag" 
               [ngClass]="{
-                'tag-ecology': interest === 'Écologie',
-                'tag-solidarity': interest === 'Solidarité',
-                'tag-education': interest === 'Éducation'
-              }">
-          @switch (interest) {
-            @case ('Écologie') { Eco }
-            @case ('Solidarité') { Heart }
-            @case ('Éducation') { School }
-          }
+            'tag-ecology': interest === 'Écologie & Environnement',
+            'tag-solidarity': interest === 'Solidarité & Aide sociale',
+            'tag-education': interest === 'Éducation & Jeunesse',
+            'tag-health': interest === 'Santé & Bien-être',
+            'tag-culture': interest === 'Culture & Patrimoine',
+            'tag-sport': interest === 'Sport & Animation'
+          }">
           {{ interest }}
         </span>
       }
     </div>
 
-    <button class="btn-edit">Modifier le profil</button>
   </div>
 </section>
 
 <!-- STATS -->
 <section class="stats">
   <div class="stat-card">
-    <div class="stat-icon">Trophy</div>
+    <div class="stat-icon">🏆</div>
     <div class="stat-value">{{ eventsCount() }}</div>
     <div class="stat-label">Événements</div>
   </div>
   <div class="stat-card">
-    <div class="stat-icon">Star</div>
+    <div class="stat-icon">🌟</div>
     <div class="stat-value">{{ rating() }}</div>
     <div class="stat-label">Note moyenne</div>
   </div>
   <div class="stat-card">
-    <div class="stat-icon">Medal</div>
+    <div class="stat-icon">🎖️</div>
     <div class="stat-value">{{ badgesCount() }}</div>
     <div class="stat-label">Badges gagnés</div>
   </div>
@@ -84,11 +83,9 @@
       </div>
     }
   </div>
-  <button class="btn-full">Voir tout l'historique</button>
+  <button routerLink="/volunteer" class="btn-full">Voir tout l'historique</button>
 </section>
 
-<!-- BOUTON CHATBOT FLOTTANT -->
-<div class="chatbot-btn" (click)="openChatbot()" title="Discuter avec le chatbot">
-  <div class="pulse"></div>
-  <span>Robot</span>
-</div>
+
+<app-chatbot-button></app-chatbot-button>
+<app-footer></app-footer>

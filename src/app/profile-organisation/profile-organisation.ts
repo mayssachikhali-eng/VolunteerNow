@@ -1,6 +1,11 @@
 import { Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { ProfileService } from '../services/profile'; 
+import { ProfileService } from '../services/profile';
+import { HeaderCommun } from "../shared/headers/header-commun/header-commun";
+import { Footer } from "../shared/footer/footer";
+import { ChatbotButton } from "../chatbot/chatbot-button/chatbot-button"; 
+import { RouterLink } from "@angular/router";
+
 
 type EventItem = {
   id: number;
@@ -25,7 +30,8 @@ type Organisation = {
 
 @Component({
   selector: 'app-profile-organisation',
-  imports: [CommonModule],
+  imports: [CommonModule, HeaderCommun, Footer, ChatbotButton, RouterLink
+  ],
   standalone: true,
   templateUrl: './profile-organisation.html',
   styleUrls: ['./profile-organisation.css'],

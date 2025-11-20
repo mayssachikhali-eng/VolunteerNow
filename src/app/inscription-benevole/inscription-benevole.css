@@ -1,19 +1,30 @@
-/* src/app/inscription-benevole/inscription-benevole.css */
-/* SUPPRIME :root, *, body */
+/* ================================
+   FORMULAIRE INSCRIPTION BÉNÉVOLE
+   Couleurs codées sans variables
+================================ */
 
+/* CONTAINER PRINCIPAL */
 .main-container {
   min-height: 100vh;
   padding: 3rem 1rem;
   display: flex;
   justify-content: center;
-  flex: 1;
+  background: linear-gradient(
+      to bottom right,
+      rgba(0,151,167,0.05),
+      rgba(255,165,0,0.05)
+  );
 }
 
+/* WRAPPER */
 .form-wrapper {
+  margin: 100px auto 60px;
   width: 100%;
-  max-width: 800px;
+  max-width: 850px;
+  animation: fadeIn 0.7s ease-in-out;
 }
 
+/* SECTION HERO */
 .hero {
   text-align: center;
   margin-bottom: 3rem;
@@ -22,55 +33,65 @@
 .hero h1 {
   font-family: 'Montserrat', sans-serif;
   font-weight: 800;
-  font-size: 2.8rem;
-  color: var(--bleu);
+  font-size: 3rem;
+  color: #0097A7;
+  line-height: 1.2;
 }
 
 .hero h1 .orange {
-  color: var(--orange);
+  color: #FFA500;
 }
 
 .hero p {
-  font-size: 1.1rem;
-  color: #666;
-  max-width: 600px;
-  margin: 0 auto;
+  font-size: 1.15rem;
+  color: #555;
+  max-width: 620px;
+  margin: 1rem auto 0;
+  font-weight: 500;
 }
 
+/* FORM */
 .form {
-  background: white;
+  background: #ffffff;
   padding: 3rem;
-  border-radius: 1.5rem;
-  box-shadow: 0 15px 35px rgba(0,0,0,.1);
+  border-radius: 1.8rem;
+  box-shadow: 0 18px 40px rgba(0, 87, 168, 0.16);
+  border: 1px solid rgba(0,0,0,0.05);
+  backdrop-filter: blur(4px);
 }
 
+/* SECTIONS */
 .section {
   padding-bottom: 2rem;
-  border-bottom: 1px solid var(--gris-clair);
-  margin-bottom: 2rem;
+  margin-bottom: 2.5rem;
+  border-bottom: 1px solid #E5E7EB;
 }
 
 .section h2 {
   font-family: 'Montserrat', sans-serif;
   font-weight: 700;
-  font-size: 1.6rem;
-  color: var(--bleu);
+  font-size: 1.7rem;
+  letter-spacing: 0.5px;
+  color: #0097A7;
   margin-bottom: 1.5rem;
 }
 
+/* CHAMPS */
 .field {
   margin-bottom: 1.5rem;
 }
 
 .field label {
   display: block;
-  font-weight: 500;
-  margin-bottom: .5rem;
-  color: var(--gris-fonce);
+  font-weight: 600;
+  margin-bottom: .45rem;
+  color: #374151;
+  font-size: 1rem;
 }
 
 .field label .required {
-  color: var(--orange);
+  color: #FFA500;
+  margin-left: 3px;
 }
 
 .field input {
@@ -79,22 +100,30 @@
   border: 2px solid #ddd;
   border-radius: 1rem;
   font-size: 1rem;
-  transition: .3s;
+  transition: .3s ease;
+  background: #fafafa;
+}
+
+.field input:hover {
+  border-color: #0097A7;
 }
 
 .field input:focus {
   outline: none;
-  border-color: var(--orange);
-  box-shadow: 0 0 0 3px rgba(255,165,0,.2);
-  transform: translateY(-1px);
+  border-color: #FFA500;
+  background: #ffffff;
+  box-shadow: 0 0 8px rgba(255,165,0,.3);
+  transform: translateY(-2px);
 }
 
 .hint {
   font-size: .85rem;
   color: #777;
   margin-top: .3rem;
+  font-style: italic;
 }
 
+/* CHECKBOX GRID */
 .checkbox-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -111,29 +140,33 @@
   display: flex;
   align-items: center;
   gap: 1rem;
-  padding: 1rem;
+  padding: 1.1rem 1.3rem;
+  background: #fafafa;
   border: 2px solid #ddd;
   border-radius: 1rem;
   cursor: pointer;
-  transition: .2s;
+  transition: .25s ease;
 }
 
 .checkbox-label:hover {
-  border-color: var(--orange);
+  border-color: #FFA500;
+  background: rgba(255,165,0,0.07);
+  transform: translateY(-2px);
 }
 
 .checkbox-label input {
-  width: 20px;
-  height: 20px;
-  accent-color: var(--orange);
+  width: 22px;
+  height: 22px;
+  accent-color: #FFA500;
 }
 
+/* ACTIONS */
 .actions {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: 1.2rem;
   align-items: center;
-  margin-top: 2rem;
+  margin-top: 2.5rem;
 }
 
 @media (min-width: 640px) {
@@ -144,89 +177,99 @@
 }
 
 .link-text {
-  color: var(--bleu);
-  font-weight: 500;
+  color: #0097A7;
+  font-weight: normal;
+  transition: .2s;
+  cursor: pointer;
 }
 
 .link-text:hover {
-  color: var(--orange);
+  color: #FFA500;
+  text-decoration: underline;
 }
 
+/* BOUTON PRINCIPAL */
 .btn-submit {
-  background: linear-gradient(135deg, var(--orange), var(--bleu));
+  background: linear-gradient(135deg, #FFA500, #0097A7);
   color: white;
   font-family: 'Montserrat', sans-serif;
   font-weight: 700;
-  font-size: 1.1rem;
-  padding: 1rem 2.5rem;
+  font-size: 1.15rem;
+  padding: 1rem 2.7rem;
   border: none;
   border-radius: 999px;
   cursor: pointer;
-  box-shadow: 0 8px 20px rgba(0,87,168,.3);
-  transition: .3s;
+  transition: .35s;
+  box-shadow: 0 12px 28px rgba(0,87,168,.3);
 }
 
 .btn-submit:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 12px 28px rgba(0,87,168,.4);
+  transform: translateY(-3px);
+  box-shadow: 0 16px 30px rgba(0,87,168,.45);
 }
 
+/* MESSAGES LÉGAUX */
 .legal {
   text-align: center;
-  font-size: .8rem;
+  font-size: .85rem;
   color: #777;
-  margin-top: 1.5rem;
+  margin-top: 1.7rem;
 }
 
 .underline {
   text-decoration: underline;
-  color: var(--bleu);
+  color: #0097A7;
+  transition: .2s;
 }
 
 .underline:hover {
-  color: var(--orange);
+  color: #FFA500;
 }
 
+/* ERREUR */
 .error {
-  color: var(--rouge);
+  color: #E63946;
   font-size: .85rem;
   margin-top: .3rem;
+  font-weight: 600;
 }
 
+/* SUCCESS BOX */
 .success-box {
   margin-top: 2rem;
   padding: 1.5rem;
-  background: rgba(46,139,87,.1);
-  border: 1px solid var(--vert);
+  background: rgba(46,139,87,.12);
+  border: 1px solid #2E8B57;
   border-radius: 1rem;
   text-align: center;
-  color: var(--vert);
+  color: #2E8B57;
   font-weight: 600;
   font-size: 1.1rem;
 }
 
+/* CHATBOT FLOATING BUTTON */
 .chatbot-btn {
   position: fixed;
   bottom: 2rem;
   right: 2rem;
-  width: 60px;
-  height: 60px;
-  background: linear-gradient(135deg, var(--orange), var(--bleu));
+  width: 62px;
+  height: 62px;
+  background: linear-gradient(135deg, #FFA500, #0097A7);
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
   color: white;
-  font-size: 1.8rem;
+  font-size: 1.9rem;
   cursor: pointer;
-  box-shadow: 0 8px 20px rgba(0,87,168,.3);
-  transition: .3s;
+  box-shadow: 0 10px 26px rgba(0,87,168,.32);
+  transition: .3s ease;
   z-index: 1000;
 }
 
 .chatbot-btn:hover {
   transform: scale(1.1);
-  box-shadow: 0 12px 28px rgba(0,87,168,.4);
+  box-shadow: 0 14px 32px rgba(0,87,168,.45);
 }
 
 .chatbot-btn .pulse {
@@ -234,12 +277,18 @@
   inset: 0;
   background: inherit;
   border-radius: 50%;
-  opacity: .6;
+  opacity: .5;
   animation: pulse 2s infinite;
 }
 
+/* ANIMATIONS */
 @keyframes pulse {
-  0% { transform: scale(1); opacity: .6; }
+  0% { transform: scale(1); opacity: .5; }
   70% { transform: scale(1.4); opacity: 0; }
   100% { transform: scale(1.4); opacity: 0; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
 }

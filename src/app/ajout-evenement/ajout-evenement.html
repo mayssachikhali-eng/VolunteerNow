@@ -1,3 +1,5 @@
+<app-header-commun></app-header-commun>
+
 <main class="main-container">
   <div class="card-hover">
     <!-- Titre -->
@@ -133,20 +135,6 @@
         </div>
       </div>
 
-      <!-- Organisation -->
-      <div class="org-card">
-        <div class="flex items-center space-x-3">
-          <div class="org-icon">
-            <span class="text-white">🏠</span>
-          </div>
-          <div>
-            <p class="text-sm font-semibold text-blue-dark">Organisation liée</p>
-            <p class="text-sm text-gray-700">
-              {{ organization().name }} <span class="text-xs text-gray-500">(ID: {{ organization().id }})</span>
-            </p>
-          </div>
-        </div>
-      </div>
 
       <!-- Actions -->
       <div class="flex flex-col sm:flex-row justify-end gap-4 pt-6">
@@ -180,3 +168,6 @@
     </div>
   </div>
 </main>
+
+<app-chatbot-button></app-chatbot-button>
+<app-footer></app-footer>

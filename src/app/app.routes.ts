@@ -4,11 +4,25 @@ import { Accueil } from './accueil/accueil';
 import { APropos } from './a-propos/a-propos';
 import { CarteInteractive } from './carte-interactive/carte-interactive';
 import { EventDetails } from './event-details/event-details';
+import { InscriptionBenevoleComponent } from './inscription-benevole/inscription-benevole';
+import { InscriptionOrganisationComponent } from './inscription-organisation/inscription-organisation';
+import { EventsList } from './events-list/events-list';
+import { ProfileBenevole } from './profile-benevole/profile-benevole';
+import { AjoutEvenement } from './ajout-evenement/ajout-evenement';
+import { ProfileOrganisation } from './profile-organisation/profile-organisation';
 
 
 export const routes: Routes = [
     {path:'' , component: Accueil, title:'VolunteerNOW'},
     {path:'a-propos' , component: APropos, title:'A Propos | VolunteerNOW'},
     {path:'carte-interactive' , component: CarteInteractive, title:'carte-intercative | VolunteerNOW'},
-    {path:'detail-evenement' , component: EventDetails, title:'detail-evenement | VolunteerNOW'}
+    {path:'detail-evenement' , component: EventDetails, title:'detail-evenement | VolunteerNOW'},
+    {path:'inscription-benevole' , component: InscriptionBenevoleComponent, title:'inscription-benevole| VolunteerNOW'},
+    {path:'inscription-oragnisation' , component: InscriptionOrganisationComponent, title:'inscription-oragnisation | VolunteerNOW'},
+    {path:'events' , component: EventsList, title:'liste-evenements | VolunteerNOW'},
+    {path:'volunteer' , component: EventsList, title:'benevole-evenements | VolunteerNOW'},
+    {path:'organization' , component: EventsList, title:'Org-evenements | VolunteerNOW'},
+    {path:'Profil-benevole' , component: ProfileBenevole, title:'Profil | VolunteerNOW'},
+    {path:'Profil-organisation' , component: ProfileOrganisation, title:'Profil | VolunteerNOW'},
+    {path:'ajout-eventement' , component: AjoutEvenement, title:'ajout-eventement | VolunteerNOW'},
 ];

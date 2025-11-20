@@ -1,6 +1,9 @@
 import { Component,signal } from '@angular/core';
 import {CommonModule} from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { HeaderCommun } from "../shared/headers/header-commun/header-commun";
+import { Footer } from "../shared/footer/footer";
+import { ChatbotButton } from "../chatbot/chatbot-button/chatbot-button";
 
 interface EventForm {
   title: string;
@@ -20,8 +23,7 @@ interface EventForm {
 @Component({
   selector: 'app-ajout-evenement',
   imports: [CommonModule,
-    FormsModule 
-  ],
+    FormsModule, HeaderCommun, Footer, ChatbotButton],
   templateUrl: './ajout-evenement.html',
   styleUrl: './ajout-evenement.css',
 })

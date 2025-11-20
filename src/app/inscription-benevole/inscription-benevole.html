@@ -1,3 +1,4 @@
+<app-header-inscrit></app-header-inscrit>>
 <main class="main-container">
   <div class="form-wrapper">
 
@@ -96,7 +97,7 @@
 
       <!-- BOUTONS -->
       <div class="actions">
-        <span class="link-text">Déjà inscrit ? Se connecter</span>
+        <a  routerLink="/" class= "link-text">Déjà inscrit ? Se connecter</a>
         <button type="submit" class="btn-submit">Créer mon compte bénévole 🚀</button>
       </div>
 
@@ -116,8 +117,6 @@
   </div>
 </main>
 
-<!-- CHATBOT -->
-<div class="chatbot-btn" (click)="openChatbot()">
-  <div class="pulse"></div>
-  <span>🤖</span>
-</div>
+<app-chatbot-button></app-chatbot-button>
+
+<app-footer></app-footer>

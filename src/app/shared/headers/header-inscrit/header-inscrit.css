@@ -1,76 +1,61 @@
-/* ==== RESET GLOBAL & TYPOGRAPHIE ==== */
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Open+Sans:wght@400;600;700&display=swap');
 
-/* ==== POLICES (Google Fonts) ==== */
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Open+Sans:wght@400;600;700&display=swap');
-
-/* ==== HEADER PRINCIPAL ==== */
+/* ======================================== HEADER PREMIUM 2025 ======================================== */
 .header {
   position: fixed;
   top: 0;
   left: 0;
-  padding: 1rem 100px;
   width: 100%;
-  height: 90px;
-  background: #FFFFFF;
-  box-shadow: 0 8px 20px rgba(0, 87, 168, 0.18);
+  height: 96px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255,165,0,0.12);
+  box-shadow: 0 10px 40px rgba(0,151,167,0.15);
   z-index: 1000;
+  transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
   font-family: 'Open Sans', sans-serif;
-  transition: all 0.3s ease;
 }
 
-/* Effet au scroll */
 .header.scrolled {
-  height: 76px;
-  box-shadow: 0 8px 20px rgba(0, 87, 168, 0.3);
-  backdrop-filter: blur(10px);
-  background: rgba(255, 255, 255, 0.96);
+  height: 78px;
+  background: rgba(255, 255, 255, 0.98);
+  box-shadow: 0 15px 50px rgba(0,151,167,0.22);
+  border-bottom-color: rgba(255,165,0,0.2);
 }
 
-/* ==== CONTENEUR – MÊMES MARGES QUE LE PREMIER NAVBAR (ÉQUILIBRÉ & AÉRÉ) ==== */
+/* Conteneur principal */
 .header-container {
-  max-width: 1400px; /* ← Comme le premier */
+  max-width: 1400px;
   margin: 0 auto;
-  padding: 0 1.5rem; /* ← Même base que le premier (1.5rem) */
+  padding: 0 2.5rem;
   height: 100%;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  transition: padding 0.3s ease;
 }
 
-.header.scrolled .header-container {
-  padding: 0 1.25rem; /* ← Même logique que le premier : compact au scroll */
-}
-
-/* ==== LOGO ==== */
+/* Logo */
 .logo {
-  width: 250px;
-  height: 70px;
-  transition: all 0.3s ease;
-  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.05));
+  height: 68px;
+  width: auto;
+  transition: all 0.5s ease;
+  filter: drop-shadow(0 4px 12px rgba(255,165,0,0.2));
 }
 
 .header.scrolled .logo {
-  width: 250px;
-  height: 62px;
+  height: 58px;
 }
 
 .logo:hover {
-  transform: translateY(-1px) scale(1.02);
-  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.1));
+  transform: translateY(-4px) scale(1.04);
+  filter: drop-shadow(0 12px 30px rgba(255,165,0,0.35));
 }
 
-/* ==== LIENS DESKTOP ==== */
+/* Navigation desktop */
 .nav-links {
-  display: none;
-  gap: 2.5rem;
+  display: none; /* caché sur mobile */
+  gap: 3.2rem;
   align-items: center;
 }
 
@@ -78,118 +63,112 @@
   position: relative;
   color: #0097A7;
   font-weight: 600;
-  font-size: 1rem;
+  font-size: 1.05rem;
   text-decoration: none;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.5rem 0;
-  transition: color 0.3s ease;
+  padding: 0.75rem 0;
+  font-family: 'Montserrat', sans-serif;
+  letter-spacing: 0.3px;
+  transition: color 0.4s ease;
 }
 
-.nav-item::after {
+.nav-item::before {
   content: '';
   position: absolute;
   bottom: 0;
-  left: 0;
+  left: 50%;
   width: 0;
-  height: 2px;
+  height: 3px;
   background: #FFA500;
-  transition: width 0.3s ease;
+  border-radius: 2px;
+  transition: all 0.4s ease;
+  transform: translateX(-50%);
 }
 
 .nav-item:hover {
   color: #FFA500;
 }
 
-.nav-item:hover::after {
+.nav-item:hover::before {
   width: 100%;
 }
 
-.nav-icon {
-  font-size: 1.2rem;
-  transition: transform 0.3s ease;
-}
-
-.nav-item:hover .nav-icon {
-  transform: scale(1.1);
-}
-
-/* ==== HAMBURGER ==== */
+/* Hamburger */
 .hamburger {
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  justify-content: center;
+  gap: 6px;
   background: transparent;
   border: none;
   cursor: pointer;
-  padding: 10px;
-  border-radius: 8px;
-  transition: background 0.2s ease;
+  padding: 12px;
+  border-radius: 50%;
+  transition: all 0.4s ease;
   z-index: 1001;
 }
 
 .hamburger:hover {
-  background: rgba(255, 165, 0, 0.08);
+  background: rgba(255,165,0,0.15);
+  transform: scale(1.1);
 }
 
 .hamburger .bar {
-  width: 28px;
-  height: 3px;
-  background: #0057A8;
-  border-radius: 2px;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  transform-origin: center;
+  width: 32px;
+  height: 3.5px;
+  background: #0097A7;
+  border-radius: 4px;
+  transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 .hamburger.active .bar:nth-child(1) {
-  transform: translateY(8px) rotate(45deg);
+  transform: translateY(9.5px) rotate(45deg);
   background: #FFA500;
 }
 .hamburger.active .bar:nth-child(2) {
   opacity: 0;
-  transform: scaleX(0);
+  transform: scaleX(0.3);
 }
 .hamburger.active .bar:nth-child(3) {
-  transform: translateY(-8px) rotate(-45deg);
+  transform: translateY(-9.5px) rotate(-45deg);
   background: #FFA500;
 }
 
-/* ==== MENU MOBILE – MÊME ESPACE QUE LE PREMIER ==== */
+/* Menu mobile – CORRIGÉ & FONCTIONNEL */
 .mobile-menu {
   position: absolute;
   top: 100%;
   left: 0;
   right: 0;
-  background: #FFFFFF;
-  border-top: 1px solid #eee;
-  padding: 1.25rem 1.5rem; /* ← Identique au premier navbar */
-  box-shadow: 0 8px 20px rgba(0,87,168,0.3);
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-top: 1px solid rgba(255,165,0,0.15);
+  box-shadow: 0 20px 60px rgba(0,151,167,0.25);
+  padding: 2rem 2.5rem;
   opacity: 0;
   visibility: hidden;
-  transform: translateY(-10px);
-  transition: all 0.3s ease;
+  transform: translateY(-20px);
+  transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-.mobile-menu.active {
+/* Quand Angular ajoute *ngIf → le menu devient visible */
+.mobile-menu[style*="display: block"],
+.mobile-menu:not([style*="display: none"]) {
   opacity: 1;
   visibility: visible;
   transform: translateY(0);
-  display: block !important;
 }
 
 .mobile-item {
   display: block;
-  padding: 0.875rem 0; /* ← Identique au premier */
-  color: #0057A8;
+  padding: 1.1rem 0;
+  color: #0097A7;
   font-weight: 600;
-  font-size: 1.1rem;
+  font-size: 1.2rem;
+  font-family: 'Montserrat', sans-serif;
   text-decoration: none;
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  border-bottom: 1px solid #f0f0f0;
-  transition: all 0.3s ease;
+  border-bottom: 1px solid rgba(0,151,167,0.1);
+  transition: all 0.4s ease;
 }
 
 .mobile-item:last-child {
@@ -198,68 +177,34 @@
 
 .mobile-item:hover {
   color: #FFA500;
-  padding-left: 0.5rem;
-  background: rgba(255, 165, 0, 0.03);
+  padding-left: 1rem;
+  background: linear-gradient(90deg, rgba(255,165,0,0.08), transparent);
+  transform: translateX(8px);
 }
 
-/* ==== RESPONSIVE – MÊMES MARGES QUE LE PREMIER NAVBAR ==== */
+/* Responsive */
 @media (min-width: 768px) {
-  .header-container {
-    padding: 0 2rem; /* ← Identique au premier */
-  }
-
   .nav-links {
     display: flex;
   }
-
   .hamburger {
     display: none;
   }
-
   .mobile-menu {
-    display: none !important;
+    display: none !important; /* caché sur desktop */
   }
 }
 
 @media (min-width: 1024px) {
-  .header-container {
-    max-width: 1200px;
-    padding: 0 2rem; /* ← Identique au premier */
-  }
-
-  .logo {
-    width: 200px;
-    height: 74px;
-  }
-
-  .header.scrolled .logo {
-    width: 180px;
-    height: 66px;
-  }
-
-  .nav-item {
-    font-size: 1.05rem;
-  }
+  .header-container { padding: 0 3rem; }
+  .nav-item { font-size: 1.1rem; }
 }
 
 @media (min-width: 1400px) {
-  .header-container {
-    max-width: 1400px;
-    padding: 0 2.5rem; /* ← Identique au premier (grand écran) */
-  }
+  .header-container { max-width: 1400px; padding: 0 3rem; }
 }
 
-/* ==== ACCESSIBILITÉ ==== */
-.nav-item:focus,
-.mobile-item:focus,
-.hamburger:focus {
-  outline: 2px solid #FFA500;
-  outline-offset: 2px;
-}
-
+/* Accessibilité */
 @media (prefers-reduced-motion: reduce) {
-  * {
-    transition: none !important;
-    animation: none !important;
-  }
+  * { transition: none !important; animation: none !important; }
 }
