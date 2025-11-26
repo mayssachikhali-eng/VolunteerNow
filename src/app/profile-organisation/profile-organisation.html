@@ -1,5 +1,21 @@
 <app-header-commun></app-header-commun>
 
+
+    <div class="notif-sidebar" [class.open]="notifOpen">
+      <h3 class="notif-title">Notifications</h3>
+
+      @for (n of notifications; track n.id) {
+        <div class="notif-item">
+          <span class="notif-dot"></span>
+          <p>{{ n.message }}</p>
+        </div>
+      }
+
+      @if (notifications.length === 0) {
+        <p class="no-notif">Aucune notification</p>
+      }
+    </div>
+
 <main class="main-content">
 
   <!-- HERO -->
@@ -20,11 +36,21 @@
         }
       </div>
 
-      <button routerLink="/ajout-eventement" class="add-event-btn">
-        🗓️ Ajouter événement
-      </button>
+      <div class="actions">
+        <button routerLink="/ajout-eventement" class="btn-action">
+          🗓️ Ajouter événement
+        </button>
+
+        <button routerLink="/Modifier-profil" class="btn-action ">
+          ✏️ Modifier profil
+        </button>
+      </div>
     </div>
+
+      
   </section>
+
+
 
   <!-- STATS -->
   <section class="stats">
@@ -83,12 +109,15 @@
         <p class="empty">Aucun événement enregistré.</p>
       }
     </div>
-      <button routerLink="/organization" class="btn-full">Voir tout l'historique</button>
+    
+    <a routerLink="/organization" class="history-link">Voir tout l'historique →</a>
 
   </section>
 
 </main>
 
 <app-chatbot-button></app-chatbot-button>
+
+<div class="notif-icon-fixed" (click)="toggleNotifications()">🔔</div>
 
 <app-footer></app-footer>

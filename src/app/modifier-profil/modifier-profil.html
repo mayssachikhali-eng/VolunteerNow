@@ -1,0 +1,88 @@
+<app-header-commun></app-header-commun>
+
+<div class="profile-container">
+
+    <h2>Modifier mon profil</h2>
+
+  <div class="profile-box">
+
+    <div class="photo-section">
+    <img 
+        *ngIf="previewUrl" 
+        [src]="previewUrl" 
+        class="profile-photo"
+    />
+    <label class="upload-btn">
+        📷 Changer la photo
+        <input type="file" accept="image/*" (change)="onFileSelected($event)" />
+    </label>
+
+    </div>
+
+    <form (ngSubmit)="updateProfile()">
+
+      <!-- Nom -->
+      <label>Nom complet</label>
+      <input type="text" class="input-field" [(ngModel)]="name" name="name">
+
+      <!-- Email -->
+      <label>Email</label>
+      <input type="email" class="input-field" [(ngModel)]="email" name="email">
+
+      <!-- Téléphone -->
+      <label>Téléphone</label>
+      <input type="text" class="input-field" [(ngModel)]="phone" name="phone">
+
+      <!-- Ville -->
+      <label>Ville</label>
+      <input type="text" class="input-field" [(ngModel)]="ville" name="ville">
+
+      <!-- Bio -->
+      <label>Bio</label>
+      <textarea class="textarea-field" [(ngModel)]="bio" name="bio"></textarea>
+
+      <!-- Ancien mot de passe (toujours demandé) -->
+      <label>Mot de passe actuel</label>
+      <input 
+        type="password" 
+        class="input-field"
+        [(ngModel)]="oldPassword" 
+        name="oldPassword">
+
+      <!-- Checkbox -->
+      <div class="checkbox-section">
+        <label>
+          <input type="checkbox" [(ngModel)]="changePassword" name="changePassword"/>
+          Changer le mot de passe
+        </label>
+      </div>
+
+      <!-- Nouveau mot de passe -->
+      <label>Nouveau mot de passe</label>
+      <input 
+        type="password" 
+        class="input-field"
+        [(ngModel)]="newPassword" 
+        name="newPassword"
+        [disabled]="!changePassword">
+
+      <!-- Confirmer mot de passe -->
+      <label>Confirmer le mot de passe</label>
+      <input 
+        type="password" 
+        class="input-field"
+        [(ngModel)]="confirmPassword" 
+        name="confirmPassword"
+        [disabled]="!changePassword">
+
+      <button class="save-btn">Enregistrer</button>
+
+    </form>
+
+  </div>
+
+</div>
+
+<app-chatbot-button></app-chatbot-button>
+
+<app-footer></app-footer>

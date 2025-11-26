@@ -10,6 +10,9 @@ import { EventsList } from './events-list/events-list';
 import { ProfileBenevole } from './profile-benevole/profile-benevole';
 import { AjoutEvenement } from './ajout-evenement/ajout-evenement';
 import { ProfileOrganisation } from './profile-organisation/profile-organisation';
+import { ForgotPassword } from './forgot-password/forgot-password';
+import { ResetPassword } from './reset-password/reset-password';
+import { ModifierProfil } from './modifier-profil/modifier-profil';
 
 
 export const routes: Routes = [
@@ -25,4 +28,7 @@ export const routes: Routes = [
     {path:'Profil-benevole' , component: ProfileBenevole, title:'Profil | VolunteerNOW'},
     {path:'Profil-organisation' , component: ProfileOrganisation, title:'Profil | VolunteerNOW'},
     {path:'ajout-eventement' , component: AjoutEvenement, title:'ajout-eventement | VolunteerNOW'},
+    {path:'Mot-de-passe-oublié', component: ForgotPassword, title:'Mot-de-passe-oublié'},
+    {path:'Reinitialiser-mot-de-passe/:token', component: ResetPassword, title:'Réinitialiser-mot-de-passe'},
+    {path:'Modifier-profil', component: ModifierProfil, title:'Modifier-profil'}
 ];

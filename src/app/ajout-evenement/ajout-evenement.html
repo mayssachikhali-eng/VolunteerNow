@@ -1,151 +1,136 @@
 <app-header-commun></app-header-commun>
 
 <main class="main-container">
+
   <div class="card-hover">
-    <!-- Titre -->
+
+    <!-- Titre principal -->
     <div class="text-center mb-10">
       <h2 class="title-gradient">
-        Plus Créer un événement solidaire
+        Créer un événement solidaire
       </h2>
       <p class="subtitle">
-        Donnez vie à votre projet en quelques clics. 
-        <span class="text-orange font-semibold">Énergie</span> et 
-        <span class="text-blue font-semibold">confiance</span> au service de l’impact.
+        Donnez vie à votre initiative et inspirez d’autres bénévoles 💙🧡
       </p>
     </div>
 
-    <!-- Formulaire -->
+    <!-- FORMULAIRE COMPLET -->
     <form (ngSubmit)="onSubmit()" #eventForm="ngForm" class="form-grid">
 
-      <!-- Titre -->
+      <!-- 🟠 TITRE -->
       <div class="group">
         <label class="label-icon">
           <span class="icon-orange">✏️</span>
-          <span>Titre de l’événement <span class="text-red-500">*</span></span>
+          <span>Titre <span class="text-red-500">*</span></span>
         </label>
-        <input type="text" [(ngModel)]="form().title" name="title" required
-               placeholder="Ex: Nettoyage de plage solidaire à Marseille"
+        <input type="text" name="titre" [(ngModel)]="form().titre"
+               required placeholder="Ex : Nettoyage de plage"
                class="input-field">
       </div>
 
-      <!-- Description -->
+      <!-- 🟦 DESCRIPTION -->
       <div class="group">
         <label class="label-icon">
           <span class="icon-orange">📄</span>
-          <span>Description complète <span class="text-red-500">*</span></span>
+          <span>Description <span class="text-red-500">*</span></span>
         </label>
-        <textarea rows="5" [(ngModel)]="form().description" name="description" required
-                  placeholder="Expliquez les missions, les objectifs, les besoins spécifiques..."
+        <textarea rows="5" name="description" [(ngModel)]="form().description"
+                  required placeholder="Décrivez clairement la mission, les objectifs..."
                   class="input-field resize-none"></textarea>
       </div>
 
-      <!-- Lieu -->
-      <div class="location-card">
-        <div class="flex items-center space-x-2 mb-4">
-          <span class="icon-orange text-xl">📍</span>
-          <h3 class="text-lg font-semibold text-blue-dark">Lieu de l'événement <span class="text-red-500">*</span></h3>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-          <div>
-            <label class="input-label">Ville</label>
-            <input type="text" [(ngModel)]="form().city" name="city" required
-                   placeholder="Marseille" class="input-sm">
-          </div>
-          <div>
-            <label class="input-label">Code postal</label>
-            <input type="text" [(ngModel)]="form().postalCode" name="postalCode" required pattern="[0-9]{5}"
-                   placeholder="13008" class="input-sm">
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mt-4">
-          <div>
-            <label class="input-label">Rue / Adresse</label>
-            <input type="text" [(ngModel)]="form().street" name="street" required
-                   placeholder="Plage du Prado" class="input-sm">
-          </div>
-          <div>
-            <label class="input-label">Pays</label>
-            <select [(ngModel)]="form().country" name="country" required class="input-sm">
-              <option value="">Sélectionnez un pays</option>
-              @for (country of countries(); track country.code) {
-                <option [value]="country.code" [selected]="country.code === 'FR'">
-                  {{ country.flag }} {{ country.name }}
-                </option>
-              }
-            </select>
-          </div>
-        </div>
+      <!-- 🟣 DATE -->
+      <div class="group">
+        <label class="label-icon">
+          <span class="icon-orange">📅</span>
+          <span>Date et heure <span class="text-red-500">*</span></span>
+        </label>
+        <input type="datetime-local" name="date_event" [(ngModel)]="form().date_event"
+               required class="input-field">
       </div>
 
-      <!-- Date + Places -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div class="group">
-          <label class="label-icon">
-            <span class="icon-orange">📅</span>
-            <span>Date & heure <span class="text-red-500">*</span></span>
-          </label>
-          <input type="datetime-local" [(ngModel)]="form().datetime" name="datetime" required
-                 class="input-field">
-        </div>
-        <div class="group">
-          <label class="label-icon">
-            <span class="icon-orange">👥</span>
-            <span>Places disponibles <span class="text-red-500">*</span></span>
-          </label>
-          <input type="number" [(ngModel)]="form().places" name="places" min="1" required
-                 placeholder="20" class="input-field">
-        </div>
+      <!-- 🟢 PLACES -->
+      <div class="group">
+        <label class="label-icon">
+          <span class="icon-orange">👥</span>
+          <span>Nombre de places <span class="text-red-500">*</span></span>
+        </label>
+        <input type="number" name="nb_places" [(ngModel)]="form().nb_places"
+               required min="1" placeholder="20" class="input-field">
       </div>
 
-      <!-- Catégorie -->
+      <!-- 🟡 CATÉGORIE -->
       <div class="group">
         <label class="label-icon">
           <span class="icon-orange">🏷️</span>
           <span>Catégorie <span class="text-red-500">*</span></span>
         </label>
-        <select [(ngModel)]="form().category" name="category" required class="input-field">
-          <option value="">Choisissez une catégorie</option>
-          @for (cat of categories(); track cat.value) {
-            <option [value]="cat.value">
-              {{ cat.icon }} {{ cat.label }}
-            </option>
-          }
+        <select name="categorie" [(ngModel)]="form().categorie" required class="input-field">
+          <option value="">Choisir une catégorie</option>
+          <option value="environnement">🌱 Environnement</option>
+          <option value="social">🤝 Social</option>
+          <option value="sante">❤️ Santé</option>
+          <option value="education">📘 Éducation</option>
+          <option value="humanitaire">🌍 Humanitaire</option>
         </select>
       </div>
 
-      <!-- Statut -->
-      <div class="group">
-        <label class="label-icon">
-          <span class="icon-orange">🔛</span>
-          <span>Statut de publication</span>
-        </label>
-        <div class="flex space-x-6">
-          @for (status of ['ouvert', 'ferme', 'termine']; track status) {
-            <label class="flex items-center space-x-2 cursor-pointer">
-              <input type="radio" [(ngModel)]="form().status" name="status" [value]="status" class="text-orange">
-              @switch (status) {
-                @case ('ouvert') { <span class="status-open">🟢 Ouvert</span> }
-                @case ('ferme') { <span class="status-closed">🔴 Fermé</span> }
-                @case ('termine') { <span class="status-done">✅ Terminé</span> }
-              }
-            </label>
-          }
+
+      <!-- 🟦 LOCALISATION + CARTE -->
+      <div class="location-card">
+
+        <div class="flex items-center space-x-2 mb-4">
+          <h3 class="text-lg font-semibold text-blue-dark">
+            📍 Localisation de l'événement <span class="text-red-500">*</span>
+          </h3>
         </div>
+
+        <!-- Adresse -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+          <div class="mb-5">
+            <label class="input-label">Ville</label>
+            <input type="text" name="ville" [(ngModel)]="form().ville"
+                   required placeholder="Tunis / Paris" class="input-sm">
+          </div>
+          <div>
+            <label class="input-label">Rue / Adresse</label>
+            <input type="text" name="localisation" [(ngModel)]="form().localisation"
+                   required placeholder="Avenue Habib Bourguiba..." class="input-sm">
+          </div>
+        </div>
+
+        <!-- Carte -->
+        <div class="mt-6">
+          <label class="input-label">Sélectionnez l’emplacement</label>
+          <p class="text-gray-600 text-sm mb-2">
+            Cliquez sur la carte pour enregistrer latitude & longitude.
+          </p>
+
+          <div id="map" style="height: 350px; border-radius: 12px; overflow: hidden;"></div>
+        </div>
+
+        <!-- Latitude / Longitude -->
+        <input type="hidden" name="latitude" [(ngModel)]="form().latitude">
+        <input type="hidden" name="longitude" [(ngModel)]="form().longitude">
+
+        <p class="text-xs text-gray-500 mt-2">
+          📌 Coordonnées : {{ form().latitude }} , {{ form().longitude }}
+        </p>
+
       </div>
 
+      <!-- BOUTONS -->
+      <div class="btn-row">
+      <button type="button" class="btn-cancel"  routerLink="/events">
+        Annuler
+      </button>
 
-      <!-- Actions -->
-      <div class="flex flex-col sm:flex-row justify-end gap-4 pt-6">
-        <button type="button" (click)="cancel()" class="btn-cancel">
-          ⬅️ Annuler
-        </button>
-        <button type="submit" [disabled]="!isFormValid()" class="btn-submit" [class.opacity-50]="!isFormValid()">
-          <span>⚡</span>
-          <span>Publier l’événement</span>
-        </button>
-      </div>
+      <button type="submit" class="btn-submit" [disabled]="!eventForm.form.valid">
+        ⚡ Publier l'événement
+      </button>
+    </div>
+
+
     </form>
   </div>
 
@@ -154,19 +139,15 @@
     <div class="tip-card tip-orange">
       <p class="text-3xl">⚡</p>
       <p class="font-semibold text-orange">Énergie & Action</p>
-      <p class="text-sm text-gray-600">Publiez en < 2 min</p>
+      <p class="text-sm text-gray-600">Vos événements comptent</p>
     </div>
     <div class="tip-card tip-blue">
       <p class="text-3xl">🔵</p>
       <p class="font-semibold text-blue">Fiabilité & Confiance</p>
       <p class="text-sm text-gray-600">Données sécurisées</p>
     </div>
-    <div class="tip-card tip-white">
-      <p class="text-3xl">⚪</p>
-      <p class="font-semibold text-gray-800">Clarté & Équilibre</p>
-      <p class="text-sm text-gray-600">Design intuitif</p>
-    </div>
   </div>
+
 </main>
 
 <app-chatbot-button></app-chatbot-button>

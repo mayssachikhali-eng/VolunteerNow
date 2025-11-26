@@ -7,7 +7,7 @@
 }
 
 /* ========================================
-   HERO – Profil utilisateur (version 2025)
+   HERO – Profil utilisateur
    ======================================== */
 .hero {
   margin: 120px auto 80px;
@@ -80,29 +80,25 @@
   margin-bottom: 1.5rem;
 }
 
-/* Tags – version premium */
+
 .hero-info .tags {
   display: flex;
   gap: 1rem;
   flex-wrap: wrap;
-  margin-bottom: 2rem;
+  margin-bottom: 20px !important;
 }
 .hero-info .tag {
   padding: 0.6rem 1.4rem;
   border-radius: 999px;
-  font-size: 0.95rem;
+  font-size: 10px;
   font-weight: 700;
   color: white;
   font-family: 'Montserrat', sans-serif;
   text-transform: uppercase;
   letter-spacing: 0.5px;
   box-shadow: 0 6px 15px rgba(0,0,0,0.15);
-  transition: all 0.3s ease;
 }
-.hero-info .tag:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 12px 25px rgba(0,0,0,0.25);
-}
+
 
 .tag-ecology      { background: #0097A7; }
 .tag-solidarity   { background: #FFA500; }
@@ -111,6 +107,35 @@
 .tag-culture      { background: #8E44AD; }
 .tag-sport        { background: #2ECC71; }
 
+.edit-profile-btn {
+  line-height: 1;
+  margin-top: 5px;
+  padding: 8px 20px;
+  background: none;
+  color: #0097A7;
+  font-weight: 600;
+  border: 2px #0097A7 solid;
+  border-radius: 25px;
+  cursor: pointer;
+  font-size: 20px;
+  transition: 0.25s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0px 3px 8px rgba(0,0,0,0.15);
+}
+
+.edit-profile-btn:hover {
+  color: white;
+  border: none;
+  background: #ffa600a6;
+  transform:scale(1.05);
+  
+}
+
+.edit-profile-btn:active {
+  transform: scale(0.97);
+}
 
 
 /* ========================================
@@ -130,8 +155,7 @@
   padding: 2.5rem 2rem;
   border-radius: 2rem;
   text-align: center;
-  box-shadow: 0 15px 40px rgba(0,0,0,0.08);
-  transition: all 0.4s ease;
+  transition: all 0.4s ease-in-out;
   position: relative;
   overflow: hidden;
   
@@ -143,10 +167,7 @@
   height: 6px;
   background: linear-gradient(135deg, rgba(255, 132, 0, 0.958), rgba(2, 181, 201, 0.733));;
 }
-.stat-card:hover {
-  transform: translateY(-12px);
-  box-shadow: 0 25px 60px rgba(0, 151, 167, 0.2);
-}
+
 
 .stat-card .stat-icon {
   font-size: 3.2rem;
@@ -224,8 +245,8 @@
 }
 
 .badge-circle:hover:not(.locked-circle) {
-  transform: scale(1.15) rotate(10deg);
-  box-shadow: 0 20px 50px rgba(255, 165, 0, 0.5);
+  transform: scale(1.15) rotate(5deg);
+  box-shadow: 0 8px 5px rgba(255, 165, 0, 0.5);
 }
 
 .badge-item p {
@@ -235,9 +256,7 @@
 }
 
 
-/* ========================================
-   ÉVÉNEMENTS – Historique
-   ======================================== */
+/* ===================================== ÉVÉNEMENTS – Historique ======================================== */
 .events {
   max-width: 1200px;
   margin: 20px auto 60px;
@@ -267,22 +286,22 @@
   background: #f8fdff;
   border-radius: 1.5rem;
   margin-bottom: 1.5rem;
-  transition: all 0.4s ease;
   border: 2px solid transparent;
+      box-shadow: 0 4px 10px rgba(0, 150, 167, 0.059);
+
 }
 .event-item:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 15px 40px rgba(0, 151, 167, 0.15);
+  box-shadow: 0 8px 20px rgba(0, 151, 167, 0.15);
 }
 .event-item.upcoming {
-  background: linear-gradient(135deg, rgba(255,165,0,0.1), rgba(0,151,167,0.05));
-  border: 2px solid #FFA500;
+  background: #ffa6000d;
 }
 
 .event-info {
   display: flex;
   align-items: center;
   gap: 1.5rem;
+
 }
 
 .event-icon {
@@ -317,32 +336,25 @@
   color: white;
 }
 
-.btn-full {
-  width: 100%;
-  padding: 1rem;
-  background: transparent;
-  border: 3px solid #0097A7;
-  color: #0097A7;
-  border-radius: 999px;
-  font-weight: 800;
-  font-family: 'Montserrat', sans-serif;
+
+.history-link {
+  display: inline-block;
+  margin-top: 15px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #0097A7;      
+  text-decoration: none;
   cursor: pointer;
-  transition: all 0.4s ease;
-  margin-top: 2rem;
-  font-size: 1.1rem;
+  transition: 0.2s ease;
 }
-.btn-full:hover {
-  background: #0097A7;
-  color: white;
-  transform: translateY(-4px);
-  box-shadow: 0 15px 35px rgba(0, 151, 167, 0.4);
+
+.history-link:hover {
+  color: #FFA500;       
+  text-decoration: underline;
 }
 
 
-/* ========================================
-   ANIMATIONS PREMIUM 2025 – PROFIL UTILISATEUR
-   (À coller à la toute fin de ton CSS existant)
-   ======================================== */
+
 
 @keyframes fadeInUp {
   from { opacity: 0; transform: translateY(50px); }
@@ -374,14 +386,7 @@
   box-shadow: 0 50px 120px rgba(255,165,0,0.65) !important;
 }
 
-/* 3. Tags – rebond + glow */
-.hero-info .tag {
-  transition: all 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-.hero-info .tag:hover {
-  transform: translateY(-10px) scale(1.12) !important;
-  box-shadow: 0 20px 45px rgba(0,0,0,0.35) !important;
-}
+
 
 /* 4. Stats – explosion douce au hover */
 .stat-card {
@@ -400,41 +405,20 @@
   transform: scale(1.28) rotate(18deg) !important;
   box-shadow: 0 45px 100px rgba(255,165,0,0.7) !important;
 }
-
+/* 
 /* 6. Événements – slide + glow */
 .event-item {
   transition: all 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
+} */
 .event-item:hover {
   transform: translateY(-12px) scale(1.02) !important;
   box-shadow: 0 30px 70px rgba(0,151,167,0.22) !important;
   background: white !important;
 }
 .event-item.upcoming:hover {
-  border-color: #FFA500 !important;
-  box-shadow: 0 30px 70px rgba(255,165,0,0.3) !important;
+  box-shadow: 0 10px 20px rgba(255,165,0,0.3) !important;
 }
 
-/* 7. Bouton "Voir tout l'historique" – pulse + lift */
-.btn-full {
-  transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
-  position: relative;
-  overflow: hidden;
-}
-.btn-full:hover {
-  transform: translateY(-10px) scale(1.05) !important;
-  background: linear-gradient(135deg, #FFA500, #0097A7) !important;
-  color: white !important;
-  box-shadow: 0 30px 70px rgba(255,165,0,0.55) !important;
-}
-.btn-full::after {
-  content: '';
-  position: absolute;
-  inset: -8px;
-  border-radius: 999px;
-  background: transparent;
-  animation: pulseGlow 2.8s infinite;
-}
 
 /* 8. Stagger sur les badges et événements (encore plus fluide) */
 .badge-item:nth-child(1) { animation-delay: 0.6s; }
@@ -444,7 +428,7 @@
 .badge-item:nth-child(5) { animation-delay: 1.0s; }
 .badge-item:nth-child(6) { animation-delay: 1.1s; }
 
-.event-item:nth-child(1) { animation: fadeInUp 0.8s ease-out 0.9s both; }
-.event-item:nth-child(2) { animation: fadeInUp 0.8s ease-out 1.0s both; }
-.event-item:nth-child(3) { animation: fadeInUp 0.8s ease-out 1.1s both; }
-.event-item:nth-child(4) { animation: fadeInUp 0.8s ease-out 1.2s both; }
+.event-item:nth-child(1) { animation: fadeInUp 0.8s ease-in-out 0.9s both; }
+.event-item:nth-child(2) { animation: fadeInUp 0.8s ease-in-out 1.0s both; }
+.event-item:nth-child(3) { animation: fadeInUp 0.8s ease-in-out 1.1s both; }
+.event-item:nth-child(4) { animation: fadeInUp 0.8s ease-in-out 1.2s both; }

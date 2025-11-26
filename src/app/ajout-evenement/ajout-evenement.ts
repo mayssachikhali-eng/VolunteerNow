@@ -1,98 +1,130 @@
-import { Component,signal } from '@angular/core';
-import {CommonModule} from '@angular/common';
+import { Component, OnInit, signal } from '@angular/core';
+import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import * as L from 'leaflet';
+
 import { HeaderCommun } from "../shared/headers/header-commun/header-commun";
 import { Footer } from "../shared/footer/footer";
 import { ChatbotButton } from "../chatbot/chatbot-button/chatbot-button";
 
-interface EventForm {
-  title: string;
-  description: string;
-  city: string;
-  postalCode: string;
-  street: string;
-  country: string;
-  datetime: string;
-  places: number;
-  category: string;
-  status: 'ouvert' | 'ferme' | 'termine';
-}
+import { RouterLink } from '@angular/router';
 
-
+// Service backend (à créer si pas encore)
+import { EventService } from '../services/event.service';
 
 @Component({
   selector: 'app-ajout-evenement',
-  imports: [CommonModule,
-    FormsModule, HeaderCommun, Footer, ChatbotButton],
+  standalone: true,
+  imports: [CommonModule, FormsModule, HeaderCommun, Footer, ChatbotButton, RouterLink],
   templateUrl: './ajout-evenement.html',
-  styleUrl: './ajout-evenement.css',
+  styleUrls: ['./ajout-evenement.css'],
 })
-export class AjoutEvenement {// Formulaire réactif avec signals
-  form = signal<EventForm>({
-    title: '',
+export class AjoutEvenement implements OnInit {
+
+  // -------------------------------
+  // FORMULAIRE AVEC SIGNAL
+  // -------------------------------
+  form = signal({
+    titre: '',
     description: '',
-    city: '',
-    postalCode: '',
-    street: '',
-    country: 'FR',
-    datetime: '',
-    places: 20,
-    category: '',
-    status: 'ouvert'
+    date_event: '',
+    localisation: '',
+    ville: '',
+    categorie: '',
+    nb_places: 0,
+    statut: 'ouvert',
+
+    // Position GPS
+    latitude: null as number | null,
+    longitude: null as number | null
   });
 
-  countries = signal([
-    { code: 'FR', name: 'France', flag: 'FR' },
-    { code: 'BE', name: 'Belgique', flag: 'BE' },
-    { code: 'CH', name: 'Suisse', flag: 'CH' },
-    { code: 'CA', name: 'Canada', flag: 'CA' },
-    { code: 'MA', name: 'Maroc', flag: 'MA' },
-    { code: 'SN', name: 'Sénégal', flag: 'SN' }
-  ]);
+  // -------------------------------
+  // LEAFLET VARIABLES
+  // -------------------------------
+  private map!: L.Map;
+  private marker!: L.Marker;
 
-  categories = signal([
-    { value: 'environnement', label: 'Environnement & Écologie', icon: 'Leaf' },
-    { value: 'humanitaire', label: 'Action Humanitaire', icon: 'Hand' },
-    { value: 'education', label: 'Éducation & Formation', icon: 'Book' },
-    { value: 'sante', label: 'Santé & Bien-être', icon: 'Heart' },
-    { value: 'culture', label: 'Culture & Patrimoine', icon: 'Palette' },
-    { value: 'sport', label: 'Sport & Inclusion', icon: 'Trophy' }
-  ]);
+  constructor(private eventService: EventService) {}
 
-  organization = signal({
-    name: 'Association Soleil Levant',
-    id: 42
-  });
-
-  onSubmit() {
-    if (this.isFormValid()) {
-      console.log('Événement publié :', this.form());
-      alert('Événement créé avec succès !');
-    }
+  ngOnInit(): void {
+    this.initMap();
   }
 
-  isFormValid(): boolean {
-    const f = this.form();
-    return !!(
-      f.title &&
-      f.description &&
-      f.city &&
-      f.postalCode &&
-      f.street &&
-      f.datetime &&
-      f.places > 0 &&
-      f.category
-    );
+  // -------------------------------
+  // INITIALISATION DE LA CARTE
+  // -------------------------------
+  initMap(): void {
+    const defaultLat = 36.8;
+    const defaultLng = 10.17;
+
+    this.map = L.map('map').setView([defaultLat, defaultLng], 12);
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+    }).addTo(this.map);
+
+    // Quand on clique → choisir position
+    this.map.on('click', (e: any) => {
+      const lat = e.latlng.lat;
+      const lng = e.latlng.lng;
+
+      // Supprimer ancien marker
+      if (this.marker) {
+        this.map.removeLayer(this.marker);
+      }
+
+      // Ajouter nouveau marker
+      this.marker = L.marker([lat, lng]).addTo(this.map);
+
+      // Mettre à jour le form
+      this.form.update(f => ({
+        ...f,
+        latitude: lat,
+        longitude: lng
+      }));
+    });
   }
 
+  // -------------------------------
+  // ENVOI DU FORMULAIRE AU BACKEND
+  // -------------------------------
+  onSubmit(): void {
+    
+  }
+
+  // -------------------------------
+  // ANNULER
+  // -------------------------------
   cancel() {
-    if (confirm('Voulez-vous vraiment annuler ?')) {
-      this.form.set({
-        title: '', description: '', city: '', postalCode: '', street: '',
-        country: 'FR', datetime: '', places: 20, category: '', status: 'ouvert'
-      });
-    }
+    window.history.back();
   }
+
+  // -------------------------------
+  // LISTE DES CATÉGORIES (si utilisé)
+  // -------------------------------
+  categories() {
+    return [
+      { value: "environnement", label: "Environnement", icon: "🌱" },
+      { value: "social", label: "Social", icon: "🤝" },
+      { value: "sante", label: "Santé", icon: "❤️" },
+      { value: "education", label: "Éducation", icon: "📘" },
+      { value: "humanitaire", label: "Humanitaire", icon: "🌍" },
+    ];
+  }
+
+  // -------------------------------
+  // LISTE DES PAYS
+  // -------------------------------
+  countries() {
+    return [
+      { code: 'FR', name: 'France', flag: '🇫🇷' },
+      { code: 'TN', name: 'Tunisie', flag: '🇹🇳' },
+      { code: 'BE', name: 'Belgique', flag: '🇧🇪' },
+      { code: 'CA', name: 'Canada', flag: '🇨🇦' },
+      { code: 'MA', name: 'Maroc', flag: '🇲🇦' },
+      { code: 'DZ', name: 'Algérie', flag: '🇩🇿' }
+    ];
+  }
+
 }
-
-
