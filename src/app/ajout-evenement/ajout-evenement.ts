@@ -1,4 +1,4 @@
-import { Component, OnInit, signal } from '@angular/core';
+import { Component, OnInit, AfterViewInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import * as L from 'leaflet';
@@ -6,10 +6,8 @@ import * as L from 'leaflet';
 import { HeaderCommun } from "../shared/headers/header-commun/header-commun";
 import { Footer } from "../shared/footer/footer";
 import { ChatbotButton } from "../chatbot/chatbot-button/chatbot-button";
-
 import { RouterLink } from '@angular/router';
 
-// Service backend (à créer si pas encore)
 import { EventService } from '../services/event.service';
 
 @Component({
@@ -19,11 +17,8 @@ import { EventService } from '../services/event.service';
   templateUrl: './ajout-evenement.html',
   styleUrls: ['./ajout-evenement.css'],
 })
-export class AjoutEvenement implements OnInit {
+export class AjoutEvenement implements OnInit, AfterViewInit {
 
-  // -------------------------------
-  // FORMULAIRE AVEC SIGNAL
-  // -------------------------------
   form = signal({
     titre: '',
     description: '',
@@ -33,21 +28,18 @@ export class AjoutEvenement implements OnInit {
     categorie: '',
     nb_places: 0,
     statut: 'ouvert',
-
-    // Position GPS
     latitude: null as number | null,
     longitude: null as number | null
   });
 
-  // -------------------------------
-  // LEAFLET VARIABLES
-  // -------------------------------
   private map!: L.Map;
-  private marker!: L.Marker;
+  private marker: L.Marker | null = null;
 
   constructor(private eventService: EventService) {}
 
-  ngOnInit(): void {
+  ngOnInit(): void {}
+
+  ngAfterViewInit(): void {
     this.initMap();
   }
 
@@ -58,26 +50,28 @@ export class AjoutEvenement implements OnInit {
     const defaultLat = 36.8;
     const defaultLng = 10.17;
 
+    // Initialiser la carte
     this.map = L.map('map').setView([defaultLat, defaultLng], 12);
 
+    // Charger la tuile OpenStreetMap
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
       maxZoom: 19,
     }).addTo(this.map);
 
-    // Quand on clique → choisir position
+    // Ajouter un marker simple au clic
     this.map.on('click', (e: any) => {
       const lat = e.latlng.lat;
       const lng = e.latlng.lng;
 
-      // Supprimer ancien marker
+      // Supprimer l'ancien marker
       if (this.marker) {
         this.map.removeLayer(this.marker);
       }
 
-      // Ajouter nouveau marker
+      // Nouvel emplacement du marker
       this.marker = L.marker([lat, lng]).addTo(this.map);
 
-      // Mettre à jour le form
+      // Mettre à jour position dans le formulaire
       this.form.update(f => ({
         ...f,
         latitude: lat,
@@ -87,44 +81,13 @@ export class AjoutEvenement implements OnInit {
   }
 
   // -------------------------------
-  // ENVOI DU FORMULAIRE AU BACKEND
+  // ENVOI DU FORMULAIRE
   // -------------------------------
   onSubmit(): void {
-    
+    console.log("Formulaire envoyé :", this.form());
   }
 
-  // -------------------------------
-  // ANNULER
-  // -------------------------------
   cancel() {
     window.history.back();
   }
-
-  // -------------------------------
-  // LISTE DES CATÉGORIES (si utilisé)
-  // -------------------------------
-  categories() {
-    return [
-      { value: "environnement", label: "Environnement", icon: "🌱" },
-      { value: "social", label: "Social", icon: "🤝" },
-      { value: "sante", label: "Santé", icon: "❤️" },
-      { value: "education", label: "Éducation", icon: "📘" },
-      { value: "humanitaire", label: "Humanitaire", icon: "🌍" },
-    ];
-  }
-
-  // -------------------------------
-  // LISTE DES PAYS
-  // -------------------------------
-  countries() {
-    return [
-      { code: 'FR', name: 'France', flag: '🇫🇷' },
-      { code: 'TN', name: 'Tunisie', flag: '🇹🇳' },
-      { code: 'BE', name: 'Belgique', flag: '🇧🇪' },
-      { code: 'CA', name: 'Canada', flag: '🇨🇦' },
-      { code: 'MA', name: 'Maroc', flag: '🇲🇦' },
-      { code: 'DZ', name: 'Algérie', flag: '🇩🇿' }
-    ];
-  }
-
 }
