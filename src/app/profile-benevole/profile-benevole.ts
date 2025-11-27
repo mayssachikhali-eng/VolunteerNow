@@ -16,7 +16,7 @@ interface Event {
   title: string;
   date: string;
   location: string;
-  status: 'completed' | 'upcoming';
+  status: 'Ouvert' | 'Terminé' | 'Fermé' ;
 }
 
 
@@ -51,21 +51,21 @@ export class ProfileBenevole {
     title: 'Nettoyage de plage',
     date: '15 nov.',
     location: 'Marseille',
-    status: 'completed'
+    status: 'Terminé'
   },
   {
     category: 'education',
     title: 'Soutien scolaire',
     date: '19 nov.',
     location: 'Lyon',
-    status: 'upcoming'
+    status: 'Ouvert'
   },
   {
     category: 'alimentaire',
     title: 'Collecte alimentaire',
     date: '10 nov.',
     location: 'Paris',
-    status: 'completed'
+    status: 'Fermé'
   }
 ]);
 
