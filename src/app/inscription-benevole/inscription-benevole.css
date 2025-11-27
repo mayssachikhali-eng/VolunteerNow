@@ -188,16 +188,13 @@
   }
 }
 
-.link-text {
-  color: #0097A7;
-  font-weight: normal;
-  transition: .2s;
+.link { 
+  color: #0097A7; 
+  font-weight: 500; 
   cursor: pointer;
 }
-
-.link-text:hover {
-  color: #FFA500;
-  text-decoration: underline;
+.link:hover { 
+  color: #FFA500; 
 }
 
 /* BOUTON PRINCIPAL */

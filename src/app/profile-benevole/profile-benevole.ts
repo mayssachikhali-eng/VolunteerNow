@@ -12,7 +12,7 @@ interface Badge {
 }
 
 interface Event {
-  icon: string;
+  category:String,
   title: string;
   date: string;
   location: string;
@@ -46,28 +46,29 @@ export class ProfileBenevole {
   ]);
 
   recentEvents = signal<Event[]>([
-    {
-      icon: '🌱',
-      title: 'Nettoyage de plage',
-      date: '15 nov.',
-      location: 'Marseille',
-      status: 'completed'
-    },
-    {
-      icon: '🎒',
-      title: 'Soutien scolaire',
-      date: '19 nov.',
-      location: 'Lyon',
-      status: 'upcoming'
-    },
-    {
-      icon: '❤️',
-      title: 'Collecte alimentaire',
-      date: '10 nov.',
-      location: 'Paris',
-      status: 'completed'
-    }
-  ]);
+  {
+    category: 'environnement',
+    title: 'Nettoyage de plage',
+    date: '15 nov.',
+    location: 'Marseille',
+    status: 'completed'
+  },
+  {
+    category: 'education',
+    title: 'Soutien scolaire',
+    date: '19 nov.',
+    location: 'Lyon',
+    status: 'upcoming'
+  },
+  {
+    category: 'alimentaire',
+    title: 'Collecte alimentaire',
+    date: '10 nov.',
+    location: 'Paris',
+    status: 'completed'
+  }
+]);
+
 
   openChatbot() {
     alert('🟠🔵 Chatbot en cours de développement !\nPosez-moi vos questions sur votre profil ou vos événements.');

@@ -71,7 +71,7 @@
     @for (event of recentEvents(); track event.title) {
       <div class="event-item" [class.upcoming]="event.status === 'upcoming'">
         <div class="event-info">
-          <span class="event-icon">{{ event.icon }}</span>
+          <span class="event-icon {{ event.category }}"></span>
           <div>
             <p class="event-title">{{ event.title }}</p>
             <p class="event-meta">{{ event.date }} • {{ event.location }}</p>

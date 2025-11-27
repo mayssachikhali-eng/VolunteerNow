@@ -137,6 +137,43 @@
   transform: scale(0.97);
 }
 
+.event-icon {
+  font-size: 26px;
+  display: inline-block;
+  width: 30px;
+}
+
+/* 🌱 Environnement */
+.event-icon.environnement::before {
+  content: "🌱";
+}
+
+/* 🤝 Aide Sociale */
+.event-icon.social::before {
+  content: "🤝";
+}
+
+/* ❤️ Santé */
+.event-icon.sante::before {
+  content: "❤️";
+}
+
+/* 🐾 Animaux */
+.event-icon.animaux::before {
+  content: "🐾";
+}
+
+/* 🍎 Alimentaire */
+.event-icon.alimentaire::before {
+  content: "🍎";
+}
+
+/* 🎒 Éducation */
+.event-icon.education::before {
+  content: "🎒";
+}
+
+
 
 /* ========================================
    STATS – Cartes statistiques
