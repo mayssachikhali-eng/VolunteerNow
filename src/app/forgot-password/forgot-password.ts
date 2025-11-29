@@ -1,26 +1,47 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from "@angular/router";
+import { AuthService } from '../services/authentication.service';
+import { Router } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { ChangeDetectorRef } from '@angular/core';
 
 
 @Component({
   selector: 'app-forgot-password',
-  imports: [FormsModule, RouterLink],
+  imports: [FormsModule, RouterLink, CommonModule],
   templateUrl: './forgot-password.html',
   styleUrl: './forgot-password.css',
 })
 export class ForgotPassword {
 
   email: string = '';
+  errorMessage:string = "";
+  successMessage:string = "";
 
-  constructor() {}
+  private authService = inject(AuthService);
+  private cdr = inject(ChangeDetectorRef);
+  private router = inject(Router);
+
+  private showMessage() {
+  setTimeout(() => this.cdr.detectChanges(), 0);
+}
 
   onSubmit() {
-    if (!this.email) return;
+    this.authService.forgotPassword(this.email).subscribe({
+      next: (res)=>{
 
-    // 👉 Ici juste un log car tu veux seulement le FRONT-END
-    console.log("Email envoyé pour réinitialisation :", this.email);
+        this.successMessage = "Vérifier votre boite mail";
+        this.errorMessage = "";
+        this.showMessage();
 
-    alert("Un lien de réinitialisation vous a été envoyé !");
+        console.log('Connexion réussie !');
+    },
+    error: (err) => {
+        this.errorMessage = err.error?.message || "Insérez un mail valide";
+        this.successMessage = "";
+        this.showMessage();
+    }
+    })
   }
 }

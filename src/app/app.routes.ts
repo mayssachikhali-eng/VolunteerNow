@@ -29,6 +29,6 @@ export const routes: Routes = [
     {path:'Profil-organisation' , component: ProfileOrganisation, title:'Profil | VolunteerNOW'},
     {path:'ajout-eventement' , component: AjoutEvenement, title:'ajout-eventement | VolunteerNOW'},
     {path:'Mot-de-passe-oublié', component: ForgotPassword, title:'Mot-de-passe-oublié'},
-    {path:'Reinitialiser-mot-de-passe', component: ResetPassword, title:'Réinitialiser-mot-de-passe'},
+    {path:'Reinitialiser-mot-de-passe/:token', component: ResetPassword, title:'Réinitialiser-mot-de-passe'},
     {path:'Modifier-profil', component: ModifierProfil, title:'Modifier-profil'}
 ];
