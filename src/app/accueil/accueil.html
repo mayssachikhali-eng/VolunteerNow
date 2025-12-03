@@ -36,23 +36,33 @@
             </div>
 
             <!-- Champ Mot de passe -->
-            <div>
+            <div class="password-wrapper">
                 <label for="password" class="label">Mot de passe</label>
-                <input id="password"
-                      type="password"
-                      class="inputChamp"
-                      placeholder="•••••••••••"
-                      required
-                      minlength="3"
-                      [(ngModel)]="password"
-                      name="password"
-                      #passwordRef="ngModel">
+
+                <div class="password-container">
+                    <input id="password"
+                          [type]="showPassword ? 'text' : 'password'"
+                          class="inputChamp"
+                          placeholder="•••••••••••"
+                          required
+                          minlength="3"
+                          [(ngModel)]="password"
+                          name="password"
+                          #passwordRef="ngModel">
+
+                    <!-- Icônes cadenas -->
+                    <span class="toggle-icon" (click)="togglePassword()">
+                        <span *ngIf="!showPassword">🔒</span>
+                        <span *ngIf="showPassword">🔓</span>
+                    </span>
+                </div>    
 
                 <!-- Message d'erreur mot de passe -->
                 <p *ngIf="passwordRef.invalid && passwordRef.touched" style="color:red; font-size:13px;">
                     ⚠️ Le mot de passe est requis
                 </p>
             </div>
+
 
             <div class="Cnx">
                 <label class="label" for="checking">
@@ -69,7 +79,7 @@
                 </button>
             </div>
 
-            <button class="google-btn" type="button">
+            <button class="google-btn" type="button" (click)="loginWithGoogle()">
               <img src="https://developers.google.com/identity/images/g-logo.png" alt="Google Logo">
               <span>Se connecter avec Google</span>
             </button>

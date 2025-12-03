@@ -13,6 +13,7 @@ export type Teammate = {
 
 @Component({
   selector: 'app-a-propos',
+  standalone: true,
   imports: [CommonModule, ImpactSectionComponent, Member, Footer, ChatbotButton, RouterLink],
   templateUrl: './a-propos.html',
   styleUrl: './a-propos.css',

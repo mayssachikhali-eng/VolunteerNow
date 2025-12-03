@@ -25,6 +25,12 @@ export class Accueil {
   private cdr = inject(ChangeDetectorRef);
   private router = inject(Router);
 
+  showPassword = false;
+
+  togglePassword() {
+    this.showPassword = !this.showPassword;
+  }
+
 
   onSubmit() {
     this.errorMessage = '';
@@ -56,5 +62,10 @@ export class Accueil {
     })
 
   }
+
+  loginWithGoogle() {
+  window.location.href = "http://localhost:3000/authgoogle/google";
+}
+
 
 }

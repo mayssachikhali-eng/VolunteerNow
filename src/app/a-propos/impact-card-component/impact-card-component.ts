@@ -1,66 +1,84 @@
-import { Component, Input, OnChanges, SimpleChanges, OnDestroy } from '@angular/core';
-import { DecimalPipe } from '@angular/common';
+import { ChangeDetectorRef, Component, Input, OnDestroy, inject } from '@angular/core';
+import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-impact-card-component',
-  imports: [],
+  imports: [CommonModule],
   templateUrl: './impact-card-component.html',
   styleUrl: './impact-card-component.css',
 })
-export class ImpactCardComponent implements OnChanges, OnDestroy {
-  @Input() icon!: string;
-  @Input() value!: number;
-  @Input() label!: string;
+export class ImpactCardComponent implements OnDestroy {
 
-  displayValue = 0;
+  @Input() icon: string = '';
+  @Input() label: string = '';
+
+  private cdr = inject(ChangeDetectorRef);
+
+  private _value: number = 0;
+
+  // ⭐ IMPORTANT : number | string pour autoriser "+100"
+  displayValue: number | string = 0;
+
   private counterInterval?: ReturnType<typeof setInterval>;
 
-  ngOnChanges(changes: SimpleChanges): void {
-    if ('value' in changes && this.isValidValue()) {
-      this.startCounter();
-    }
-  }
+  @Input()
+  set value(val: number | null | undefined) {
+    const realValue = Number(val) || 0;
 
-  ngOnDestroy(): void {
-    this.clearCounterInterval();
-  }
-
-  private startCounter(): void {
-    this.clearCounterInterval();
-
-    if (!this.isValidValue()) {
-      return;
+    
+    if (realValue > 100) {
+      this._value = 100;
+    } else {
+      this._value = realValue;
     }
 
+    setTimeout(() => this.startCounter(realValue), 0);
+  }
+
+  get value(): number {
+    return this._value;
+  }
+
+  private startCounter(realValue: number): void {
+    this.clearCounter();
+
+    const target = this._value;
     const duration = 1500;
     const steps = 60;
-    const increment = this.value / steps;
-
-    let currentStep = 0;
+    const increment = target / steps;
+    let current = 0;
 
     this.displayValue = 0;
 
-    this.counterInterval = setInterval(()=>{
+    this.counterInterval = setInterval(() => {
+      current++;
 
-      currentStep++;
+      this.displayValue = Math.min(Math.floor(increment * current), target);
 
-      this.displayValue = Math.floor(increment * currentStep);
+      this.cdr.detectChanges();
 
-      if (currentStep >= steps) {
-        this.displayValue = this.value;
-        this.clearCounterInterval();
+      if (current >= steps) {
+
+       
+        if (realValue > 2) {
+          this.displayValue = "+100"; 
+        } else {
+          this.displayValue = realValue;
+        }
+
+        this.clearCounter();
       }
     }, duration / steps);
   }
 
-  private isValidValue(): boolean {
-    return typeof this.value === 'number' && !isNaN(this.value);
-  }
-
-  private clearCounterInterval(): void {
+  private clearCounter(): void {
     if (this.counterInterval) {
       clearInterval(this.counterInterval);
       this.counterInterval = undefined;
     }
+  }
+
+  ngOnDestroy(): void {
+    this.clearCounter();
   }
 }
