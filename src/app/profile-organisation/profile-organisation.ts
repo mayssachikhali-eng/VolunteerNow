@@ -48,10 +48,21 @@ export class ProfileOrganisation {
     evenementsOrganises: []
   });
 
+  notifications = [
+  { id: 1, message: "Votre événement a été approuvé." },
+  { id: 2, message: "Un bénévole a rejoint votre mission." }
+];
+
+
   constructor(private profileService: ProfileService) {
     this.organisation.set(this.profileService.getOrganisation());
   }
 
-  // FONCTION SUPPRIMÉE : plus d'icônes, plus de categorie
+  notifOpen = false;
+
+toggleNotifications() {
+  this.notifOpen = !this.notifOpen;
+}
+
 }
 

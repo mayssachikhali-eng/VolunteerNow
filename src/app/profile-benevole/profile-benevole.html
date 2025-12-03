@@ -1,5 +1,8 @@
 <app-header-commun></app-header-commun>
 
+
+<main class="main-content">
+
 <!-- HERO PROFIL -->
 <section class="hero">
   <div class="avatar">A</div>
@@ -22,6 +25,10 @@
         </span>
       }
     </div>
+
+    <button class="edit-profile-btn" routerLink="/Modifier-profil">
+      ✏️ Modifier le profil
+    </button>
 
   </div>
 </section>
@@ -47,7 +54,7 @@
 
 <!-- BADGES -->
 <section class="badges">
-  <h2>Medal Mes Badges</h2>
+  <h2>🧡 Mes Badges</h2>
   <div class="badges-grid">
     @for (badge of badges(); track badge.name) {
       <div class="badge-item" [class.locked]="!badge.unlocked">
@@ -62,30 +69,34 @@
 
 <!-- ÉVÉNEMENTS -->
 <section class="events">
-  <h2> Derniers événements</h2>
+  <h2>🗓️ Derniers événements</h2>
   <div class="events-list">
     @for (event of recentEvents(); track event.title) {
-      <div class="event-item" [class.upcoming]="event.status === 'upcoming'">
+      <div class="event-item" [class.upcoming]="event.status === 'Ouvert'">
         <div class="event-info">
-          <span class="event-icon">{{ event.icon }}</span>
+          <span class="event-icon {{ event.category }}"></span>
           <div>
             <p class="event-title">{{ event.title }}</p>
             <p class="event-meta">{{ event.date }} • {{ event.location }}</p>
           </div>
         </div>
-        <span class="event-status" 
-              [ngClass]="{
-                'status-completed': event.status === 'completed',
-                'status-upcoming': event.status === 'upcoming'
-              }">
-          {{ event.status === 'completed' ? 'Terminé' : 'À venir' }}
-        </span>
+        <span class="event-status"
+            [ngClass]="{
+              'status-completed': event.status === 'Terminé',
+              'status-upcoming': event.status === 'Ouvert',
+              'status-closed': event.status === 'Fermé'
+            }">
+        {{ event.status === 'Terminé' ? 'Terminé' : event.status === 'Ouvert' ? 'À venir' : 'Fermé' }}
+      </span>
       </div>
     }
   </div>
-  <button routerLink="/volunteer" class="btn-full">Voir tout l'historique</button>
+  <a routerLink="/volunteer" class="history-link">
+    Voir tout l'historique →
+  </a>
 </section>
 
+</main> 
 
 <app-chatbot-button></app-chatbot-button>
 <app-footer></app-footer>

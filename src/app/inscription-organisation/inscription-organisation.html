@@ -24,6 +24,23 @@
         </div>
 
         <div class="field">
+          <label>Email </label>
+          <input type="email" name="site_web" ngModel placeholder="NomOrganisation@gmail.com" required>
+        </div>
+
+        <div class="field">
+          <label>Mot de passe</label>
+          <input type="password" name="password" ngModel required minlength="8" #pwd="ngModel" placeholder="8 caractères min">
+          <p class="hint">Majuscule, chiffre et symbole recommandés.</p>
+          <div *ngIf="pwd.invalid && pwd.touched" class="error">Minimum 8 caractères.</div>
+        </div>
+
+        <div class="field">
+          <label>Bio </label>
+          <input type="text" name="nom" ngModel required #bio="ngModel" placeholder="Exprimez vous">
+        </div>
+
+        <div class="field">
           <label>Description courte <span class="required">*</span></label>
           <textarea name="description" ngModel required #desc="ngModel" rows="4" placeholder="Présentez votre mission en quelques phrases..." class="textarea"></textarea>
           <p class="hint">Max 300 caractères. Visible sur votre profil public.</p>
@@ -35,35 +52,31 @@
           <div class="radio-grid">
             <label class="radio-label">
               <input type="radio" name="domaine" value="ecologie" ngModel required>
-              <span>🌱 Écologie</span>
+              <span>🌱 Environnement & Nature</span>
             </label>
             <label class="radio-label">
               <input type="radio" name="domaine" value="solidarite" ngModel>
-              <span>❤️ Solidarité</span>
+              <span>❤️ Santé & Bien-être</span>
             </label>
             <label class="radio-label">
               <input type="radio" name="domaine" value="education" ngModel>
-              <span>🎒 Éducation</span>
+              <span>🤝 Aide Sociale & Humanitaire </span>
             </label>
             <label class="radio-label">
               <input type="radio" name="domaine" value="sante" ngModel>
-              <span>🏥 Santé</span>
+              <span>🐾 Animaux & Protection animale </span>
             </label>
             <label class="radio-label">
               <input type="radio" name="domaine" value="culture" ngModel>
-              <span>🎨 Culture</span>
+              <span>🍎 Distribution alimentaire</span>
             </label>
             <label class="radio-label">
               <input type="radio" name="domaine" value="autre" ngModel>
-              <span>🔄 Autre</span>
+              <span>🎒 Éducation & Formation</span>
             </label>
           </div>
         </div>
 
-        <div class="field">
-          <label>Site web (facultatif)</label>
-          <input type="url" name="site_web" ngModel placeholder="https://www.votre-site.org">
-        </div>
       </section>
 
       <!-- CONTACT & LOCALISATION -->
@@ -72,9 +85,9 @@
 
         <div class="grid">
           <div class="field">
-            <label>Email de contact <span class="required">*</span></label>
-            <input type="email" name="email_contact" ngModel required #email="ngModel" placeholder="contact@votreorg.org">
-            <div *ngIf="email.invalid && email.touched" class="error">Email invalide.</div>
+            <label>Contact <span class="required">*</span></label>
+            <input type="text" name="email_contact" ngModel required #email="ngModel" placeholder="contact@votreorg.org">
+            <div *ngIf="email.invalid && email.touched" class="error">Contact invalide.</div>
           </div>
 
           <div class="field">

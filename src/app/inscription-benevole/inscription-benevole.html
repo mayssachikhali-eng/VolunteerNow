@@ -39,6 +39,12 @@
           <div *ngIf="pwd.invalid && pwd.touched" class="error">Minimum 8 caractères.</div>
         </div>
 
+        <!-- Bio -->
+        <div class="field">
+          <label>Bio </label>
+          <input type="text" name="nom" ngModel required #bio="ngModel" placeholder="Exprimez vous">
+        </div>
+
         <!-- VILLE -->
         <div class="field">
           <label>Ville <span class="required">*</span></label>
@@ -47,6 +53,7 @@
           <div *ngIf="loc.invalid && loc.touched" class="error">La ville est obligatoire.</div>
         </div>
       </section>
+
 
       <!-- CENTRES D’INTÉRÊT -->
       <section class="section">
@@ -60,32 +67,32 @@
 
           <label class="checkbox-label">
             <span class="icon">🌱</span>
-            <input type="checkbox" name="ecologie" ngModel> Écologie & Environnement
+            <input type="checkbox" name="ecologie" ngModel> Environnement & Nature
           </label>
 
           <label class="checkbox-label">
             <span class="icon">❤️</span>
-            <input type="checkbox" name="solidarite" ngModel> Solidarité & Aide sociale
+            <input type="checkbox" name="solidarite" ngModel> Santé & Bien-être
+          </label>
+
+          <label class="checkbox-label">
+            <span class="icon">🤝</span>
+            <input type="checkbox" name="education" ngModel> Aide Sociale & Humanitaire
+          </label>
+
+          <label class="checkbox-label">
+            <span class="icon">🐾</span>
+            <input type="checkbox" name="sante" ngModel> Animaux & Protection animale
+          </label>
+
+          <label class="checkbox-label">
+            <span class="icon">🍎</span>
+            <input type="checkbox" name="culture" ngModel> Distribution alimentaire
           </label>
 
           <label class="checkbox-label">
             <span class="icon">🎒</span>
-            <input type="checkbox" name="education" ngModel> Éducation & Jeunesse
-          </label>
-
-          <label class="checkbox-label">
-            <span class="icon">🏥</span>
-            <input type="checkbox" name="sante" ngModel> Santé & Bien-être
-          </label>
-
-          <label class="checkbox-label">
-            <span class="icon">🎨</span>
-            <input type="checkbox" name="culture" ngModel> Culture & Patrimoine
-          </label>
-
-          <label class="checkbox-label">
-            <span class="icon">⚽</span>
-            <input type="checkbox" name="sport" ngModel> Sport & Animation
+            <input type="checkbox" name="sport" ngModel> Éducation & Formation
           </label>
 
         </div>

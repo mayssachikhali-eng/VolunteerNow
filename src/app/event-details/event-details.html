@@ -1,60 +1,107 @@
 <app-header-commun></app-header-commun>
 
-<div class="event">
-    <h1>{{event.titre}}</h1>
-    <div class="meta">
-        <span>📅 {{event.date | date:'dd MMMM yyyy, HH:mm'}}</span>
-        <span  [ngStyle]="{'background': event.statut === 'Ouvert' ? '#22C55E' : ( event.statut === 'Terminé' ? '#FFA500' : '#D32F2F'),
-                            'box-shadow': event.statut === 'Ouvert' ? '0 4px 12px rgba(34, 197, 94, 0.4) !important' : 
-                  (event.statut === 'Terminé' ? '0 4px 12px rgba(255, 165, 0, 0.4) !important' : 
-                  '0 4px 12px rgba(211, 47, 47, 0.4) !important')
-        }">{{event.statut}}</span>
-    </div>
-</div>
+<div *ngIf="event">
 
-<div class="infos">
-    <div class="lieu box">
-        <div class="icon">&#128205;</div>
-        <div>
-            <h2>LIEU</h2>
-            <p>{{event.lieu}}</p>
+    <div class="event">
+        <h1>{{ event.titre }}</h1>
+
+        <div class="meta">
+            <span>📅 {{ event.date_event | date:'dd MMMM yyyy, HH:mm' }}</span>
+
+            <span  
+                [ngStyle]="{
+                    'background': event.statut === 'Ouvert' ? '#22C55E' :
+                                 (event.statut === 'Terminé' ? '#FFA500' : '#D32F2F'),
+                    'color':'white',
+                }"
+            >
+                {{ event.statut }}
+            </span>
         </div>
     </div>
 
-    <div class="categorie box">
-        <div class="icon">&#128278;</div>
-        <div>
-            <h2>CATEGORIE</h2>
-            <p>{{event.categorie}}</p>
+    <div class="infos">
+        <div class="lieu box">
+            <div class="icon">&#128205;</div>
+            <div>
+                <h2>LIEU</h2>
+                <p>{{ event.localisation }}</p>
+            </div>
+        </div>
+
+        <div class="categorie box">
+            <div class="icon">&#128278;</div>
+            <div>
+                <h2>CATEGORIE</h2>
+                <p>{{ event.categorie }}</p>
+            </div>
+        </div>
+
+        <div class="places box">
+            <div class="icon">&#128101;</div>
+            <div>
+                <h2>PLACES</h2>
+                <p>{{ event.nb_places }}</p>
+            </div>
         </div>
     </div>
 
-    <div class="places box">
-        <div class="icon">&#128101;</div>
-        <div>
-            <h2>PLACES</h2>
-            <p>{{event.nbPacles}}</p>
+    <div class="Description">
+        <h1>À propos de cette mission</h1>
+        <p>{{ event.description }}</p>
+    </div>
+
+    <div class="Organisation">
+        <img 
+            class="org-photo"
+            [src]="'http://localhost:3000/' + event.organisation_id?.photo"
+            alt="Organisation"
+        >
+
+        <div class="details">
+            <h1>{{ event.organisation_id?.name }}</h1>
+            <p>
+            <strong>Email :</strong>
+            <a [href]="'mailto:' + event.organisation_id?.email" class="mail-link">
+                {{ event.organisation_id?.email }}
+            </a>
+            </p>
+            <p><strong>Téléphone :</strong> {{ event.organisation_id?.phone }}</p>
+            <p><strong>Ville :</strong>&#128205; {{ event.organisation_id?.ville }}</p>
         </div>
+
+        <button class="profil" 
+                (click)="goToOrganisationProfile(event.organisation_id?._id)">
+            &#128100; Voir profil
+        </button>
     </div>
-</div>
 
-<div class="Description">
-    <h1>À propos de cette mission</h1>
-    <p>{{event.description}}</p>
-</div>
+    <div class="Reserver">
 
-<div class="Organisation">
-    <img src="/assets/logo.jpg" alt="Photo organisation">
-    <div class="details">
-        <h1>EcoTunisie ONG</h1>
-        <p>&#128205; Tunis, TN</p>
+        <!-- Aucune candidature -->
+        <button class="ReserveBTN"
+                *ngIf="candidatureStatus === 'none'">
+            🤝 Participer
+        </button>
+
+        <!-- En attente -->
+        <button class="ReserveBTN pending" *ngIf="candidatureStatus === 'En attente'" disabled>
+            ⏳ Demande en attente
+        </button>
+
+        <!-- Acceptée -->
+        <button class="ReserveBTN accepted" *ngIf="candidatureStatus === 'Acceptée'" disabled>
+            ✔ Candidature acceptée
+        </button>
+
+        <!-- Refusée -->
+        <button class="ReserveBTN rejected" *ngIf="candidatureStatus === 'Refusée'" disabled>
+            ❌ Candidature refusée
+        </button>
+
     </div>
-    <button class="profil">&#128100; Voir profil</button>
-</div>
 
-<div class="Reserver">
-    <button class="ReserveBTN"> &#128197; Réserver</button>
-    <div>{{Demande}}</div>
+
 </div>
 
 <app-footer></app-footer>

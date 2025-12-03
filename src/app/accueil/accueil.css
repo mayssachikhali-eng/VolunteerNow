@@ -49,7 +49,8 @@ h1{
     background-color: white;
     border: 1px solid white;
     border-radius: 20px;
-    height: 450px;
+    min-height: 550px;
+    height: auto;
     width: 470px;
 }
 
@@ -104,13 +105,18 @@ h1{
   left: 4px;
 }
 
-.label{
-    font-size: 14px; 
+.label {
+  font-size: 0.95rem;
+  color: #555;               /* Couleur texte neutre */
+  font-weight: 500;
+  margin-top: 10px;
+  display: inline-block;
 }
 
 .Cnx{
     display: flex;
     justify-content: space-between;
+    align-items: baseline;
 }
 
 .center{
@@ -129,6 +135,30 @@ a:hover{
     color: #FFA500
 }
 
+.password-wrapper {
+  position: relative;
+}
+
+.password-container {
+  position: relative;
+}
+
+.password-container input {
+  width: 100%;
+  padding-right: 5px; /* pour laisser la place au cadenas */
+}
+
+.toggle-icon {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  font-size: 20px;
+  user-select: none;
+}
+
+
 .cnxButton{
     height: 50px; 
     width: 100%;
@@ -139,11 +169,47 @@ a:hover{
     border: none;
     border-radius: 10px;
     transition: all 0.3s ease-in-out;
+    cursor: pointer;
 }
 
 .cnxButton:hover{
-    transform: scale(1.1);
+    transform: scale(1.05);
     background-color: #0097A7;
+}
+
+
+.google-btn {
+  width: 100%;
+  background: white;
+  border: 2px solid #0097A7; /* Bleu VolunteerNow */
+  border-radius: 50px;
+  padding: 12px 25px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #0097A7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  cursor: pointer;
+  transition: all 0.25s ease-in-out;
+  margin-top: 5px;
+  box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+  transition: all 0.3s ease-in-out;
+}
+
+.google-btn img {
+  width: 22px;
+  height: 22px;
+}
+
+.google-btn:hover {
+  box-shadow: 0px 6px 12px rgba(0,0,0,0.15);
+  transform: scale(1.05);
+}
+
+.google-btn:active {
+  transform: scale(0.97);
 }
 
 
@@ -161,6 +227,24 @@ section{
     gap: 20px;
     text-align: center;
 }
+
+.error-container {
+    margin: 16px auto;
+    text-align: center;
+    max-width: 300px;
+}
+
+.error-message {
+    color: #d32f2f;
+    background-color: #ffebee;
+    padding: 12px 5px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    text-align: center;
+    border: 1px solid #ffcdd2;
+}
+
 
 
 /* BOX */

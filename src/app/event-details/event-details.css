@@ -5,13 +5,14 @@
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  margin: 150px auto 80px;
+  margin: 60px auto 80px;
   padding: 50px  !important;
   max-width: 1200px;
-  height: 420px;
+  max-height: 350px;
+  height: 350px;
   background: 
     linear-gradient(135deg, rgba(0, 151, 167, 0.88), rgba(255, 165, 0, 0.82)),
-    url("/assets/sidiBou.jpg") center/cover no-repeat;
+    url("/assets/event-background.jpg") center/cover no-repeat;
   border-radius: 28px;
   overflow: hidden;
   color: white;
@@ -322,7 +323,6 @@
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 6px;
 }
 
 .Organisation .details h1 {
@@ -332,12 +332,24 @@
 }
 
 .Organisation .details p {
-  font-size: 1.05rem;
+  font-size: 12px;
   color: #555;
-  display: flex;
-  align-items: center;
-  gap: 6px;
   font-weight: 600;
+  margin: 2px 0;      
+  line-height: 1.2;   
+}
+
+
+.mail-link {
+  color: #0097A7;
+  text-decoration: none;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mail-link:hover {
+  text-decoration: underline;
+  color: #007c8c;
 }
 
 /* Bouton profil */
@@ -375,6 +387,33 @@
   transform: translateY(-2px);
   box-shadow: 0 10px 24px rgba(0, 151, 167, 0.4);
 }
+
+
+
+.pending,
+.accepted,
+.rejected {
+  background: #808080; /* sera écrasé par chaque classe */
+  color: #fff;
+  cursor: not-allowed !important; /* empêche le curseur de montrer qu'on peut cliquer */
+  pointer-events: none; /* désactive tout hover/clic */
+}
+
+/* couleurs individuelles */
+.pending { background: #808080; }
+.accepted { background: #22C55E; }
+.rejected { background: #D32F2F; }
+
+/* supprimer hover */
+.pending:hover,
+.accepted:hover,
+.rejected:hover {
+  background: inherit !important;
+  color: inherit !important;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
 
 /************************** ANIMATIONS **************************/
 @keyframes fadeInUp {
@@ -461,4 +500,16 @@
     padding-left: 0;
     padding-right: 0;
   }
+}
+
+
+.org-photo {
+  pointer-events: none; /* 🔥 IMPORTANT : la photo ne bloque plus les clics */
+  position: relative;
+  z-index: 1;
+}
+
+.Organisation .details {
+  position: relative;
+  z-index: 10; /* 🔥 le texte passe au-dessus */
 }

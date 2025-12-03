@@ -15,30 +15,87 @@
     <!-- formulaire de connexion -->
     <div class="Connexion">
         <h2>Connexion</h2>
-        <form class="authentification">
+        <form class="authentification" (ngSubmit)="onSubmit()" #loginForm="ngForm">
+    
+            <!-- Champ Email -->
             <div>
                 <label for="mail" class="label">Email</label>
-                <input id="mail" class="inputChamp" placeholder="votremail@gmail.com" required>
+                <input id="mail"
+                      class="inputChamp"
+                      placeholder="votremail@gmail.com"
+                      required
+                      email
+                      [(ngModel)]="email"
+                      name="email"
+                      #emailRef="ngModel">
+
+                <!-- Message d'erreur email -->
+                <p *ngIf="emailRef.invalid && emailRef.touched" style="color:red; font-size:13px;">
+                    ⚠️ Email invalide
+                </p>
             </div>
-            
-            <div>
+
+            <!-- Champ Mot de passe -->
+            <div class="password-wrapper">
                 <label for="password" class="label">Mot de passe</label>
-                <input id="password" type="password" placeholder="••••••••" class="inputChamp">
+
+                <div class="password-container">
+                    <input id="password"
+                          [type]="showPassword ? 'text' : 'password'"
+                          class="inputChamp"
+                          placeholder="•••••••••••"
+                          required
+                          minlength="3"
+                          [(ngModel)]="password"
+                          name="password"
+                          #passwordRef="ngModel">
+
+                    <!-- Icônes cadenas -->
+                    <span class="toggle-icon" (click)="togglePassword()">
+                        <span *ngIf="!showPassword">🔒</span>
+                        <span *ngIf="showPassword">🔓</span>
+                    </span>
+                </div>    
+
+                <!-- Message d'erreur mot de passe -->
+                <p *ngIf="passwordRef.invalid && passwordRef.touched" style="color:red; font-size:13px;">
+                    ⚠️ Le mot de passe est requis
+                </p>
             </div>
+
 
             <div class="Cnx">
-                <label class="label" for="checking"><input id="checking"  type="checkbox"> Rester connecté</label>
-                <a href="#" class="link" target="_blank">Mot de passe oublié ?</a>
+                <label class="label" for="checking">
+                    <input id="checking" type="checkbox"> Rester connecté
+                </label>
+                <a href="/Mot-de-passe-oublié" class="link" target="_blank">Mot de passe oublié ?</a>
             </div>
 
             <div class="center">
-                <button class="cnxButton">Se connecter</button>
+                <button class="cnxButton"
+                        type="submit"
+                        [disabled]="loginForm.invalid">
+                    Se connecter
+                </button>
             </div>
 
+            <button class="google-btn" type="button" (click)="loginWithGoogle()">
+              <img src="https://developers.google.com/identity/images/g-logo.png" alt="Google Logo">
+              <span>Se connecter avec Google</span>
+            </button>
+
             <div class="center">
-                <p class="label">Pas encore de compte ? <a href="#" class="link" id="inscrit">S’inscrire</a></p>
-            </div>
+                <p class="label">Pas encore de compte ? <a href="/inscription-benevole" class="link" id="inscrit">S’inscrire</a></p>
+            </div> 
         </form>
+
+        <!-- Message général du backend -->
+        <div class="error-container" *ngIf="errorMessage">
+            <p class="error-message">
+                {{ errorMessage }}
+            </p>
+        </div>
+
     </div>
 </div>
 
