@@ -98,7 +98,13 @@
       <!-- BOUTONS -->
       <div class="actions">
         <a  routerLink="/" class= "link-text">Déjà inscrit ? Se connecter</a>
-        <button type="submit" class="btn-submit">Créer mon compte bénévole 🚀</button>
+      <button 
+  type="submit" 
+  class="btn-submit"
+  [disabled]="form.invalid || countInterets(form) < 2"
+>
+  Créer mon compte bénévole 🚀
+</button>
       </div>
 
       <p class="legal">

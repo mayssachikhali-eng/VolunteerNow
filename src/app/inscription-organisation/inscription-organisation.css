@@ -311,3 +311,9 @@
     padding-right: 1rem;
   }
 }
+
+.btn-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  box-shadow: none;
+}

@@ -12,7 +12,7 @@ import { HeaderInscrit } from "../shared/headers/header-inscrit/header-inscrit";
   standalone: true,
   imports: [CommonModule, FormsModule, Footer, ChatbotButton, RouterLink, HeaderInscrit],
   templateUrl: './inscription-benevole.html',
-  styleUrl: './inscription-benevole.css'
+  styleUrls: ['./inscription-benevole.css']  // ⚡ corrigé ici
 })
 export class InscriptionBenevoleComponent {
   submitted = false;
@@ -21,6 +21,8 @@ export class InscriptionBenevoleComponent {
     if (form.valid && this.countInterets(form) >= 2) {
       this.submitted = true;
       console.log('Inscription OK →', form.value);
+    } else {
+      console.log('Formulaire invalide ou moins de 2 centres d’intérêt.');
     }
   }
 

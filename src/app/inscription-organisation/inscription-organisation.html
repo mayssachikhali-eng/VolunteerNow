@@ -88,9 +88,13 @@
       <!-- BOUTONS -->
       <div class="actions">
         <span routerLink="/" class="link">← Déjà inscrit ? Se connecter</span>
-        <button type="submit" class="btn-submit">
-          Créer mon compte organisation 🚀
-        </button>
+        <button 
+  type="submit" 
+  class="btn-submit"
+  [disabled]="form.invalid"
+>
+  Créer mon compte organisation 🚀
+</button>
       </div>
 
       <p class="legal">

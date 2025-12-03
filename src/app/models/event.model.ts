@@ -7,5 +7,6 @@ export interface EventModel {
   imageUrl: string;
   participantsIds?: number[];
   organizationId?: number;
-  public?: boolean;  // ← ajouter cette ligne
+  public?: boolean;
+  status?: 'Ouvert' | 'Fermé' | 'Terminé';  // ← ajouté pour pouvoir mettre à jour le statut
 }

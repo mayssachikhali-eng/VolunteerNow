@@ -6,9 +6,17 @@
     <p class="desc">{{ event.description }}</p>
 
     <div class="card-actions">
-      <!-- lien Détail (ton ami fera la page) -->
+      <!-- lien Détail -->
       <a [routerLink]="['/event', event.id]" class="btn btn-blue">Détail</a>
-      <button class="btn btn-orange">Participer</button>
+
+      <!-- bouton Participer uniquement si ce n'est pas une orga -->
+      <button *ngIf="!isOrganization" class="btn btn-orange">Participer</button>
+
+      <!-- boutons Modifier et Supprimer uniquement si organisation -->
+      <ng-container *ngIf="isOrganization">
+        <button (click)="onEditEvent(event)" class="btn btn-green">Modifier</button>
+        <button (click)="onDeleteEvent(event)" class="btn btn-red">Supprimer</button>
+      </ng-container>
     </div>
   </div>
 </div>
