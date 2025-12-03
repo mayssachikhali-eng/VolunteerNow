@@ -15,8 +15,17 @@ export class CandidatureService{
 
     constructor(private http: HttpClient) {};
 
-    getCandidatureStatus(eventId:string):Observable<any>{
-        return this.http.get(`${this.apiUrl}/candisature/status/${eventId}`);
+    getCandidatureStatus(eventId: string): Observable<any> {
+      const token = localStorage.getItem('token');
+
+      const headers = {
+        Authorization: `Bearer ${token}`
+      };
+
+      return this.http.get(`${this.apiUrl}/candidature/status/${eventId}`, {
+        headers
+      });
     }
+
 } 
 
