@@ -186,7 +186,8 @@ form label {
 
 /* Bouton Enregistrer */
 .save-btn {
-  width: 100%;
+  width: 30%;
+  align-self: flex-e;
   max-width: 420px;
   padding: 18px;
   margin-top: 20px;
@@ -206,6 +207,77 @@ form label {
   box-shadow: 0 16px 35px rgba(255, 165, 0, 0.5);
 }
 
+
+:host ::ng-deep .save-btn:disabled {
+  background: #ccc !important;         
+  background-image: none !important;   
+  cursor: not-allowed !important;
+  box-shadow: none !important;         
+  transform: none !important;          
+}
+.error {
+  align-self: flex-start;
+  color: red;              /* rouge moderne */
+  font-size: 13px;
+  font-weight: 500;
+  margin-top: 4px;
+  padding-left: 4px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: -10px;
+}
+
+.error::before {
+  content: "⚠️";
+  font-size: 14px;
+}
+.buttons-section {
+  width: 100%;
+  margin-right: 20px;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center
+}
+
+.cancel-link {
+  display: block;
+  margin-top: 20px;
+  font-size: 17px;
+  font-weight: 600;
+  color: #0097A7;
+  text-decoration: none;
+  cursor: pointer;
+  transition: 0.3s ease;
+  margin-right: 10px;
+}
+
+.cancel-link:hover {
+  color: #FFA500;
+  text-decoration: underline;
+}
+
+.password-wrapper {
+  width: 100%;
+  position: relative;
+  display: flex;
+  align-items: space-around;
+  justify-content: center;
+}
+
+.password-wrapper .toggle-eye {
+  line-height: 3;
+  position: absolute;
+  right: 12px;
+  padding-right: 10px;
+  cursor: pointer;
+  font-size: 1.2rem;
+  opacity: 1;
+}
+
+
+
+
 /* Responsive */
 @media (max-width: 600px) {
   .profile-container > h2 {
@@ -221,4 +293,50 @@ form label {
   .checkbox-section {
     max-width: 100%;
   }
+}
+
+
+
+
+.vn-swal-popup {
+  border-radius: 16px !important;
+}
+
+.vn-swal-title {
+  color: #2c3e50;
+  font-weight: 600;
+  font-size: 1.5rem;
+}
+
+.vn-swal-text {
+  color: #34495e;
+  font-size: 1.1rem;
+}
+
+.vn-swal-confirm-btn {
+  background-color: #FFA500 !important;
+  color: white !important;
+  font-weight: 600;
+  padding: 10px 24px !important;
+  border-radius: 30px !important;
+  transition: all 0.3s ease;
+}
+
+.vn-swal-confirm-btn:hover {
+  background-color: #e69500 !important;
+  transform: translateY(-2px);
+}
+
+.vn-swal-cancel-btn {
+  background-color: #0097A7 !important;
+  color: white !important;
+  font-weight: 600;
+  padding: 10px 24px !important;
+  border-radius: 30px !important;
+  transition: all 0.3s ease;
+}
+
+.vn-swal-cancel-btn:hover {
+  background-color: #008291 !important;
+  transform: translateY(-2px);
 }

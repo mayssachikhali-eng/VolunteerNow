@@ -4,11 +4,11 @@
       <img class="logo" src="assets/Logo-horizontale.jpg" alt="Logo">
     </div>
     <nav>
-      <a routerLink="/profile" routerLinkActive="active">Profil</a>
+      <a (click)="goToProfile()" style="cursor:pointer;" routerLinkActive="active">Profil</a>
       <a routerLink="/carte-interactive" routerLinkActive="active">Carte interactive</a>
       <a routerLink="/events" routerLinkActive="active">Evènements</a>
     </nav>
-    <button class="logout-btn">Logout</button>
+    <button (click)="logout()" class="logout-btn">Logout</button>
 </header>
 
-<!-- (click)="logout()" -->
+

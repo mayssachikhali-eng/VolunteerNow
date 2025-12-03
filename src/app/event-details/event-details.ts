@@ -1,45 +1,61 @@
-import { Component } from '@angular/core';
+import { Component,OnInit } from '@angular/core';
 import { HeaderCommun } from '../shared/headers/header-commun/header-commun';
 import { DatePipe, NgStyle } from '@angular/common';
 import { Footer } from '../shared/footer/footer';
+import { ActivatedRoute, Router } from '@angular/router';
+import { EventService } from '../services/detailEvent.service';
+import { CommonModule } from '@angular/common';
+import { ChangeDetectorRef } from '@angular/core';
+import { CandidatureService } from '../services/candidature.service';
 
-export type Event = {
-  titre:string,
-  date:Date,
-  lieu:string,
-  domaine:string,
-  categorie:string,
-  statut:string,
-  nbPacles:number,
-  description:string
-}
 @Component({
   selector: 'app-event-details',
-  imports: [HeaderCommun,Footer, DatePipe, NgStyle],
+  imports: [HeaderCommun,Footer, DatePipe, NgStyle, CommonModule],
   templateUrl: './event-details.html',
   styleUrl: './event-details.css',
 })
-export class EventDetails {
-  event: Event = {
-  titre: "Nettoyage de la plage de la Marsa",
-  date: new Date("2025-03-12T10:00:00"),
-  lieu: "La Marsa, Tunis",
-  domaine: "Environnement",
-  categorie: "Association CleanEarth",
-  statut: 'Ouvert',
-  nbPacles:100,
-  description:
-    "Cet événement s’inscrit dans une initiative citoyenne visant à préserver et restaurer la beauté naturelle de la plage de la Marsa. "
-    + "L’objectif principal est de mobiliser les bénévoles autour d’une action écologique concrète afin de collecter les déchets plastiques, "
-    + "sensibiliser les habitants aux enjeux environnementaux et encourager des comportements responsables. \n\n"
-    + "Au programme : une présentation des impacts du plastique sur la faune marine, la distribution de gants, sacs et matériel de nettoyage, "
-    + "ainsi qu’une session de tri sélectif accompagnée par les membres de l’association. Des ateliers de sensibilisation pour enfants et adultes "
-    + "seront également organisés tout au long de la matinée. \n\n"
-    + "Cet événement est ouvert à tous : étudiants, familles, citoyens engagés ou simples curieux souhaitant contribuer à un environnement plus propre. "
-    + "Aucune compétence particulière n’est requise, seulement de la motivation et une envie de faire bouger les choses. Refreshments et certificats "
-    + "de participation seront offerts à la fin de l’activité."
-};
+export class EventDetails implements OnInit {
 
-  Demande:string = "En cours";
+  event: any;
+  eventId!: string;
+  candidatureStatus: string = "none";
+
+
+
+  constructor(
+    private route: ActivatedRoute,
+    private eventService: EventService,
+    private candidatureService: CandidatureService,
+    private router: Router,
+    private cdr : ChangeDetectorRef
+  ) {};
+
+
+  ngOnInit(): void {
+    const id = this.route.snapshot.paramMap.get('id');
+    console.log("ID reçu depuis l’URL =", id);    //debug
+
+    //Récuperer les details d'un évènement
+    this.eventService.getEventById(id!).subscribe({
+      next: (data) => {
+        console.log("📌 Détails événement :", data);
+
+        data.date_event = new Date(data.date_event);
+        this.event = data;
+        this.cdr.detectChanges();
+      },
+      error: (err) => console.error(err)
+    });
+
+    //Récuperer le status de la candidature
+    this.candidatureService.getCandidatureStatus(id!).subscribe(res =>{
+      this.candidatureStatus = res.status;
+      console.log("STATUT CANDIDATURE =", this.candidatureStatus);  //debug
+    })
+  }
+
+  goToOrganisationProfile(orgId: string) {
+    this.router.navigate(['/Profil-organisation', orgId]);
+  }
 
 }

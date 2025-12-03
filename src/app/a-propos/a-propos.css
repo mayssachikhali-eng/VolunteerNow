@@ -207,7 +207,6 @@ h2{
     color: white !important;
     cursor: pointer !important;
     transition: all 0.3s ease-in-out !important;
-    animation: fadeInUp 0.8s ease-out forwards;
 }
 
 .inscrire:hover {
@@ -215,6 +214,7 @@ h2{
     background-color: #0097A7 !important;
     color: white !important;
 }
+
 
 
 
@@ -374,7 +374,3 @@ h2{
   }
 }
 
-.login-btn:hover,
-.inscrire:hover {
-  animation: pulse 1.5s infinite;
-}

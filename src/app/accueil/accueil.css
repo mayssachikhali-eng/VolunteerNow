@@ -135,6 +135,30 @@ a:hover{
     color: #FFA500
 }
 
+.password-wrapper {
+  position: relative;
+}
+
+.password-container {
+  position: relative;
+}
+
+.password-container input {
+  width: 100%;
+  padding-right: 5px; /* pour laisser la place au cadenas */
+}
+
+.toggle-icon {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  font-size: 20px;
+  user-select: none;
+}
+
+
 .cnxButton{
     height: 50px; 
     width: 100%;
