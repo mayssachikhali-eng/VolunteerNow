@@ -1,52 +1,50 @@
 <app-header-inscrit></app-header-inscrit>
 
-<!-- MAIN -->
 <main class="main">
   <div class="container">
 
-    <!-- HERO -->
     <div class="hero">
       <h1>Inscrivez votre <span class="highlight">organisation</span></h1>
       <p>Publiez vos événements, recrutez des bénévoles et amplifiez votre impact local.</p>
     </div>
 
-    <!-- FORM -->
     <form #form="ngForm" (ngSubmit)="onSubmit(form)" class="form">
 
-      <!-- IDENTITÉ ORG -->
+      <!-- INFO ORG -->
       <section class="section">
         <h2>🏢 Informations de l'organisation</h2>
 
         <div class="field">
           <label>Nom de l’organisation <span class="required">*</span></label>
-          <input type="text" name="nom" ngModel required #nom="ngModel" placeholder="ex: Secours Populaire Marseille">
-          <div *ngIf="nom.invalid && nom.touched" class="error">Le nom est obligatoire.</div>
+          <input type="text" name="name" ngModel required placeholder="ex: Secours Populaire Marseille">
         </div>
 
         <div class="field">
-          <label>Email </label>
-          <input type="email" name="site_web" ngModel placeholder="NomOrganisation@gmail.com" required>
+          <label>Email <span class="required">*</span></label>
+          <input type="email" name="email" ngModel required placeholder="NomOrganisation@gmail.com">
         </div>
 
         <div class="field">
-          <label>Mot de passe</label>
-          <input type="password" name="password" ngModel required minlength="8" #pwd="ngModel" placeholder="8 caractères min">
-          <p class="hint">Majuscule, chiffre et symbole recommandés.</p>
-          <div *ngIf="pwd.invalid && pwd.touched" class="error">Minimum 8 caractères.</div>
+          <label>Mot de passe <span class="required">*</span></label>
+          <input type="password" name="password" ngModel required minlength="8" placeholder="8 caractères min">
         </div>
 
         <div class="field">
-          <label>Bio </label>
-          <input type="text" name="nom" ngModel required #bio="ngModel" placeholder="Exprimez vous">
+          <label>Bio <span class="required">*</span></label>
+          <input type="text" name="bio" ngModel required placeholder="Exprimez vous">
         </div>
 
         <div class="field">
           <label>Description courte <span class="required">*</span></label>
-          <textarea name="description" ngModel required #desc="ngModel" rows="4" placeholder="Présentez votre mission en quelques phrases..." class="textarea"></textarea>
-          <p class="hint">Max 300 caractères. Visible sur votre profil public.</p>
-          <div *ngIf="desc.invalid && desc.touched" class="error">La description est obligatoire.</div>
+          <textarea name="description" ngModel required rows="4" placeholder="Présentez votre mission..." class="textarea"></textarea>
         </div>
 
+        <div class="field">
+          <label>Email de contact <span class="required">*</span></label>
+          <input type="email" name="email_contact" ngModel required placeholder="contact@votreorg.org">
+        </div>
+
+        <!-- Domaine -->
         <div class="field">
           <label>Domaine principal d’activité <span class="required">*</span></label>
           <div class="radio-grid">
@@ -60,11 +58,11 @@
             </label>
             <label class="radio-label">
               <input type="radio" name="domaine" value="education" ngModel>
-              <span>🤝 Aide Sociale & Humanitaire </span>
+              <span>🎒 Éducation & Formation</span>
             </label>
             <label class="radio-label">
               <input type="radio" name="domaine" value="sante" ngModel>
-              <span>🐾 Animaux & Protection animale </span>
+              <span>🐾 Animaux & Protection animale</span>
             </label>
             <label class="radio-label">
               <input type="radio" name="domaine" value="culture" ngModel>
@@ -72,42 +70,55 @@
             </label>
             <label class="radio-label">
               <input type="radio" name="domaine" value="autre" ngModel>
-              <span>🎒 Éducation & Formation</span>
+              <span>Autre</span>
             </label>
           </div>
         </div>
 
-      </section>
+        <!-- Téléphone -->
+        <div class="field">
+          <label>Téléphone <span class="required">*</span></label>
+          <input type="text" name="phone" ngModel required placeholder="ex: 06 12 34 56 78">
+        </div>
 
-      <!-- CONTACT & LOCALISATION -->
-      <section class="section">
-        <h2>📍 Contact & Localisation</h2>
+        <!-- Photo -->
+        <div class="field">
+          <label>Photo de profil <span class="optional">(optionnel)</span></label>
+          <div class="photo-upload-wrapper">
+            <div class="photo-preview" [style.background-image]="'url(' + (photoPreview || '/assets/img/default-avatar.jpg') + ')'">
+              <div class="photo-overlay"><span class="icon">📷</span></div>
+            </div>
 
-        <div class="grid">
-          <div class="field">
-            <label>Contact <span class="required">*</span></label>
-            <input type="text" name="email_contact" ngModel required #email="ngModel" placeholder="contact@votreorg.org">
-            <div *ngIf="email.invalid && email.touched" class="error">Contact invalide.</div>
+            <input type="file" #fileInput (change)="onFileSelected($event)" accept="image/*" id="photoUpload" class="hidden-input">
+            <label for="photoUpload" class="upload-btn"><span class="icon">➕</span> Choisir une photo</label>
+
+            <p class="hint" *ngIf="!photoPreview">JPG, PNG ou GIF • max 5 Mo</p>
+            <p class="hint success-hint" *ngIf="photoPreview"><span class="icon">✓</span> Photo prête !</p>
           </div>
 
+          <small *ngIf="selectedFileName" class="file-name">{{ selectedFileName }}</small>
+        </div>
+
+      </section>
+
+      <!-- Contact & Localisation -->
+      <section class="section">
+        <h2>📍 Contact & Localisation</h2>
+        <div class="grid">
+          <div class="field">
+            <label>Email de contact <span class="required">*</span></label>
+            <input type="email" name="email_contact" ngModel required placeholder="contact@votreorg.org">
+          </div>
           <div class="field">
             <label>Ville principale d’activité <span class="required">*</span></label>
-            <input type="text" name="ville" ngModel required #ville="ngModel" placeholder="Marseille">
-            <div *ngIf="ville.invalid && ville.touched" class="error">La ville est obligatoire.</div>
+            <input type="text" name="ville" ngModel required placeholder="Marseille">
           </div>
         </div>
       </section>
 
-      <!-- BOUTONS -->
       <div class="actions">
         <span routerLink="/" class="link">← Déjà inscrit ? Se connecter</span>
-        <button 
-  type="submit" 
-  class="btn-submit"
-  [disabled]="form.invalid"
->
-  Créer mon compte organisation 🚀
-</button>
+        <button type="submit" class="btn-submit" [disabled]="form.invalid || loading">Créer mon compte organisation 🚀</button>
       </div>
 
       <p class="legal">
@@ -120,7 +131,6 @@
       <input type="hidden" name="role" value="organisation">
     </form>
 
-    <!-- SUCCÈS -->
     <div *ngIf="submitted" class="success">
       <p>Inscription réussie ! Votre organisation est prête.</p>
     </div>
@@ -129,5 +139,4 @@
 </main>
 
 <app-chatbot-button></app-chatbot-button>
-
 <app-footer></app-footer>
