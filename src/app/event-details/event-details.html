@@ -54,9 +54,10 @@
     <div class="Organisation">
         <img 
             class="org-photo"
-            [src]="'http://localhost:3000/' + event.organisation_id?.photo"
+            [src]="formatImageUrl(event.organisation_id?.photo)"
             alt="Organisation"
-        >
+            />
+
 
         <div class="details">
             <h1>{{ event.organisation_id?.name }}</h1>

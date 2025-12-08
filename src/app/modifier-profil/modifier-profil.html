@@ -85,7 +85,7 @@
         <span class="toggle-eye" (click)="showOldPassword = !showOldPassword">
           👁️
         </span>
-      </div>
+      
       <p class="error" *ngIf="oldPassRef.invalid && oldPassRef.touched">
         L'ancien mot de passe est obligatoire.
       </p>
@@ -127,6 +127,7 @@
         <span class="toggle-eye" (click)="showConfirmPassword = !showConfirmPassword">
           👁️
         </span>
+      </div>
       </div>
 
       <!-- Boutons -->
