@@ -1,6 +1,6 @@
-import { Component, Input } from '@angular/core';
-import { CommonModule } from '@angular/common';  // pour *ngIf ou *ngFor si utilisé
-import { RouterModule } from '@angular/router';  // ← nécessaire pour routerLink
+import { Component, Input, Output, EventEmitter } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { RouterModule } from '@angular/router';
 import { EventModel } from '../../models/event.model';
 
 @Component({
@@ -15,4 +15,20 @@ import { EventModel } from '../../models/event.model';
 })
 export class EventCard {
   @Input() event!: EventModel;
+
+  // ✅ Propriété pour indiquer si l'utilisateur est une organisation
+  @Input() isOrganization: boolean = false;
+
+  // ✅ Événements à émettre vers le parent
+  @Output() editEvent = new EventEmitter<EventModel>();
+  @Output() deleteEvent = new EventEmitter<EventModel>();
+
+  // ✅ Méthodes pour le template
+  onEditEvent(event: EventModel) {
+    this.editEvent.emit(event);
+  }
+
+  onDeleteEvent(event: EventModel) {
+    this.deleteEvent.emit(event);
+  }
 }

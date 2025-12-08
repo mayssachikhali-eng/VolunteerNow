@@ -1,11 +1,13 @@
+// src/app/models/event.model.ts
 export interface EventModel {
-  id: number;
-  title: string;
-  date: string;
-  city: string;
+  _id: string;                   // correspond à MongoDB
+  titre: string;                 // titre de l'événement
+  date_event: string;             // date
+  localisation: string;           // ville/localisation
   description: string;
-  imageUrl: string;
-  participantsIds?: number[];
-  organizationId?: number;
-  public?: boolean;  // ← ajouter cette ligne
+  imageUrl?: string;
+  participantsIds?: string[];
+  organizationId?: string;
+  public?: boolean;
+  statut?: 'Ouvert' | 'Fermé' | 'Terminé';  // <- utilisé par le backend
 }

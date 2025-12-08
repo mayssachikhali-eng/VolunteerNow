@@ -1,5 +1,3 @@
-
-
 /* MAIN CONTENT */
 .main {
   flex: 1;
@@ -133,7 +131,6 @@
   cursor: pointer;
   transition: .2s;
   background: #fafafa;
-  
 }
 .radio-label:hover { 
   border-color: #FFA500; 
@@ -152,6 +149,92 @@
 }
 @media (min-width: 768px) { 
   .grid { grid-template-columns: 1fr 1fr; } 
+}
+
+/* PHOTO DE PROFIL */
+.photo-upload-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.photo-preview {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  background-size: cover;
+  background-position: center;
+  background-color: #f0f0f0;
+  border: 4px solid #ffffff;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  background-image: url('/assets/img/default-avatar.svg');
+}
+
+.photo-preview:hover {
+  transform: scale(1.05);
+  box-shadow: 0 12px 32px rgba(255, 165, 0, 0.25);
+}
+
+.photo-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  color: white;
+  font-size: 2rem;
+}
+
+.photo-preview:hover .photo-overlay {
+  opacity: 1;
+}
+
+.upload-btn {
+  background: linear-gradient(135deg, #FFA500, #ff8c00);
+  color: white;
+  padding: 0.9rem 1.8rem;
+  border-radius: 999px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.upload-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(255, 165, 0, 0.4);
+  background: linear-gradient(135deg, #ff8c00, #e67e00);
+}
+
+.hidden-input {
+  display: none;
+}
+
+.optional {
+  color: #888;
+  font-weight: 400;
+  font-size: 0.9rem;
+}
+
+.success-hint {
+  color: #2E8B57;
+  font-weight: 600;
+}
+
+.file-name {
+  color: #0097A7;
+  font-size: 0.85rem;
+  margin-top: 0.5rem;
+  font-style: italic;
 }
 
 /* ACTIONS */
@@ -194,6 +277,11 @@
 .btn-submit:hover  { 
   transform: translateY(-2px); 
   box-shadow: 0 12px 28px rgba(0,87,168,.4); 
+}
+.btn-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  box-shadow: none;
 }
 
 /* LÉGAL */
@@ -269,21 +357,8 @@
   opacity: .6;
   animation: pulse 2s infinite;
 }
-
 @keyframes pulse {
   0% { transform: scale(1); opacity: .6; }
   70% { transform: scale(1.4); opacity: 0; }
   100% { transform: scale(1.4); opacity: 0; }
-}
-@media (min-width: 768px) {
-  .section,
-  .field,
-  .radio-grid,
-  .grid,
-  .actions,
-  .success,
-  .error {
-    padding-left: 1rem;
-    padding-right: 1rem;
-  }
 }

@@ -1,13 +1,14 @@
-import { Component, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';  // pour *ngIf et *ngFor
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
+import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { RouterModule } from '@angular/router';  // pour routerLink
-import { ActivatedRoute, Router } from '@angular/router';
+import { RouterModule, ActivatedRoute, Router } from '@angular/router';
 import { EventService } from '../services/event.service';
 import { AuthService } from '../services/auth.service';
-import { EventModel } from '../models/event.model';
 import { UserModel } from '../models/user.model';
 import { EventCard } from '../components/event-card/event-card';
+import { Footer } from "../shared/footer/footer";
+import { HeaderCommun } from '../shared/headers/header-commun/header-commun';
+import { ChatbotButton } from "../chatbot/chatbot-button/chatbot-button";
 
 @Component({
   selector: 'app-events-list',
@@ -17,25 +18,28 @@ import { EventCard } from '../components/event-card/event-card';
   imports: [
     CommonModule,
     RouterModule,
-    FormsModule, 
-    EventCard
+    FormsModule,
+    EventCard,
+    HeaderCommun,
+    Footer,
+    ChatbotButton
   ]
 })
 export class EventsList implements OnInit {
 
-  events: EventModel[] = [];
+  events: any[] = [];
   loading = true;
   mode: 'public' | 'volunteer' | 'organization' = 'public';
   currentUser: UserModel | null = null;
   title: string = 'Tous les événements près de chez vous 🌍';
-
   searchText: string = '';
 
-  get filteredEvents(): EventModel[] {
+  get filteredEvents(): any[] {
     if (!this.searchText) return this.events;
     return this.events.filter(e =>
-      e.title.toLowerCase().includes(this.searchText.toLowerCase()) ||
-      e.city.toLowerCase().includes(this.searchText.toLowerCase())
+      e.titre.toLowerCase().includes(this.searchText.toLowerCase()) ||
+      e.localisation.toLowerCase().includes(this.searchText.toLowerCase()) ||
+      e.description.toLowerCase().includes(this.searchText.toLowerCase())
     );
   }
 
@@ -43,51 +47,119 @@ export class EventsList implements OnInit {
     private route: ActivatedRoute,
     private router: Router,
     private eventService: EventService,
-    private auth: AuthService
+    private auth: AuthService,
+    private cdr: ChangeDetectorRef
   ) {}
 
   ngOnInit(): void {
-    // 1️⃣ récupérer l'utilisateur courant
-    this.auth.getCurrentUser().subscribe(user => {
-      this.currentUser = user;
-      this.loadEvents();
-    });
+    // 🔹 Mock pour test sans localStorage
+    // const userJson = localStorage.getItem('currentUser');
+    // this.currentUser = userJson ? JSON.parse(userJson) : null;
 
-    // 2️⃣ recharger si les params changent (ex: orgId)
+ /*  this.currentUser = {
+  id: '6935924234d871d1cb237507', // id du nouveau bénévole
+  name: 'Nour',
+  role: 'benevole',  // rôle bénévole
+  orgId: undefined
+};
+*/
+this.currentUser = {
+  id: '6935929434d871d1cb23750a', // id de l'organisation
+  name: 'Mon Organisation',
+  role: 'organisation',  // rôle organisation
+  orgId: undefined
+};
+
+
+    this.loadEvents();
+
     this.route.paramMap.subscribe(() => {
       this.loadEvents();
     });
   }
 
-  // 3️⃣ Charger les événements selon le contexte
   private loadEvents(): void {
     this.loading = true;
     const url = this.router.url.split('?')[0];
 
-    if (url.startsWith('/volunteer')) {
-      this.mode = 'volunteer';
-      if (this.currentUser?.role === 'volunteer') {
-        this.events = this.eventService.getEventsByVolunteer(this.currentUser.id);
-      } else {
-        // fallback : si pas connecté, afficher uniquement les événements publics
-        this.events = this.eventService.getAllEvents().filter(e => e.public);
-      }
-    }
-    else if (url.startsWith('/organization')) {
-      this.mode = 'organization';
-      const orgIdParam = Number(this.route.snapshot.paramMap.get('orgId')) || this.currentUser?.orgId;
-      if (orgIdParam) {
-        this.events = this.eventService.getEventsByOrganization(orgIdParam);
-      } else {
-        this.events = [];
-      }
-    }
-    else {
-      // page publique /events
+    // 🔹 ROUTE UTILISATEUR
+    if (url.startsWith('/user') && this.currentUser?.id) {
+      this.mode = this.currentUser.role === 'organisation' ? 'organization' : 'volunteer';
+      this.title = "📌 Mes événements";
+
+      this.eventService.getEventsByUser(this.currentUser.id)
+        .subscribe({
+          next: (events) => {
+            this.events = events;
+            this.loading = false;
+            this.cdr.detectChanges();
+          },
+          error: () => {
+            this.events = [];
+            this.loading = false;
+            this.cdr.detectChanges();
+          }
+        });
+
+    // 🔹 ROUTE PUBLIQUE
+    } else {
       this.mode = 'public';
-      this.events = this.eventService.getAllEvents().filter(e => e.public);
+      this.title = "🌍 Tous les événements près de chez vous";
+
+      this.eventService.getAllEvents()
+        .subscribe({
+          next: (events) => {
+            this.events = events;
+            this.loading = false;
+            this.cdr.detectChanges();
+          },
+          error: () => {
+            this.events = [];
+            this.loading = false;
+            this.cdr.detectChanges();
+          }
+        });
+    }
+  }
+
+  handleDeleteEvent(event: any) {
+    if (!confirm(`Voulez-vous vraiment supprimer l'événement "${event.titre}" ?`)) return;
+
+    this.eventService.deleteEvent(event._id).subscribe({
+      next: () => {
+        this.events = this.events.filter(e => e._id !== event._id);
+        this.cdr.detectChanges();
+        alert('Événement supprimé avec succès !');
+      },
+      error: () => {
+        alert('Erreur lors de la suppression de l’événement.');
+      }
+    });
+  }
+
+    handleEditEvent(event: any) {
+    const newStatus = prompt(
+      `Statut actuel : ${event.statut || 'Ouvert'}\n\nChoisissez le nouveau statut :\n1 → Terminé\n2 → Fermé`,
+      '1'
+    );
+
+    if (!newStatus) return;
+
+    let statusValue: 'Ouvert' | 'Fermé' | 'Terminé' = 'Terminé';
+    if (newStatus.trim() === '2') {
+      statusValue = 'Fermé';
     }
 
-    this.loading = false;
+    this.eventService.updateEventStatus(event._id, statusValue).subscribe({
+      next: (updatedEvent) => {
+        event.statut = updatedEvent.statut;
+        this.cdr.detectChanges();
+        alert(`Statut mis à jour : ${statusValue}`);
+      },
+      error: (err) => {
+        console.error(err);
+        alert('Erreur lors de la mise à jour du statut.');
+      }
+    });
   }
 }

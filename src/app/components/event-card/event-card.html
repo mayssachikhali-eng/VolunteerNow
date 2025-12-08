@@ -1,13 +1,23 @@
 <div class="card">
   <div class="card-body">
-    <h3>{{ event.title }}</h3>
-    <p class="meta">📅 {{ event.date }} • 📍 {{ event.city }}</p>
+    <h3>{{ event.titre }}</h3>
+    <p class="meta">📅 {{ event.date_event | date:'mediumDate' }} • 📍 {{ event.localisation }}</p>
     <p class="desc">{{ event.description }}</p>
 
     <div class="card-actions">
-      <!-- lien Détail (ton ami fera la page) -->
-      <a [routerLink]="['/event', event.id]" class="btn btn-blue">Détail</a>
-      <button class="btn btn-orange">Participer</button>
+
+      <!-- Lien Détail -->
+      <a [routerLink]="['/detail-evenement', event._id]" class="btn btn-blue">Détail</a>
+
+      <!-- Bouton Participer uniquement si ce n'est pas une orga -->
+      <button *ngIf="!isOrganization" class="btn btn-orange">Participer</button>
+
+      <!-- Boutons Modifier et Supprimer uniquement si organisation -->
+      <ng-container *ngIf="isOrganization">
+        <button (click)="onEditEvent(event)" class="btn btn-green">Modifier</button>
+        <button (click)="onDeleteEvent(event)" class="btn btn-red">Supprimer</button>
+      </ng-container>
+
     </div>
   </div>
 </div>

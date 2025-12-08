@@ -1,7 +1,12 @@
-// src/app/models/user.model.ts
 export interface UserModel {
-  id: number;
-  name: string;
-  role: 'volunteer' | 'organization' | 'admin' | 'public';
-  orgId?: number; // si organisation
+  id: string;                // id de l’utilisateur (string)
+  name: string;              
+  role: 'benevole' | 'organisation' | 'public'  // correspond aux rôles utilisés
+  orgId?: string;            // facultatif, id de l’organisation si nécessaire
+  email?: string;
+  ville?: string;
+  phone?: string;
+  photo?: string;
+  bio?: string;
+  categories?: string;
 }
