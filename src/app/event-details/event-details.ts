@@ -58,4 +58,21 @@ export class EventDetails implements OnInit {
     this.router.navigate(['/Profil-organisation', orgId]);
   }
 
+  formatImageUrl(photo: string | undefined) {
+  if (!photo) return 'assets/default.png'; // une image par défaut
+
+  // Si la valeur contient déjà http → on ne touche à rien
+  if (photo.startsWith('http')) return photo;
+
+  // Si la valeur commence par /uploads → on retire le slash double
+  if (photo.startsWith('/')) {
+    return 'http://localhost:3000' + photo;
+  }
+
+  // Sinon → cas normal
+  return 'http://localhost:3000/' + photo;
+  
+}
+
+
 }

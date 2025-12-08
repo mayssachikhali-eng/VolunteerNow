@@ -127,8 +127,22 @@ export class ModifierProfil {
       }
     }).then((result) => {
       if (result.isConfirmed) {
-        const user = JSON.parse(localStorage.getItem('user')!);
 
+    const userStr = localStorage.getItem('user');
+
+    if (!userStr) {
+      console.warn("⚠ Aucun utilisateur dans localStorage. Redirection sécurisée.");
+      this.router.navigate(['/login']);
+      return;
+    }
+
+    const user = JSON.parse(userStr);
+
+    if (!user.role) {
+      console.warn("⚠ L'utilisateur n'a pas de rôle. Redirection sécurisée.");
+      this.router.navigate(['/login']);
+      return;
+    }
         if (user.role === 'benevole') {
           this.router.navigate(['/Profil-benevole', this.userId]);
         } else if (user.role === 'organisation') {
