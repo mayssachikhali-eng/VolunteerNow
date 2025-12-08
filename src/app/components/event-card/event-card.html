@@ -7,10 +7,9 @@
     <div class="card-actions">
 
       <!-- Lien Détail -->
-      <a [routerLink]="['/detail-evenement', event._id]" class="btn btn-blue">Détail</a>
+      <a [routerLink]="['/detail-evenement', event._id]" class="btn btn-orange">Détail</a>
 
-      <!-- Bouton Participer uniquement si ce n'est pas une orga -->
-      <button *ngIf="!isOrganization" class="btn btn-orange">Participer</button>
+      
 
       <!-- Boutons Modifier et Supprimer uniquement si organisation -->
       <ng-container *ngIf="isOrganization">
