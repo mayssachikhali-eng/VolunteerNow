@@ -1,10 +1,11 @@
 <app-header-commun></app-header-commun>
+
 <section class="hero">
   <h1>{{ title }}</h1>
-  <p *ngIf="title.includes('Tous les événements')">
+  <p *ngIf="mode === 'public'">
     Participez à des actions solidaires et faites la différence dès aujourd’hui.
   </p>
-  
+
   <div class="search-bar">
     <input 
       type="text" 
@@ -18,13 +19,13 @@
   <ng-container *ngIf="!loading; else loadingTpl">
 
     <!-- Liste des événements filtrés -->
-   <app-event-card 
-  *ngFor="let ev of filteredEvents" 
-  [event]="ev"
-  [isOrganization]="mode === 'organization'"
-  (editEvent)="handleEditEvent($event)"
-  (deleteEvent)="handleDeleteEvent($event)">
-</app-event-card>
+    <app-event-card 
+      *ngFor="let ev of filteredEvents" 
+      [event]="ev"
+      [isOrganization]="mode === 'organization'"
+      (editEvent)="handleEditEvent($event)"
+      (deleteEvent)="handleDeleteEvent($event)">
+    </app-event-card>
 
     <!-- Message si aucun événement trouvé -->
     <div *ngIf="filteredEvents.length === 0" class="no-events">
@@ -38,5 +39,6 @@
     <div class="loading">Chargement des événements…</div>
   </ng-template>
 </section>
+
 <app-footer></app-footer>
 <app-chatbot-button></app-chatbot-button>

@@ -1,4 +1,4 @@
-<app-header-inscrit></app-header-inscrit>>
+<app-header-inscrit></app-header-inscrit>
 <main class="main-container">
   <div class="form-wrapper">
 
@@ -13,15 +13,20 @@
 
       <!-- IDENTITÉ -->
       <section class="section">
-        <h2>
-          <span class="icon">👤</span> Identité
-        </h2>
+        <h2><span class="icon">👤</span> Identité</h2>
 
         <!-- NOM -->
         <div class="field">
           <label>Nom complet <span class="required">*</span></label>
           <input type="text" name="nom" ngModel required #nom="ngModel" placeholder="Jean Dupont">
           <div *ngIf="nom.invalid && nom.touched" class="error">Le nom est obligatoire.</div>
+        </div>
+
+        <!-- TÉLÉPHONE -->
+        <div class="field">
+          <label>Téléphone <span class="required">*</span></label>
+          <input type="tel" name="phone" ngModel required #phone="ngModel" placeholder="+216 27 000 000">
+          <div *ngIf="phone.invalid && phone.touched" class="error">Le téléphone est obligatoire.</div>
         </div>
 
         <!-- EMAIL -->
@@ -42,7 +47,44 @@
         <!-- Bio -->
         <div class="field">
           <label>Bio </label>
-          <input type="text" name="nom" ngModel required #bio="ngModel" placeholder="Exprimez vous">
+          <input type="text" name="bio" ngModel placeholder="Exprimez-vous">
+        </div>
+
+        <!-- PHOTO DE PROFIL -->
+        <div class="field">
+          <label>Photo de profil <span class="optional">(optionnel)</span></label>
+          <div class="photo-upload-wrapper">
+            <!-- Aperçu de l'image -->
+            <div class="photo-preview" [style.background-image]="'url(' + (photoPreview || '/uploads/users/default-avatar.jpg') + ')'">
+              <div class="photo-overlay">
+                <span class="icon">📷</span>
+              </div>
+            </div>
+
+            <!-- Input file caché -->
+            <input 
+              type="file" 
+              #fileInput 
+              (change)="onFileSelected($event)" 
+              accept="image/*" 
+              id="photoUpload" 
+              class="hidden-input">
+
+            <!-- Bouton stylisé -->
+            <label for="photoUpload" class="upload-btn">
+              <span class="icon">➕</span> Choisir une photo
+            </label>
+
+            <p class="hint" *ngIf="!photoPreview">
+              JPG, PNG ou GIF • max 5 Mo
+            </p>
+            <p class="hint success-hint" *ngIf="photoPreview">
+              <span class="icon">✓</span> Photo prête !
+            </p>
+          </div>
+
+          <!-- Nom du fichier sélectionné -->
+          <small *ngIf="selectedFileName" class="file-name">{{ selectedFileName }}</small>
         </div>
 
         <!-- VILLE -->
@@ -54,17 +96,12 @@
         </div>
       </section>
 
-
       <!-- CENTRES D’INTÉRÊT -->
       <section class="section">
-        <h2>
-          <span class="icon">🎯</span> Centres d’intérêt
-        </h2>
-
+        <h2><span class="icon">🎯</span> Centres d’intérêt</h2>
         <p class="hint">Sélectionnez au moins 2 domaines qui vous passionnent :</p>
 
         <div class="checkbox-grid">
-
           <label class="checkbox-label">
             <span class="icon">🌱</span>
             <input type="checkbox" name="ecologie" ngModel> Environnement & Nature
@@ -94,7 +131,6 @@
             <span class="icon">🎒</span>
             <input type="checkbox" name="sport" ngModel> Éducation & Formation
           </label>
-
         </div>
 
         <div *ngIf="form.submitted && countInterets(form) < 2" class="error">
@@ -104,14 +140,14 @@
 
       <!-- BOUTONS -->
       <div class="actions">
-        <a  routerLink="/" class= "link-text">Déjà inscrit ? Se connecter</a>
-      <button 
-  type="submit" 
-  class="btn-submit"
-  [disabled]="form.invalid || countInterets(form) < 2"
->
-  Créer mon compte bénévole 🚀
-</button>
+        <a routerLink="/" class="link-text">Déjà inscrit ? Se connecter</a>
+        <button 
+          type="submit" 
+          class="btn-submit"
+          [disabled]="!isFormValid(form)"
+        >
+          Créer mon compte bénévole 🚀
+        </button>
       </div>
 
       <p class="legal">
@@ -131,5 +167,4 @@
 </main>
 
 <app-chatbot-button></app-chatbot-button>
-
 <app-footer></app-footer>

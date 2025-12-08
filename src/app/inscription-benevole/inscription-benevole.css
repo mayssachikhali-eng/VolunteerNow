@@ -314,3 +314,94 @@
   cursor: not-allowed;
   box-shadow: none;
 }
+
+/* ===================================
+   CHAMP PHOTO DE PROFIL – STYLE MODERNE
+=================================== */
+
+  .photo-upload-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  .photo-preview {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    background-size: cover;
+    background-position: center;
+    background-color: #f0f0f0;
+    border: 4px solid #ffffff;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    background-image: url('/assets/img/default-avatar.svg');
+  }
+
+  .photo-preview:hover {
+    transform: scale(1.05);
+    box-shadow: 0 12px 32px rgba(255, 165, 0, 0.25);
+  }
+
+  .photo-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    color: white;
+    font-size: 2rem;
+  }
+
+  .photo-preview:hover .photo-overlay {
+    opacity: 1;
+  }
+
+  .upload-btn {
+    background: linear-gradient(135deg, #FFA500, #ff8c00);
+    color: white;
+    padding: 0.9rem 1.8rem;
+    border-radius: 999px;
+    font-weight: 600;
+    cursor: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 20px rgba(255, 165, 0, 0.3);
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .upload-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px rgba(255, 165, 0, 0.4);
+    background: linear-gradient(135deg, #ff8c00, #e67e00);
+  }
+
+  .hidden-input {
+    display: none;
+  }
+
+  .optional {
+    color: #888;
+    font-weight: 400;
+    font-size: 0.9rem;
+  }
+
+  .success-hint {
+    color: #2E8B57;
+    font-weight: 600;
+  }
+
+  .file-name {
+    color: #0097A7;
+    font-size: 0.85rem;
+    margin-top: 0.5rem;
+    font-style: italic;
+  }
