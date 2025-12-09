@@ -51,6 +51,8 @@ export class Accueil {
         localStorage.setItem('user',JSON.stringify(res.user))
       }
 
+      console.log("Test PR karima");
+
       console.log('Connexion réussie !');
       this.router.navigate(['/events']);
     },

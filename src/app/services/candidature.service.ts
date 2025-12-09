@@ -27,5 +27,10 @@ export class CandidatureService{
       });
     }
 
+    participer(eventId: string): Observable<any> {
+    return this.http.post(`${this.apiUrl}/candidature/evenements/${eventId}/participer`, {});
+  }
+
+
 } 
 

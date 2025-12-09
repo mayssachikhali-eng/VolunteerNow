@@ -282,16 +282,45 @@ export class CarteInteractive implements AfterViewInit {
           📌 ${event.localisation}
         </p>
 
-        ${this.getParticiperButton(event.candidatureStatus)}
+        <div id="btn-container-${event._id}">
+      ${this.getParticiperButton(event.candidatureStatus)}
+    </div>
 
       </div>
     `;
 
-    L.marker(
-      [event.position.latitude, event.position.longitude],
-      { icon }
-    ).addTo(this.map).bindPopup(popupContent);
+    const marker = L.marker(
+    [event.position.latitude, event.position.longitude],
+    { icon }
+  ).addTo(this.map);
+
+  marker.bindPopup(popupContent);
+
+  // 🔥 Quand le popup s'ouvre, on ajoute l'action au bouton
+  marker.on('popupopen', () => {
+    const btn = document.querySelector(`#btn-container-${event._id} button`);
+    if (btn && event.candidatureStatus === "none") {
+      btn.addEventListener('click', () => {
+        this.participer(event._id);
+      });
+    }
+  });
   }
+
+
+  private participer(eventId: string): void {
+  this.candidatureService.participer(eventId).subscribe({
+    next: () => {
+      alert("Votre candidature a été envoyée !");
+      this.loadEvents(); // recharge les statuts sur la carte
+    },
+    error: (err) => {
+      console.error("Erreur participation:", err);
+      alert(err.error?.message || "Erreur lors de la participation.");
+    }
+  });
+}
+
 }
 
 
