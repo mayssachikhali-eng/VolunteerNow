@@ -7,6 +7,7 @@ import { EventService } from '../services/detailEvent.service';
 import { CommonModule } from '@angular/common';
 import { ChangeDetectorRef } from '@angular/core';
 import { CandidatureService } from '../services/candidature.service';
+import Swal from 'sweetalert2';
 
 @Component({
   selector: 'app-event-details',
@@ -15,6 +16,7 @@ import { CandidatureService } from '../services/candidature.service';
   styleUrl: './event-details.css',
 })
 export class EventDetails implements OnInit {
+  userRole: string | null = null;
 
   event: any;
   eventId!: string;
@@ -32,11 +34,17 @@ export class EventDetails implements OnInit {
 
 
   ngOnInit(): void {
+
+    const user = JSON.parse(localStorage.getItem('user') || '{}');
+    this.userRole = user.role || null;
+
     const id = this.route.snapshot.paramMap.get('id');
     console.log("ID reçu depuis l’URL =", id);    //debug
+    this.eventId = id!;
+
 
     //Récuperer les details d'un évènement
-    this.eventService.getEventById(id!).subscribe({
+    this.eventService.getEventById(this.eventId).subscribe({
       next: (data) => {
         console.log("📌 Détails événement :", data);
 
@@ -47,32 +55,61 @@ export class EventDetails implements OnInit {
       error: (err) => console.error(err)
     });
 
-    //Récuperer le status de la candidature
-    this.candidatureService.getCandidatureStatus(id!).subscribe(res =>{
-      this.candidatureStatus = res.status;
-      console.log("STATUT CANDIDATURE =", this.candidatureStatus);  //debug
-    })
+    this.candidatureService.getCandidatureStatus(this.eventId).subscribe({
+      next: (res) => {
+        this.candidatureStatus = res.status;
+        this.cdr.markForCheck();},
+      error: () => this.candidatureStatus = 'none'
+    });
   }
 
-  goToOrganisationProfile(orgId: string) {
-    this.router.navigate(['/Profil-organisation', orgId]);
-  }
+    voirProfil(id: string) {
+      console.log("ID envoyé :", id);
 
-  formatImageUrl(photo: string | undefined) {
-  if (!photo) return 'assets/default.png'; // une image par défaut
+      this.router.navigate(['/Profil-organisation', id]);
+    }
 
-  // Si la valeur contient déjà http → on ne touche à rien
-  if (photo.startsWith('http')) return photo;
 
-  // Si la valeur commence par /uploads → on retire le slash double
-  if (photo.startsWith('/')) {
-    return 'http://localhost:3000' + photo;
-  }
+    formatImageUrl(photo: string | undefined): string {
+      if (!photo) return 'assets/default.png';
 
-  // Sinon → cas normal
-  return 'http://localhost:3000/' + photo;
-  
+      // Si déjà une URL complète
+      if (photo.startsWith('http')) return photo;
+
+      // Si la photo ne contient pas "uploads" → c'est juste un nom de fichier
+      // Ex : "default-user.png"
+      return `http://localhost:3000/uploads/users/${photo}`;
+    }
+
+
+
+
+  participer() {
+  this.candidatureService.participer(this.eventId).subscribe({
+    next: () => {
+      this.candidatureStatus = 'En attente';
+      this.cdr.detectChanges();
+
+      // Alert personnalisée
+      Swal.fire({
+        title: 'Candidature envoyée !',
+        text: 'Votre demande a été transmise à l’organisateur.',
+        icon: 'success',
+        confirmButtonColor: '#0097A7'
+      });
+    },
+
+    error: (err) => {
+      Swal.fire({
+        title: 'Erreur',
+        text: err.error?.message || 'Impossible d’envoyer votre candidature.',
+        icon: 'error',
+        confirmButtonColor: '#D32F2F'
+      });
+    }
+  });
 }
+
 
 
 }

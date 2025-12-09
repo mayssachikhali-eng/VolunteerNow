@@ -5,6 +5,8 @@ import { HeaderCommun } from '../shared/headers/header-commun/header-commun';
 import * as L from 'leaflet';
 import { EventService } from '../services/detailEvent.service';
 import { CandidatureService } from '../services/candidature.service';
+import Swal from 'sweetalert2';
+
 
 @Component({
   selector: 'app-carte-interactive',
@@ -14,6 +16,8 @@ import { CandidatureService } from '../services/candidature.service';
   styleUrls: ['./carte-interactive.css']
 })
 export class CarteInteractive implements AfterViewInit {
+
+  userRole: string | null = null;
 
   private map!: L.Map;
   private userMarker?: L.Marker;
@@ -26,6 +30,8 @@ export class CarteInteractive implements AfterViewInit {
   ngAfterViewInit(): void {
     this.initMap();
     this.loadEvents();
+    const user = JSON.parse(localStorage.getItem('user') || '{}');
+    this.userRole = user.role || null;
   }
 
   private initMap(): void {
@@ -169,7 +175,11 @@ export class CarteInteractive implements AfterViewInit {
   //  BOUTON DYNAMIQUE COMME LA PAGE DÉTAIL
   // -------------------------------------------------------
   private getParticiperButton(status: string): string {
-  // Style de base du bouton
+  
+    if (this.userRole !== 'benevole') {
+    return ''; 
+  }
+
   const baseStyle = `
     margin-top: 8px;
     border: none;
@@ -311,17 +321,78 @@ export class CarteInteractive implements AfterViewInit {
   private participer(eventId: string): void {
   this.candidatureService.participer(eventId).subscribe({
     next: () => {
-      alert("Votre candidature a été envoyée !");
+      this.map.closePopup();
+      Swal.fire({
+        title: '🤝 Candidature envoyée !',
+        text: 'Votre demande de participation a été prise en compte.',
+        icon: 'success',
+        confirmButtonText: 'OK',
+        confirmButtonColor: '#FFA500', // bouton orange thème
+        background: '#ffffff',
+        color: '#0097A7', // texte bleu thème
+        timer: 2500,
+        timerProgressBar: true,
+      });
       this.loadEvents(); // recharge les statuts sur la carte
     },
     error: (err) => {
+      this.map.closePopup();
+
+      Swal.fire({
+        title: '❌ Oups !',
+        text: err.error?.message || 'Erreur lors de la participation.',
+        icon: 'error',
+        confirmButtonText: 'Réessayer',
+        confirmButtonColor: '#D32F2F',
+        background: '#ffffff',
+        color: '#0097A7',
+      });
+
       console.error("Erreur participation:", err);
-      alert(err.error?.message || "Erreur lors de la participation.");
     }
   });
 }
 
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

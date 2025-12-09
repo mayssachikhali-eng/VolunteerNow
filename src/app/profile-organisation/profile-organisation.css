@@ -33,6 +33,19 @@ body {
   box-shadow: 0 8px 20px rgba(0, 87, 168, 0.1);
 }
 
+.hero-left{
+  height: 180px;
+  width: 180px;
+  border-radius: 50%;
+}
+
+.hero-left img{
+  width: 100%;
+  height: 100%;
+  object-fit: cover; 
+  border-radius: 50%;
+}
+
 @media (max-width: 768px) {
   .hero {
     flex-direction: column;
@@ -62,7 +75,7 @@ body {
   margin-bottom: 5px;
 }
 
-.org-location {
+.org-bio {
   color: #666;
   font-size: 16px;
 }
@@ -175,10 +188,24 @@ body {
 }
 
 .notif-title  {
-  color: #0097A7;
-  font-size: 20px;
+  color: #4b4b4b;
+  font-size: 15px;
   font-weight: 700;
+  margin-bottom: 20px;
 }
+
+
+
+.nom-benevole {
+  color: #0077cc;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.nom-benevole:hover {
+  color: #005599;
+}
+
 
 .notif-close {
   cursor: pointer;
@@ -431,3 +458,95 @@ body {
 .event-card:nth-child(3) { animation: fadeInUp 0.8s ease-out 1.1s both; }
 .event-card:nth-child(4) { animation: fadeInUp 0.8s ease-out 1.2s both; }
 /* ... continue si tu en as plus */
+
+/* Sidebar container */
+.notif-sidebar {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 360px;
+  height: 100vh;
+  background: #ffffff;
+  box-shadow: -4px 0 12px rgba(0,0,0,0.1);
+  padding: 20px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+  from { right: -400px; }
+  to { right: 0; }
+}
+
+/* Header */
+.notif-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.close-btn {
+  border: none;
+  background: transparent;
+  font-size: 22px;
+  cursor: pointer;
+  color: #777;
+}
+
+.close-btn:hover {
+  color: #000;
+}
+
+/* Notifications list */
+.notif-content {
+  margin-top: 20px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+/* Notification card */
+.notif-card {
+  background: #fff7e6;
+  border-left: 4px solid #FFA500;
+  padding: 12px 14px;
+  border-radius: 8px;
+  margin-bottom: 12px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+
+/* Action buttons */
+.notif-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.btn-accept, .btn-refuse {
+  flex: 1;
+  border: none;
+  padding: 8px;
+  font-weight: 600;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.btn-accept {
+  background: #22C55E;
+  color: white;
+}
+
+.btn-accept:hover {
+  background: #1fa653;
+}
+
+.btn-refuse {
+  background: #D32F2F;
+  color: white;
+}
+
+.btn-refuse:hover {
+  background: #b82828;
+}

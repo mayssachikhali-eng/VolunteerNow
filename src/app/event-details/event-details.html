@@ -71,17 +71,17 @@
             <p><strong>Ville :</strong>&#128205; {{ event.organisation_id?.ville }}</p>
         </div>
 
-        <button class="profil" 
-                (click)="goToOrganisationProfile(event.organisation_id?._id)">
+        <button class="profil" (click)="voirProfil(event.organisation_id._id)">
             &#128100; Voir profil
         </button>
     </div>
 
-    <div class="Reserver">
+    <div class="Reserver" *ngIf="userRole === 'benevole'">
 
         <!-- Aucune candidature -->
         <button class="ReserveBTN"
-                *ngIf="candidatureStatus === 'none'">
+                *ngIf="candidatureStatus === 'none'"
+                (click)="participer()">
             🤝 Participer
         </button>
 

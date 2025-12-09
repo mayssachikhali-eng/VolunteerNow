@@ -31,6 +31,12 @@ export class CandidatureService{
     return this.http.post(`${this.apiUrl}/candidature/evenements/${eventId}/participer`, {});
   }
 
+  updateStatus(candidatureId: string, statut: "acceptee" | "refusee") {
+    return this.http.patch(
+      `${environment.apiUrl}/candidature/candidatures/${candidatureId}/status`,
+      { statut }
+    );
+  }
+}
 
-} 
 
