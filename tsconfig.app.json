@@ -10,7 +10,7 @@
   },
   "include": [
     "src/**/*.ts"
-  ],
+, "Service.service.ts"  ],
   "exclude": [
     "src/**/*.spec.ts"
   ]
