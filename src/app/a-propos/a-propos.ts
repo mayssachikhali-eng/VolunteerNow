@@ -19,8 +19,8 @@ export type Teammate = {
   styleUrl: './a-propos.css',
 })
 export class APropos {
-  members:Teammate[] =  [{name:'Karima Haddad',photo:"assets/karima.jpg"},
-                        {name:'Mayssa Chikh Ali',photo:"assets/KIKI.jpg"},
-                        {name:'Nour Khelifi',photo:"assets/nawara.jpg"}
+  members:Teammate[] =  [{name:'Karima Haddad',photo:"assets/Karima.jpg"},
+                        {name:'Mayssa Chikh Ali',photo:"assets/Mayssa.png"},
+                        {name:'Nour Khelifi',photo:"assets/Nour.jpg"}
   ];
 }
