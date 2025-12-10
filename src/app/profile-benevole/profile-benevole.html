@@ -5,10 +5,14 @@
 
 <!-- HERO PROFIL -->
 <section class="hero">
-  <div class="avatar">A</div>
+  <div class="avatar">
+    <img *ngIf="photoUrl()" 
+         [src]="photoUrl()!" 
+         alt="Photo de profil" />
+  </div>
   <div class="hero-info">
     <h1>{{ userName() }}</h1>
-    <p class="join-text">Quote | Bio</p>
+    <p class="join-text">{{ bio() || "Heureux(se) de contribuer à des actions solidaires avec VolunteerNow." }}</p>
 
     <div class="tags">
       @for (interest of interests(); track interest) {
@@ -64,6 +68,11 @@
         <p>{{ badge.name }}</p>
       </div>
     }
+
+    @if (badges().length === 0) {
+      <p class="empty">Aucun badge pour le moment.</p>
+    }
+
   </div>
 </section>
 
@@ -86,10 +95,16 @@
               'status-upcoming': event.status === 'Ouvert',
               'status-closed': event.status === 'Fermé'
             }">
-        {{ event.status === 'Terminé' ? 'Terminé' : event.status === 'Ouvert' ? 'À venir' : 'Fermé' }}
+        {{ event.status }}
       </span>
       </div>
     }
+
+    @if (recentEvents().length === 0) {
+      <p class="empty">Aucun événement récent.</p>
+    }
+
+    
   </div>
  <a [routerLink]="['/user', currentUser?.id]" class="history-link">
   Voir tout l’historique →

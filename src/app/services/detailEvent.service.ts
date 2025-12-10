@@ -16,11 +16,11 @@ export class EventService {
     constructor(private http: HttpClient) {};
 
     getEventById(id:string):Observable<any>{
-        return this.http.get(`${this.apiUrl}/evenements/${id}`);
+        return this.http.get(`${this.apiUrl}/events/${id}`);
     }
 
     getEventPositions():Observable<any>{
-        return this.http.get(`${this.apiUrl}/evenements/localisations`);
+        return this.http.get(`${this.apiUrl}/events/localisations`);
     }
 
 }
