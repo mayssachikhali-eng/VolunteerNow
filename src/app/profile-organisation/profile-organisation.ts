@@ -59,11 +59,23 @@ ngOnInit() {
   if (user) {
     this.currentUser = JSON.parse(user);
   }
+
+  const id = this.route.snapshot.paramMap.get('id');
+
+    if (id) {
+      // ➤ Profil d'une autre organisation
+      this.loadOrganisationProfile(id);
+    } else {
+      // ➤ Mon profil (pour une organisation connectée)
+      this.loadMyOrganisationProfile();
+    }
+
+    this.chargerNotifications();
 }
-  notifications = [
-  { id: 1, message: "Votre événement a été approuvé." },
-  { id: 2, message: "Un bénévole a rejoint votre mission." }
-];
+//   notifications = [
+//   { id: 1, message: "Votre événement a été approuvé." },
+//   { id: 2, message: "Un bénévole a rejoint votre mission." }
+// ];
   notificationsNonLues: any[] = [];
   notifOpen = false;
   
@@ -75,20 +87,6 @@ ngOnInit() {
     private candidatureService: CandidatureService,
     
   ) {}
-
-  ngOnInit(): void {
-  const id = this.route.snapshot.paramMap.get('id');
-
-  if (id) {
-    // ➤ Profil d'une autre organisation
-    this.loadOrganisationProfile(id);
-  } else {
-    // ➤ Mon profil (pour une organisation connectée)
-    this.loadMyOrganisationProfile();
-  }
-
-  this.chargerNotifications();
-}
 
 private loadOrganisationProfile(id: string): void {
   this.profileApi.getUserProfile(id).subscribe({

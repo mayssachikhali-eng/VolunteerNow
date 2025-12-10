@@ -21,12 +21,17 @@
     font-family: 'Montserrat', sans-serif;
 }
 
+h1 {
+  animation: slideLeft 1s ease-out forwards;
+}
+
 
 .introduction{
     align-items: center;
     color: white;
     padding: 30px;
     width: 700px;
+    animation: fadeIn 1s ease-out forwards;
 }
 
 .introduction p{
@@ -52,6 +57,7 @@ h1{
     min-height: 550px;
     height: auto;
     width: 470px;
+    animation: fadeIn 1.2s ease-out forwards;
 }
 
 .Connexion h2{
@@ -273,6 +279,7 @@ section{
   box-shadow: 
     0 25px 50px -12px rgba(0, 0, 0, 0.1),
     0 15px 35px -5px rgba(0, 0, 0, 0.06);
+    animation: floating 2s ease-in-out infinite;
 }
 
 /* Effet de fond*/
@@ -305,6 +312,7 @@ section{
   flex-shrink: 0;
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
   transition: all 0.3s ease;
+  animation: floating 3s ease-in-out infinite;
 }
 
 .box:hover .icon {
@@ -496,5 +504,45 @@ section {
     width: 3.6rem;
     height: 3.6rem;
     font-size: 1.4rem;
+  }
+}
+
+
+/*********************************** ANIMATIONS ************************************/
+
+/* Apparition douce */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Slide-in depuis la gauche */
+@keyframes slideLeft {
+  0% {
+    opacity: 0;
+    transform: translateX(-50px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Effet flottant continu */
+@keyframes floating {
+  0% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+  100% {
+    transform: translateY(0);
   }
 }

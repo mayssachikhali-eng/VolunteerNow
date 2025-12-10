@@ -188,13 +188,6 @@ export class ModifierProfil {
       }
     }
 
-    // Nouveau mot de passe si demandé
-    if (this.user.authProvider === "local") {
-      if (this.changePassword && this.form.newPassword) {
-        data.append("newPassword", this.form.newPassword);
-      }
-    }
-
 
     // Photo si modifiée
     if (this.profilePhoto) {
@@ -233,45 +226,3 @@ export class ModifierProfil {
 
 }
 
-
-// //// 📸 Gestion du changement de photo + aperçu
-  // onFileSelected(event: any) {
-  //   this.profilePhoto = event.target.files[0];
-
-  //   if (!this.profilePhoto) return;
-
-  //   const reader = new FileReader();
-  //   reader.onload = () => {
-  //     this.previewUrl = reader.result; // affichage instantané de l'aperçu
-  //   };
-  //   reader.readAsDataURL(this.profilePhoto);
-  // }
-
-//   // 💾 Soumission du formulaire
-//   updateProfile() {
-//     const formData = new FormData();
-
-//     // Données texte
-//     formData.append("name", this.name);
-//     formData.append("email", this.email);
-//     formData.append("phone", this.phone);
-//     formData.append("ville", this.ville);
-//     formData.append("bio", this.bio);
-//     formData.append("oldPassword", this.oldPassword);
-
-//     // Si l’utilisateur veut changer le mot de passe
-//     if (this.changePassword) {
-//       formData.append("newPassword", this.newPassword);
-//       formData.append("confirmPassword", this.confirmPassword);
-//     }
-
-//     // Si une nouvelle photo est sélectionnée
-//     if (this.profilePhoto) {
-//       formData.append("photo", this.profilePhoto);
-//     }
-
-//     // ❗ Pour le moment frontend only :
-//     console.log("📤 Données envoyées au backend :", formData);
-
-//     alert("Formulaire prêt ! (Test en mode frontend)");
-//   }

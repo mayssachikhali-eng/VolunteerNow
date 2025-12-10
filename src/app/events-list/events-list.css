@@ -6,6 +6,7 @@
   color: white;
   text-align: center;
   padding: 70px 20px;
+  animation: fadeIn 1.2s ease-out forwards;
 }
 
 .hero h1 {
@@ -13,11 +14,13 @@
   font-weight: 700;
   font-size: 2.5rem;
   margin-bottom: 10px;
+  animation: slideDown 1s ease-out forwards;
 }
 
 .hero p {
   font-size: 1.1rem;
   margin-bottom: 20px;
+  animation: fadeIn 1.4s ease-out forwards;
 }
 
 .search-bar input {
@@ -29,6 +32,7 @@
   outline: none;
   font-size: 1rem;
   text-align: center;
+  animation: fadeIn 1.6s ease-out forwards;
 }
 
 /* ===== LISTE DES ÉVÉNEMENTS ===== */
@@ -40,6 +44,7 @@
   justify-items: center;
   background: #f9f9f9;
   min-height: 70vh;
+  animation: fadeIn 1.2s ease-out forwards;
 }
 
 .no-events,
@@ -49,11 +54,13 @@
   font-size: 1.3rem;
   color: #666;
   padding: 60px 20px;
+  animation: fadeIn 1s ease-out forwards;
 }
 
 .loading {
   color: #0097A7;
   font-weight: 600;
+  animation: pulse 1.5s infinite ease-in-out;
 }
 
 /* ===== PAGINATION ===== */
@@ -64,6 +71,7 @@
   gap: 10px;
   margin-top: 40px;
   flex-wrap: wrap;
+  animation: fadeIn 1.5s ease-out forwards;
 }
 
 .pagination button {
@@ -84,7 +92,7 @@
 .pagination button:hover:not(:disabled) {
   background: #FFA500;
   color: white;
-  transform: translateY(-2px);
+  transform: translateY(-3px);
 }
 
 .pagination button.active {
@@ -96,4 +104,37 @@
 .pagination button:disabled {
   opacity: 0.5;
   cursor: not-allowed;
+}
+
+/* ===================================================== */
+/* ================== ANIMATIONS ======================= */
+/* ===================================================== */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Effet pulse pour le loading */
+@keyframes pulse {
+  0% { opacity: 0.4; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.05); }
+  100% { opacity: 0.4; transform: scale(1); }
 }
