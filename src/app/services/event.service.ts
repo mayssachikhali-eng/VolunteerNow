@@ -24,9 +24,8 @@ export class EventService {
     return this.http.delete<void>(`${this.apiUrl}/evenements/${eventId}`);
   }
 
-  // CORRECTION ICI : URL + nom du champ dans le body
+
  updateEventStatus(eventId: string, status: 'Ouvert' | 'Fermé' | 'Terminé'): Observable<EventModel> {
-  // ON UTILISE LA MÊME ROUTE QUE POUR DELETE → /evenements/:id
   return this.http.put<EventModel>(`${this.apiUrl}/evenements/${eventId}`, { statut: status });
 }
 }

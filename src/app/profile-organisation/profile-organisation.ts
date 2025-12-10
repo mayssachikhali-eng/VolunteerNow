@@ -72,10 +72,6 @@ ngOnInit() {
 
     this.chargerNotifications();
 }
-//   notifications = [
-//   { id: 1, message: "Votre événement a été approuvé." },
-//   { id: 2, message: "Un bénévole a rejoint votre mission." }
-// ];
   notificationsNonLues: any[] = [];
   notifOpen = false;
   
@@ -103,13 +99,6 @@ private loadMyOrganisationProfile(): void {
 }
 
 
-
-  // private loadProfile(): void {
-  //   this.profileApi.getMyProfile().subscribe({
-  //     next: (res) => this.mapProfile(res),
-  //     error: (err) => console.error("Erreur getMyProfile:", err)
-  //   });
-  // }
 
   private mapProfile(res: MyProfileResponse): void {
     if (res.user.role !== "organisation") return;
