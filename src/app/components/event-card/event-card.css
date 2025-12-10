@@ -1,7 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Open+Sans:wght@400;500;600&display=swap');
 
 .card {
-  width: 320px;
+  width: 330px;
   height: 270px;
   background: #FFFFFF;
   border-radius: 12px;
@@ -86,7 +86,18 @@
   transition: all 0.3s ease;
   min-width: 90px;
 }
+.btn-action {
+  padding: 6px 12px !important;     /* plus petit */
+  font-size: 0.85rem !important;    /* texte plus petit */
+  min-width: auto !important;       /* pas de largeur minimum */
+  font-weight: 500;
+  opacity: 0.9;
+}
 
+.btn-action:hover {
+  opacity: 1;
+  transform: translateY(-1px);
+}
 .btn-orange  { background: #FFA500; color: white; }
 .btn-orange:hover { background: #e69500; transform: translateY(-2px); }
 .btn-green   { background: #2E8B57; color: white; }

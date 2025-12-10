@@ -110,7 +110,9 @@
       }
     </div>
     
-    <a routerLink="/organization" class="history-link">Voir tout l'historique →</a>
+   <a [routerLink]="['/user', currentUser?.id]" class="history-link">
+  Voir tout l’historique →
+</a>
 
   </section>
 

@@ -47,7 +47,14 @@ export class ProfileOrganisation {
     noteMoyenne: 0,
     evenementsOrganises: []
   });
+currentUser: any = null;
 
+ngOnInit() {
+  const user = localStorage.getItem('user');
+  if (user) {
+    this.currentUser = JSON.parse(user);
+  }
+}
   notifications = [
   { id: 1, message: "Votre événement a été approuvé." },
   { id: 2, message: "Un bénévole a rejoint votre mission." }

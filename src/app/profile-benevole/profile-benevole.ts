@@ -44,6 +44,14 @@ export class ProfileBenevole {
     { icon: '🌱', name: 'Éco-Héros', unlocked: true },
     { icon: '❤️', name: 'Cœur Solidaire', unlocked: true },
   ]);
+  currentUser: any = null;
+
+ngOnInit() {
+  const user = localStorage.getItem('user');
+  if (user) {
+    this.currentUser = JSON.parse(user);
+  }
+}
 
   recentEvents = signal<Event[]>([
   {

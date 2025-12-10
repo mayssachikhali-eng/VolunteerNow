@@ -29,7 +29,7 @@ export class EventsList implements OnInit {
 
   events: any[] = [];
   loading = true;
-  mode: 'public' | 'volunteer' | 'organization' = 'public';
+  mode: 'public' | 'volunteer' | 'organization'|'private' = 'public';
   currentUser: UserModel | null = null;
   title: string = 'Tous les événements près de chez vous 🌍';
   searchText: string = '';
@@ -121,24 +121,22 @@ export class EventsList implements OnInit {
     private cdr: ChangeDetectorRef
   ) {}
 
-  ngOnInit(): void {
-    this.currentUser = {
-      id: '6935924234d871d1cb237507',
-      name: 'Nour',
-      role: 'benevole',
-      orgId: undefined
-    };
-    
-/*
-this.currentUser = {
-  id: '6935929434d871d1cb23750a', // id de l'organisation
-  name: 'Mon Organisation',
-  role: 'organisation',  // rôle organisation
-  orgId: undefined
-};*/
+   ngOnInit(): void {
+    // Récupérer le mode depuis la route (data: { mode: 'private' })
+    this.route.data.subscribe(data => {
+      this.mode = data['mode'] === 'private' ? 'private' : 'public';
+    });
 
+    // Récupérer l'utilisateur connecté depuis localStorage
+    const userJson = localStorage.getItem('user');
+    if (userJson) {
+      this.currentUser = JSON.parse(userJson);
+    }
+
+    // Charger les événements (sera appelé aussi quand l'URL change)
     this.loadEvents();
 
+    // Réagir si l'URL change (ex: navigation directe vers /user/xxx)
     this.route.paramMap.subscribe(() => {
       this.loadEvents();
     });
@@ -147,46 +145,54 @@ this.currentUser = {
   private loadEvents(): void {
     this.loading = true;
     this.currentPage = 1;
+
     const url = this.router.url.split('?')[0];
 
-    if (url.startsWith('/user') && this.currentUser?.id) {
-      this.mode = this.currentUser.role === 'organisation' ? 'organization' : 'volunteer';
-      this.title = "📌 Mes événements";
+    if (url.startsWith('/user/') || this.mode === 'private') {
+      // MODE PRIVÉ : /user/:id → on prend l'ID depuis l'URL
+      const userIdFromUrl = this.route.snapshot.paramMap.get('id');
 
-      this.eventService.getEventsByUser(this.currentUser.id)
-        .subscribe({
-          next: (events) => {
-            this.events = events;
-            this.loading = false;
-            this.cdr.detectChanges();
-          },
-          error: () => {
-            this.events = [];
-            this.loading = false;
-            this.cdr.detectChanges();
-          }
-        });
+      if (!userIdFromUrl) {
+        this.loading = false;
+        return;
+      }
+
+      // On garde le rôle du currentUser (pour le titre)
+      this.mode = this.currentUser?.role === 'organisation' ? 'organization' : 'volunteer';
+      this.title = "Mes événements";
+
+      this.eventService.getEventsByUser(userIdFromUrl).subscribe({
+        next: (events) => {
+          this.events = events;
+          this.loading = false;
+          this.cdr.detectChanges();
+        },
+        error: () => {
+          this.events = [];
+          this.loading = false;
+          this.cdr.detectChanges();
+        }
+      });
 
     } else {
+      // MODE PUBLIC : /events
       this.mode = 'public';
-      this.title = "🌍 Tous les événements près de chez vous";
+      this.title = "Tous les événements près de chez vous";
 
-      this.eventService.getAllEvents()
-        .subscribe({
-          next: (events) => {
-            this.events = events;
-            this.loading = false;
-            this.cdr.detectChanges();
-          },
-          error: () => {
-            this.events = [];
-            this.loading = false;
-            this.cdr.detectChanges();
-          }
-        });
+      this.eventService.getAllEvents().subscribe({
+        next: (events) => {
+          this.events = events;
+          this.loading = false;
+          this.cdr.detectChanges();
+        },
+        error: () => {
+          this.events = [];
+          this.loading = false;
+          this.cdr.detectChanges();
+        }
+      });
     }
   }
-
   handleDeleteEvent(event: any) {
     if (!confirm(`Voulez-vous vraiment supprimer l'événement "${event.titre}" ?`)) return;
 
