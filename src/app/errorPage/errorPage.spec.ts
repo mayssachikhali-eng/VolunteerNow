@@ -1,18 +1,17 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { ChatbotPage } from './chatbot-page';
+import { ErrorPage } from './errorPage';
 
-describe('ChatbotPage', () => {
-  let component: ChatbotPage;
-  let fixture: ComponentFixture<ChatbotPage>;
-
+describe('Error', () => {
+  let component: ErrorPage;
+  let fixture: ComponentFixture<ErrorPage>;
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [ChatbotPage]
+      imports: [ErrorPage]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(ChatbotPage);
+    fixture = TestBed.createComponent(ErrorPage);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

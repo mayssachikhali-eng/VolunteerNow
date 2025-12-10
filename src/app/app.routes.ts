@@ -13,6 +13,7 @@ import { ForgotPassword } from './forgot-password/forgot-password';
 import { ResetPassword } from './reset-password/reset-password';
 import { ModifierProfil } from './modifier-profil/modifier-profil';
 import { LoginSuccess } from './login-success/login-success';
+import { ErrorPage } from './errorPage/errorPage';
 
 export const routes: Routes = [
     { path: '', component: Accueil, title:'VolunteerNOW' },
@@ -29,5 +30,6 @@ export const routes: Routes = [
     { path: 'Mot-de-passe-oublié', component: ForgotPassword, title:'Mot-de-passe-oublié' },
     { path: 'Reinitialiser-mot-de-passe/:token', component: ResetPassword, title:'Réinitialiser-mot-de-passe' },
     { path: 'Modifier-profil', component: ModifierProfil, title:'Modifier-profil' },
-    { path: 'login-success', component: LoginSuccess, title: 'Login-Success' }
+    { path: 'login-success', component: LoginSuccess, title: 'Login-Success' },
+    { path: '**', component: ErrorPage, title:'Error | VolunteerNOW' },
 ];
