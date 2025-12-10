@@ -84,7 +84,7 @@ export class AjoutEvenement implements OnInit, AfterViewInit {
   // -------------------------------
   // ENVOI DU FORMULAIRE
   // -------------------------------
-  onSubmit() {
+onSubmit() {
   const value = this.form();
 
   if (!value.latitude || !value.longitude) {
@@ -92,52 +92,42 @@ export class AjoutEvenement implements OnInit, AfterViewInit {
     return;
   }
 
-  // Construire la localisation demandée par ton backend : "Ville - Adresse"
+  // Récupérer l'utilisateur connecté
+  const userJson = localStorage.getItem('user');
+  if (!userJson) {
+    alert("Vous devez être connecté pour créer un événement");
+    this.router.navigate(['/']);
+    return;
+  }
+
+  const user = JSON.parse(userJson);
+
   const payload = {
     titre: value.titre,
     description: value.description,
     date_event: value.date_event,
+    localisation: `${value.ville} - ${value.localisation}`,
     categorie: value.categorie,
     nb_places: value.nb_places,
-    localisation: `${value.ville} - ${value.localisation}`,
     latitude: value.latitude,
-    longitude: value.longitude
+    longitude: value.longitude,
+    organisation_id: user.id  // ← ENVOYÉ ICI
   };
 
-  console.log("DATA ENVOYÉ AU BACKEND :", payload);
+  console.log("DATA ENVOYÉE :", payload);
 
-    this.eventService.createEvent(payload).subscribe({
-      next: (res) => {
-        Swal.fire({
-            title: '🎉 Événement créé !',
-            html: `
-              <p style="font-size:16px; color:#444;">
-                L’événement <strong>${value.titre}</strong> a été ajouté avec succès.
-              </p>
-            `,
-            icon: 'success',
-            confirmButtonText: 'Voir mes événements',
-            confirmButtonColor: '#0097A7',
-            backdrop: `
-              rgba(0,0,0,0.4)
-              left top
-              no-repeat
-            `
-          }).then(() => {
-            const user = JSON.parse(localStorage.getItem('user') || '{}');
-            const userId = user.id;
-
-            this.router.navigate([`/user/${userId}`]);
-          });
-
-        console.log("Backend response:", res);
-      },
-      error: (err) => {
-        console.error("Erreur : ", err);
-        alert("Erreur lors de la création !");
-      }
-    });
-  }
+  this.eventService.createEvent(payload).subscribe({
+    next: (res) => {
+      Swal.fire('Succès', 'Événement créé !', 'success').then(() => {
+        this.router.navigate(['/user', user.id]);
+      });
+    },
+    error: (err) => {
+      console.error(err);
+      alert("Erreur lors de la création");
+    }
+  });
+}
 
 
   cancel() {
