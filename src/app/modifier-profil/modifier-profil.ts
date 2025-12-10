@@ -199,7 +199,19 @@ export class ModifierProfil {
     this.modifProfileService.updateProfile(this.userId, data)
       .subscribe({
         next: (res: any) => {
-          alert("Profil mis à jour avec succès !");
+          Swal.fire({
+            title: 'Profil mis à jour 🎉',
+            text: 'Vos informations ont été modifiées avec succès.',
+            icon: 'success',
+            confirmButtonText: 'Super !',
+            background: '#ffffff',
+            confirmButtonColor: '#0097A7',
+            color: '#333',
+            iconColor: '#FFA500',
+            timer: 2500,
+            timerProgressBar: true
+          });
+
 
           /** Mettre à jour localStorage avec les nouvelles infos */
           const updatedUser = {
@@ -215,11 +227,25 @@ export class ModifierProfil {
 
           localStorage.setItem("user", JSON.stringify(updatedUser));
 
-          this.router.navigate(['/profil']);
+          const role = updatedUser.role;
+          const id = this.userId;
+
+          if (role === 'organisation') {
+            this.router.navigate([`/Profil-organisation/${id}`]);
+          } else {
+            this.router.navigate([`/Profil-benevole/${id}`]);
+          }
+
         },
-        error: (err) => {
-          console.error(err);
-          alert(err.error?.message || "Erreur serveur.");
+        error: (err) =>  {
+          Swal.fire({
+            title: 'Erreur ❌',
+            text: err.error?.message || "Erreur serveur.",
+            icon: 'error',
+            confirmButtonColor: '#FFA500',
+            background: '#fff',
+            color: '#333'
+          });
         }
       });
   }
