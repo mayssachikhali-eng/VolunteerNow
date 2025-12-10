@@ -22,7 +22,7 @@ export const routes: Routes = [
     { path: 'inscription-benevole', component: InscriptionBenevoleComponent, title:'inscription-benevole | VolunteerNOW' },
     { path: 'inscription-oragnisation', component: InscriptionOrganisationComponent, title:'inscription-oragnisation | VolunteerNOW' },
     { path: 'events', component: EventsList, title:'liste-evenements | VolunteerNOW' },  // publique
-    { path: 'user/:id', component: EventsList, title:'Mes événements | VolunteerNOW' },  // utilisateur connecté
+    { path: 'user/:id', component: EventsList, data: { mode: 'private' }, title: 'Mes événements' },  // utilisateur connecté
     { path: 'Profil-benevole/:id', component: ProfileBenevole, title:'Profil | VolunteerNOW' },
     { path: 'Profil-organisation/:id', component: ProfileOrganisation, title:'Profil | VolunteerNOW' },
     { path: 'ajout-eventement', component: AjoutEvenement, title:'ajout-eventement | VolunteerNOW' },

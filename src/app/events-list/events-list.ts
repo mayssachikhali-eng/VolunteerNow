@@ -29,10 +29,14 @@ export class EventsList implements OnInit {
 
   events: any[] = [];
   loading = true;
-  mode: 'public' | 'volunteer' | 'organization' = 'public';
+  mode: 'public' | 'volunteer' | 'organization'|'private' = 'public';
   currentUser: UserModel | null = null;
   title: string = 'Tous les événements près de chez vous 🌍';
   searchText: string = '';
+
+  // 🔹 PAGINATION
+  itemsPerPage = 12;
+  currentPage = 1;
 
   get filteredEvents(): any[] {
     if (!this.searchText) return this.events;
@@ -43,6 +47,72 @@ export class EventsList implements OnInit {
     );
   }
 
+  get paginatedEvents(): any[] {
+    const start = (this.currentPage - 1) * this.itemsPerPage;
+    const end = start + this.itemsPerPage;
+    return this.filteredEvents.slice(start, end);
+  }
+
+  // ←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←
+  // Ajout des 3 propriétés manquantes pour les flèches
+  get totalPages(): number {
+    return Math.ceil(this.filteredEvents.length / this.itemsPerPage);
+  }
+
+  get pagesArray(): (number | string)[] {
+    const totalPages = this.totalPages;
+    const pages: (number | string)[] = [];
+    const maxVisible = 5;
+
+    if (totalPages <= maxVisible) {
+      for (let i = 1; i <= totalPages; i++) pages.push(i);
+    } else {
+      if (this.currentPage <= 3) {
+        for (let i = 1; i <= 4; i++) pages.push(i);
+        pages.push('...', totalPages);
+      } else if (this.currentPage >= totalPages - 2) {
+        pages.push(1, '...');
+        for (let i = totalPages - 3; i <= totalPages; i++) pages.push(i);
+      } else {
+        pages.push(1, '...');
+        for (let i = this.currentPage - 1; i <= this.currentPage + 1; i++) pages.push(i);
+        pages.push('...', totalPages);
+      }
+    }
+    return pages;
+  }
+
+  onSearch() {
+    this.currentPage = 1;
+  }
+
+  setPage(page: number | string) {
+    if (typeof page === 'number') {
+      this.currentPage = page;
+      this.cdr.detectChanges();
+      window.scrollTo({ top: 400, behavior: 'smooth' });
+    }
+  }
+
+  // ←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←
+  // Méthodes pour les flèches ← et →
+  prevPage() {
+    if (this.currentPage > 1) {
+      this.currentPage--;
+      this.cdr.detectChanges();
+      window.scrollTo({ top: 400, behavior: 'smooth' });
+    }
+  }
+
+  nextPage() {
+    if (this.currentPage < this.totalPages) {
+      this.currentPage++;
+      this.cdr.detectChanges();
+      window.scrollTo({ top: 400, behavior: 'smooth' });
+    }
+  }
+  // ←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←
+
   constructor(
     private route: ActivatedRoute,
     private router: Router,
@@ -51,28 +121,22 @@ export class EventsList implements OnInit {
     private cdr: ChangeDetectorRef
   ) {}
 
-  ngOnInit(): void {
-    // 🔹 Mock pour test sans localStorage
-    // const userJson = localStorage.getItem('currentUser');
-    // this.currentUser = userJson ? JSON.parse(userJson) : null;
+   ngOnInit(): void {
+    // Récupérer le mode depuis la route (data: { mode: 'private' })
+    this.route.data.subscribe(data => {
+      this.mode = data['mode'] === 'private' ? 'private' : 'public';
+    });
 
- /*  this.currentUser = {
-  id: '6935924234d871d1cb237507', // id du nouveau bénévole
-  name: 'Nour',
-  role: 'benevole',  // rôle bénévole
-  orgId: undefined
-};
-*/
-this.currentUser = {
-  id: '6935929434d871d1cb23750a', // id de l'organisation
-  name: 'Mon Organisation',
-  role: 'organisation',  // rôle organisation
-  orgId: undefined
-};
+    // Récupérer l'utilisateur connecté depuis localStorage
+    const userJson = localStorage.getItem('user');
+    if (userJson) {
+      this.currentUser = JSON.parse(userJson);
+    }
 
-
+    // Charger les événements (sera appelé aussi quand l'URL change)
     this.loadEvents();
 
+    // Réagir si l'URL change (ex: navigation directe vers /user/xxx)
     this.route.paramMap.subscribe(() => {
       this.loadEvents();
     });
@@ -80,48 +144,55 @@ this.currentUser = {
 
   private loadEvents(): void {
     this.loading = true;
+    this.currentPage = 1;
+
     const url = this.router.url.split('?')[0];
 
-    // 🔹 ROUTE UTILISATEUR
-    if (url.startsWith('/user') && this.currentUser?.id) {
-      this.mode = this.currentUser.role === 'organisation' ? 'organization' : 'volunteer';
-      this.title = "📌 Mes événements";
+    if (url.startsWith('/user/') || this.mode === 'private') {
+      // MODE PRIVÉ : /user/:id → on prend l'ID depuis l'URL
+      const userIdFromUrl = this.route.snapshot.paramMap.get('id');
 
-      this.eventService.getEventsByUser(this.currentUser.id)
-        .subscribe({
-          next: (events) => {
-            this.events = events;
-            this.loading = false;
-            this.cdr.detectChanges();
-          },
-          error: () => {
-            this.events = [];
-            this.loading = false;
-            this.cdr.detectChanges();
-          }
-        });
+      if (!userIdFromUrl) {
+        this.loading = false;
+        return;
+      }
 
-    // 🔹 ROUTE PUBLIQUE
+      // On garde le rôle du currentUser (pour le titre)
+      this.mode = this.currentUser?.role === 'organisation' ? 'organization' : 'volunteer';
+      this.title = "Mes événements";
+
+      this.eventService.getEventsByUser(userIdFromUrl).subscribe({
+        next: (events) => {
+          this.events = events;
+          this.loading = false;
+          this.cdr.detectChanges();
+        },
+        error: () => {
+          this.events = [];
+          this.loading = false;
+          this.cdr.detectChanges();
+        }
+      });
+
     } else {
+      // MODE PUBLIC : /events
       this.mode = 'public';
-      this.title = "🌍 Tous les événements près de chez vous";
+      this.title = "Tous les événements près de chez vous";
 
-      this.eventService.getAllEvents()
-        .subscribe({
-          next: (events) => {
-            this.events = events;
-            this.loading = false;
-            this.cdr.detectChanges();
-          },
-          error: () => {
-            this.events = [];
-            this.loading = false;
-            this.cdr.detectChanges();
-          }
-        });
+      this.eventService.getAllEvents().subscribe({
+        next: (events) => {
+          this.events = events;
+          this.loading = false;
+          this.cdr.detectChanges();
+        },
+        error: () => {
+          this.events = [];
+          this.loading = false;
+          this.cdr.detectChanges();
+        }
+      });
     }
   }
-
   handleDeleteEvent(event: any) {
     if (!confirm(`Voulez-vous vraiment supprimer l'événement "${event.titre}" ?`)) return;
 
@@ -137,7 +208,7 @@ this.currentUser = {
     });
   }
 
-    handleEditEvent(event: any) {
+  handleEditEvent(event: any) {
     const newStatus = prompt(
       `Statut actuel : ${event.statut || 'Ouvert'}\n\nChoisissez le nouveau statut :\n1 → Terminé\n2 → Fermé`,
       '1'
