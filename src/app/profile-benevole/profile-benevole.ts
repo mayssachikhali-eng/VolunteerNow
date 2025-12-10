@@ -33,6 +33,7 @@ type EventVM = {
 
 export class ProfileBenevole implements OnInit{
 
+  currentUser: any = null;
 
   // HERO
   userName = signal<string>('');
@@ -53,11 +54,12 @@ export class ProfileBenevole implements OnInit{
     private route: ActivatedRoute,
     private profileApi: ProfileApiService) {}
 
-  // ngOnInit(): void {
-  //   this.loadProfile();
-  // }
-
   ngOnInit(): void {
+
+    const user = localStorage.getItem('user');
+    if (user) {
+      this.currentUser = JSON.parse(user);
+    }
     const id = this.route.snapshot.paramMap.get('id');
 
     if (id) {
@@ -82,14 +84,6 @@ export class ProfileBenevole implements OnInit{
       error: (err) => console.error('Erreur getMyProfile :', err)
     });
   }
-
-
-  // private loadProfile(): void {
-  //   this.profileApi.getMyProfile().subscribe({
-  //     next: (res) => this.mapProfile(res),
-  //     error: (err) => console.error('Erreur getMyProfile :', err)
-  //   });
-  // }
 
   private mapProfile(res: MyProfileResponse): void {
     if (res.user.role !== 'benevole') {
@@ -128,48 +122,33 @@ export class ProfileBenevole implements OnInit{
       this.computeRating(totalCandidatures, totalBadges)
     );
 
-export class ProfileBenevole {
-  userName = signal('Alexandre Dupont');
-  joinYear = signal(2023);
-  interests = signal(['Écologie & Environnement', 'Solidarité & Aide sociale']);
-  eventsCount = signal(24);
-  rating = signal(4.9);
-  badgesCount = signal(3);
+    // Badges (on considère qu'ils sont tous "unlocked" dans ce contexte)
+    const badgesVM: BadgeVM[] = (res.badges || []).map(b => ({
+      name: b.badge_id.niveau,
+      icon: b.badge_id.icon || '🎖️',
+      unlocked: true
+    }));
+    this.badges.set(badgesVM);
 
-  badges = signal<Badge[]>([
-    { icon: '🌱', name: 'Éco-Héros', unlocked: true },
-    { icon: '❤️', name: 'Cœur Solidaire', unlocked: true },
-  ]);
-  currentUser: any = null;
+    // Derniers événements = dernières candidatures
+    const eventsVM: EventVM[] = (res.lastCandidatures || []).map(c => {
+      const ev = c.event_id;
+      const date = new Date(ev.date_event).toLocaleDateString('fr-FR', {
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric'
+      });
 
-ngOnInit() {
-  const user = localStorage.getItem('user');
-  if (user) {
-    this.currentUser = JSON.parse(user);
-  }
-}
+      return {
+        title: ev.titre,
+        date,
+        location: ev.localisation,
+        status: ev.statut || 'Ouvert',
+        category: 'default' // adapte si tu veux une vraie catégorie CSS
+      };
+    });
 
-  recentEvents = signal<Event[]>([
-  {
-    category: 'environnement',
-    title: 'Nettoyage de plage',
-    date: '15 nov.',
-    location: 'Marseille',
-    status: 'Terminé'
-  },
-  {
-    category: 'education',
-    title: 'Soutien scolaire',
-    date: '19 nov.',
-    location: 'Lyon',
-    status: 'Ouvert'
-  },
-  {
-    category: 'alimentaire',
-    title: 'Collecte alimentaire',
-    date: '10 nov.',
-    location: 'Paris',
-    status: 'Fermé'
+    this.recentEvents.set(eventsVM);
   }
 
   // ⭐⭐ Formule de NOTE MOYENNE
@@ -189,8 +168,5 @@ ngOnInit() {
     const name = this.userName();
     return name ? name.charAt(0).toUpperCase() : 'A';
   }
-  
 }
-
-
 
